@@ -1,0 +1,16 @@
+kt_cert_v1_7 sha256 efe4c40db1b82f7d6e4106d7a5e1f878c6d3cac2405b9c1d56c4cab86c24b5ab ITEM=x.tn4 LIM=360 (RLIMIT_CPU soft 360, hard 365)
+C-HASH PASS (5 engine files, 1 own files, 11 predecessor outputs, 6 inputs, 4 trial-set files, 12 float references, 1 replay record)
+ENV: python-flint 0.9.0, numpy 2.5.3, python 3.14.4, ctx.prec 512
+FORMAT KT_CERT_RECORD_v1_7 CERTIFIED
+KERNEL arbeng_c2b_v2.py fb8cd1b5162930b1e9ff83c35fb652575a9f2ff1649f733c5d45bdf7f7762993 ctx.prec 512
+C-TILT (a) N=4: c_m 0.59545911617622549 >= -log(1 - a)/(2a) = 0.595459116176 (a 0.30250000000000005), c_e 0.61984319809502719 >= -log(1 - a)/(2a) = 0.619843198095 (a 0.35999999999999999), c_pp 1.3625639128541667 >= -log(1 - a)/(2a) = 1.36256391285 (a 0.91806662960623808); a_pp 0.91806662960623808 >= sin^2(asin rho_m + delta) = 0.918066629606; Chernoff lambdas 0.45 0.5 > 0 -> PASS
+PLANT-TILT N=4: c_m (1 - 1e-9) passes the rate test: False; a lambda = 1e3 tilt certified positive definite: False -> FIRES
+EXPLICIT N=4 t: series and conditional expectations to order 3, 119.4 s
+K-ORTH N=4: |B0(e1,e1) - 1| <= 1.25e-11, |B0(e3,e3) - 1| <= 1.02e-11, |B0(e1,e3)| <= 4.55e-12 -> PASS (124.8 s)
+EXPLICIT N=4 t  : m0 1.0009263856995214 -0.03995582209057305 0.00582105175698346 0.021567795825310817 | m1 0.4526758468399138 -0.05104094927480552 0.0105760253326525 0.022788447210608145 | m2 0.24725886346823245 -0.05862448358675465 0.015763166127726436 0.025781752803595737 | m3 0.14287820807658136 -0.05085855210199952 0.02175668440759182 0.025194477289915085; |r0| <= 6.32e-17 |r1| <= 6.383699e-03 |r2| <= 4.643940e-01; deg r3 7 (124.9 s)
+K-T0 N=4: |r0| <= 6.32e-17, psi coefficient 1.000926385700 vs exact 1.000926385698, e1 coefficient -4.00e-02 -> PASS
+C-KTC0 N=4: t's C = |r1|_B0 6.383699e-03 (from the midpoint of the B0 ball; the printed upper value is 6.383699e-03) vs out_kt_c0_v1_1's C_t 6.383699e-03: rel 2.6e-08 (tolerance 5e-7) -> PASS
+K-INV N=4 t: leading residual order 1, X share 1.6e-16 -> PASS
+HANDOFF N=4 t x: hand_kt_cert_v1_7_x.tn4.txt sha256 e39b1b12af4e107e89f5396eb42ef9509ed059d037c35ce5c9b303fba726c78d (196508 bytes, 2285 rows; cpu 125.0 s)
+ITEM x.tn4 cpu 125.1 s, peak resident memory 3392 MiB
+VERDICT VALID

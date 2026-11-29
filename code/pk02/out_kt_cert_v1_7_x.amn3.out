@@ -1,0 +1,15 @@
+kt_cert_v1_7 sha256 efe4c40db1b82f7d6e4106d7a5e1f878c6d3cac2405b9c1d56c4cab86c24b5ab ITEM=x.amn3 LIM=360 (RLIMIT_CPU soft 360, hard 365)
+C-HASH PASS (5 engine files, 1 own files, 11 predecessor outputs, 6 inputs, 4 trial-set files, 12 float references, 1 replay record)
+ENV: python-flint 0.9.0, numpy 2.5.3, python 3.14.4, ctx.prec 512
+FORMAT KT_CERT_RECORD_v1_7 CERTIFIED
+KERNEL arbeng_c2b_v2.py fb8cd1b5162930b1e9ff83c35fb652575a9f2ff1649f733c5d45bdf7f7762993 ctx.prec 512
+C-TILT (a) N=3: c_m 0.59545911617622549 >= -log(1 - a)/(2a) = 0.595459116176 (a 0.30250000000000005), c_e 0.61984319809502719 >= -log(1 - a)/(2a) = 0.619843198095 (a 0.35999999999999999), c_pp 1.3625639128541667 >= -log(1 - a)/(2a) = 1.36256391285 (a 0.91806662960623808); a_pp 0.91806662960623808 >= sin^2(asin rho_m + delta) = 0.918066629606; Chernoff lambdas 0.45 0.5 > 0 -> PASS
+PLANT-TILT N=3: c_m (1 - 1e-9) passes the rate test: False; a lambda = 1e3 tilt certified positive definite: False -> FIRES
+EXPLICIT N=3 am: series and conditional expectations to order 3, 0.0 s
+K-ORTH N=3: |B0(e1,e1) - 1| <= 9.90e-13, |B0(e3,e3) - 1| <= 5.26e-11, |B0(e1,e3)| <= 1.94e-12 -> PASS (6.3 s)
+EXPLICIT N=3 am : m0 0.10802755159519319 | m1 0.027525527463101808 | m2 0.025551257509505376 | m3 0.027495810762047768; |r0| <= 2.96e-18 |r1| <= 2.032784e-03 |r2| <= 5.227486e-01; deg r3 7 (6.3 s)
+K-AM0 N=3: |r0(am)|_B0 <= 2.96e-18 against {e2}, e2 coefficient 0.108027551595 -> PASS
+INFO K-INV N=3 am: leading residual order 1, X share 5.4e-17 (not gated: the float fork gates K-INV on psi, e1, e3, h, t and a only)
+HANDOFF N=3 am x: hand_kt_cert_v1_7_x.amn3.txt sha256 9954df887a1162fec43b4e24504f27db28db6efbe9886b3c8485f9d7c6b3211e (103403 bytes, 937 rows; cpu 6.5 s)
+ITEM x.amn3 cpu 6.5 s, peak resident memory 308 MiB
+VERDICT VALID

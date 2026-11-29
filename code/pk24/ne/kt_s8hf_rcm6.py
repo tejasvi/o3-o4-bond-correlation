@@ -179,7 +179,7 @@ RUL = CODEDIR + '/rv01/RULING_P3_BETAH_TRBH_rv01.md'
 P13O = {4: [W4OUT + '/out_kt_s8f1_v1_3_n5a.4.out', W4OUT + '/out_kt_s8f1_v1_3_n5b.4.out'],
         3: [W4OUT + '/out_kt_s8f1_v1_3_n5a.3.out', W4OUT + '/out_kt_s8f1_v1_3_n5b.3.out']}
 P13L = W4OUT + '/S8F2_ENTRY_LIST_v1.json'
-PINS = {CERT: '4de02e4ce30900739b204d9d3ee9160e8aae55331cab804bfa609908a4773a49', HZX: 'ad7e863d44d48bd59946f48c1de261f51751cd064f6129fc56d85cad9c7ee844', RUL: '7147e76610b6c8ebc5aae056cb9fc88641924c98921b13d74d5ce0b75db476ba', P13L: 'adaf07438f867232310c5a9f521461a9447b148b6895ed278bba3f7ecd1b03ff'}
+PINS = {CERT: '221445967f67b751fc364d55849ffd2174c5bea15fba0115bf5646ac97bcb8b4', HZX: 'ad7e863d44d48bd59946f48c1de261f51751cd064f6129fc56d85cad9c7ee844', RUL: '7147e76610b6c8ebc5aae056cb9fc88641924c98921b13d74d5ce0b75db476ba', P13L: 'adaf07438f867232310c5a9f521461a9447b148b6895ed278bba3f7ecd1b03ff'}
 PINS.update({HJ[k]: v for k, v in {(4, 'small'): '562748035ce6e03031b86c0fae88d6773fc52f93d5a9bd9ca0f59c57a5c3641c', (3, 'small'): '2f1604d6693fa9eebcd3e27c236ec47f4cc29b862fa7e252ec731ccea24d9f4c', (4, 'h4'): '9eec7646eb9233754a1877cb3d4950c4c88b31a43b8140712ce19aef7e2a839a',
                                    (3, 'h4'): '32057a2fef03c7de3d799ce5f73806bc6f68a25ca35b05f4a5072679e10c06f1', (4, 'n2t'): '0b7c7c969032d4ae8fa763e1da7049846333b30745cf270c2f8d948f9adcc310', (3, 'n2t'): 'cdbd310b629a9279e223a2e4d20907af78dd5d511029e69edbb4e9af458fa5ba',
                                    (4, 'l'): '9e9cc80de83a683840edc2ec2877ca0dfda2b09089d5065f828ef65bf988e63e', (3, 'l'): 'd229b036cdda9391ac3cdf74d32e99aad8e2b6a405f78f160f45f7c42725d96e', (4, 's4h'): '260435f5cbfefa41ef7b30283ab2491e36f46d34910df01768615175a614e65e',

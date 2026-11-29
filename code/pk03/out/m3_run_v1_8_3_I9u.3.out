@@ -1,0 +1,62 @@
+m3_run_v1_8_3 item I9u.3 LIM 540; script sha256 d2d7f1709b5b16180869389660eeaa2fb2bb11aa9eef9337cca3ff6703e5283c; python 3.14.4
+STAGE-CPU C-HASH start 0.04 s
+C-HASH (10 modules, the kernel files, 37 inputs) -> PASS
+PLANT-HASH (m3_scal_v2 against a sha with its last digit changed) -> FIRES
+C-IMPORT (generic names from their pinned files in /mnt/g2/release/root/code/pk03; kernel arbeng_ma_v1_3 and arb kernel arbeng_ma_stub_v1_1 from /mnt/g2/release/root/code/pk02) -> PASS
+STAGE-CPU C-VALIDATED start 0.15 s
+C-VALIDATED (layer arbeng_ma_v1_3:9530f2c3; 5 validation records with exactly ["VERDICT VALID"] and the close by sha256; TAG '') -> PASS
+PLANT-DENY (arbeng_ma_v1_1 placed in a copy of VALIDATED must still be refused the certified tag) -> FIRES
+C-SERIES (no *_series( call in 10 modules, the kernel files and this script) -> PASS
+PLANT-SERIES (a planted *_series( call must be flagged) -> FIRES
+C-PREC (flint ctx.prec 512 = the layer's PREC 512) -> PASS
+PRECISION start: iv.dps 40 (iv.prec 136); flint ctx.prec 512, ctx.cap 10; env M-e probes PASS (round-to-nearest both signs; subnormals kept in python and numpy); numpy 2.5.3; arbeng_ma_v1_3; ctx.prec 512, ctx.cap 10; static check PASS (no series function, no ctx.cap assignment, no sequential numpy accumulation)
+C-CX (M3's own mp.iv <-> arb crossings: round trips contain their sources) -> PASS
+PLANT-CX (the unsigned to_man_exp form must lose -1/3) -> FIRES
+C-CX2 (asymmetric straddling and zero-end intervals [-0.25, 0.75], [-0.75, 0.25], [-0.5, 0]: iv -> arb holds both ends, arb -> iv holds the source) -> PASS
+PLANT-CX2 (the unsigned to_man_exp form of [-0.25, 0.75] must lose -0.25) -> FIRES
+PLANT-GUARD (an mp.iv value handed to either kernel converter must raise) -> FIRES
+C-FALLBACK-PATH (a forced MAFallback: the arb kernel's E2 [-128.000000000 +/- 1.14e-12] overlaps the layer's [-128.000000000 +/- 1.27e-11]) -> PASS
+PLANT-FALLBACK-ONLY (a ValueError in the layer's E2 must reach the caller) -> FIRES
+STAGE-CPU I9 prep stage u start 0.16 s
+C-GRAPH-LIST (I9: couplings equal the list's columns ['vac', 'int', 'vac'] as a set; pairs [(0, 1), (0, 2), (1, 2), (3, 6), (6, 7), (6, 8), (7, 8)] equal the list's) -> PASS
+PLANT-GRAPH-LIST (I9: the pair list without its first pair) -> FIRES
+C-RULE (I9: the reference radii^2 = min(80 G_vv/300, 0.6) and rho'^2 = 0.7^2, G_vv the certified mids: max relative difference 4.7e-16 (tol 1e-12)) -> PASS
+PLANT-RULE (I9: 80 and 0.6 times 1.01) -> FIRES
+PREP tilts: c certainly positive definite, p certainly positive definite
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 8] D 18 caps None: 1 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 8] D 18 caps None: 82.55 s
+TABLE-CPU u vertex forms D 18: 82.55 s
+NORM u ex p 2: 92.64 s
+NORM u t4|H4| p 2: 0.05 s
+NORM u t5 h5 p 2: 0.22 s
+NORM u t4 H2^2 p 2: 0.51 s
+NORM u t6 h3^2 p 2: 9.32 s
+NORM u t4|H1H3| p 2: 0.77 s
+NORM u t5|H1H4| p 2: 3.52 s
+NORM u t6|H1|h5 p 2: 12.58 s
+NORM u t5|H2|h3 p 2: 3.47 s
+NORM u t4 H1^2|H2| p 2: 9.50 s
+NORM u t5 H1^2 h3 p 2: 35.12 s
+NORM u t5|H1|h2^2 p 2: 42.55 s
+NORM u tr p 2: 51.89 s
+NORM u nE1 p 2: 0.00 s
+NORM u nE2 p 2: 0.03 s
+NORM u nE3 p 2: 1.34 s
+NORM u nE4_1 p 4: 0.02 s
+NORM u nE4_2 p 4: 47.13 s
+C-TILT (a) 9 tilt rates rounded up from their mp.iv enclosures; (b) both tilts certainly positive definite (lowest pivots 2.241056025892169, 2.239486019390087) -> PASS
+C-PREP-REF (I9: m3ref_v1_15_V9I.3.all_z9sym.out PREPJSON of family V9I, N 3, J 300.0) -> PASS
+C-HANDOFF (m3_run_v1_8_Nu.3.json: m3_run_v1_8's producer record VERDICT lines exactly ['VERDICT VALID'], file sha256, END checksum, header) -> PASS
+C-PREP-SAME (I9 stage u against m3_run_v1_8's Nu.3: 21 scalars, labels equal, every one overlapping: True; 21 bit-identical; largest relative mid difference 0.0e+00 at [rE_parts][t6|H1|h5/120]) -> PASS
+PLANT-PREP-SAME ([nE][0]: N's value moved by ten times both widths plus 1e-12 of its size) -> FIRES
+FALLBACKS 0 (MAFallback recomputes in arb, INFO)
+HANDOFF m3_run_v1_8_3_I9u.3.json 77a74c703e8f7b741e2473fb005eb17509d21af4b6ab3360099d54177296e8a0
+C-HANDOFF-RT (the hand-off decodes to exactly the values written) -> PASS
+PLANT-HANDOFF (body byte tampered in memory) -> FIRES
+PLANT-HANDOFF (header script sha tampered in memory) -> FIRES
+PLANT-HANDOFF (END checksum tampered in memory) -> FIRES
+PLANT-VERDICT (a producer record whose VERDICT line extends 'VERDICT VALID' must be refused) -> FIRES
+PRECISION end: iv.dps 40 (iv.prec 136); flint ctx.prec 512, ctx.cap 10
+C-PREC-END (flint ctx.prec 512 at the end of the item; C-PREC checked the start) -> PASS
+STAGE-CPU total 393.75 s
+VERDICT VALID

@@ -1,0 +1,63 @@
+kt_c_t_trade_v1_3 sha256 b9efad1a700fa28bdb7a13c413c62408a3082008c6801e5f358504ea2d04a59e ITEM=jtn4 MODES=prop LIM=300 (RLIMIT_CPU soft 300, hard 305)
+C-HASH PASS (11 engine files, 6 inputs, 37 own and reference outputs)
+EXPLICIT N=4: series and conditional expectations to order 3, 21.1 s
+K-CE N=4: skipped in this kill-test variant (kt_c_t_v1_1's records passed it)
+EXPLICIT N=4: B0 engines (5, 5) and (2, 7) (22.2 s)
+K-ORTH N=4: B0(e1,e1) - 1 -1.25e-11, B0(e3,e3) - 1 -1.02e-11, B0(e1,e3) -4.55e-12 -> PASS
+EXPLICIT N=4 psi: m0 1 0 0 | m1 0.41103421 -4.7440711e-15 -2.4092403e-16 | m2 0.21439445 -4.9396368e-15 -3.4358306e-15 | m3 0.13250738 -3.864638e-14 8.0666403e-15; |r0| 0.00e+00 |r1| 1.188365e-15 |r2| 2.638904e-03; deg r3 6; C 1.188365e-15
+EXPLICIT N=4 e1 : m0 3.07940142e-11 0.1458980338 5.907428603e-16 | m1 0.36101281 0.11038509 -0.0094272564 | m2 0.083645537 0.062753941 -0.018540225 | m3 -0.030992351 -0.004448545 -0.026632478; |r0| 5.95e-16 |r1| 1.725787e-02 |r2| 6.038532e-03; deg r3 7; C 1.725787e-02
+EXPLICIT N=4 e3 : m0 -7.164326881e-12 -4.653341287e-13 0.04356076261 | m1 1.0089436 -0.10309663 0.048813282 | m2 0.27031192 -0.17588034 0.046334974 | m3 -0.14968394 -0.2282539 0.046390315; |r0| 2.31e-16 |r1| 5.151509e-03 |r2| 1.985141e-02; deg r3 7; C 5.151509e-03
+EXPLICIT N=4 h  : m0 0.8453463293 1.055591518e-13 0.02328420703 | m1 0.4226841 -0.010329436 0.021869072 | m2 0.28167102 -0.037200213 0.023004155 | m3 0.23959384 -0.086963048 0.021600069; |r0| 7.23e-16 |r1| 3.688304e-03 |r2| 4.825721e-03; deg r3 7; C 3.688304e-03
+EXPLICIT N=4 t  : m0 1.000926386 -0.03995582209 0.005821051757 0.02156779583 | m1 0.45267585 -0.051040949 0.010576025 0.022788447 | m2 0.24725886 -0.058624484 0.015763166 0.025781753 | m3 0.14287821 -0.050858552 0.021756686 0.025194478; |r0| 1.15e-15 |r1| 6.383699e-03 |r2| 7.315642e-03; deg r3 7; C 6.383699e-03
+EXPLICIT N=4 a  : m0 0.8264004497 -0.1046057003 0.08367100363 | m1 0.081064773 -0.061633021 0.048051631 | m2 0.075288051 -0.081772503 0.05681873 | m3 0.082335424 -0.10285889 0.062093314; |r0| 1.93e-15 |r1| 6.099212e-03 |r2| 1.441874e-02; deg r3 7; C 6.099212e-03
+EXPLICIT N=4 am : m0 0.1323061898 | m1 0.088448168 | m2 0.10591604 | m3 0.1186807; |r0| 1.32e-16 |r1| 4.944543e-03 |r2| 6.889313e-03; deg r3 7; C 4.944543e-03
+K-VAC N=4: |r1| 1.19e-15, m_psi1 0.4110342096 vs vacres m1 0.4110342096 -> PASS
+K-VAC2 N=4: B0(r2perp) 6.963816e-06 vs vacres B0r2 6.963816e-06 -> PASS
+K-EIG N=4 e1: |r0| 5.95e-16, m_diag 0.145898033750 vs lam0 0.145898033750, others 3.08e-11 -> PASS
+K-EIG N=4 e3: |r0| 2.31e-16, m_diag 0.043560762610 vs lam0 0.043560762610, others 7.16e-12 -> PASS
+K-H0 N=4: |r0| 7.23e-16, psi coefficient 0.845346329292 vs exact 0.845346329292, e1 coefficient 1.06e-13 -> PASS
+K-T0 N=4: |r0| 1.15e-15, psi coefficient 1.000926385700 vs exact 1.000926385698, e1 coefficient -4.00e-02 -> PASS
+K-A0 N=4: |r0| 1.93e-15, psi coefficient 0.826400449660 vs exact 0.826400449656, e1 coefficient -1.05e-01 -> PASS
+K-AM0 N=4: |r0(am)| 1.32e-16 against {e2}, e2 coefficient 0.132306189785 -> PASS
+K-INV N=4 (leading nonvanishing order): psi r2 2.6e-14, e1 r1 6.4e-15, e3 r1 1.4e-14, h r1 2.8e-14, t r1 1.9e-14, a r1 1.6e-14, am r1 7.5e-16; worst 2.78e-14 -> PASS
+K-C0 N=4: C_e1 1.725787e-02 C_e3 5.151509e-03 C_h 3.688304e-03 vs kt_c0_v1_1 1.725787e-02 5.151509e-03 3.688304e-03; worst 8.27e-08 -> PASS
+PLANT-ODD N=4: |r0(e2)|_B0 7.9721e-02 -> FIRES
+JTERMS2 N=4 J=300 t: nP 1.832125262215e-04 nPk 1.822343e-04 1.594892e-06 1.414958e-08 nD 2.606540670807e-04 nR0 2.389167763214e-06 tailX 1.703305e-10 tailXm 2.054418e-10 tailB 3.734117e-20 ann 2.518375e-08 near 4.462811151494e-04 | D4 34938 terms, deg2 10, tot 10, Q degree 2, budgets 2,4,6,8,10 (56.3 s)
+NDK N=4 J=300 t: per formal-t order k: k0 2.571990e-04 k1 3.446988e-06 k2 1.390892e-08 k3 4.088389e-11 k4 4.173037e-14 k5 6.605912e-18; sum 2.606599731760e-04 vs nD 2.606540670807e-04 (Minkowski excess 0.0023%)
+JTERMS2 N=4 J=400 t: nP 1.369856465924e-04 nPk 1.364365e-04 8.951344e-07 5.947142e-09 nD 8.112942343008e-05 nR0 7.498434266361e-07 tailX 5.215316e-14 tailXm 5.967012e-14 tailB 6.499012e-27 ann 7.360351e-12 near 2.188649208617e-04 | D4 34938 terms, deg2 10, tot 10, Q degree 2, budgets 2,4,6,8,10 (46.8 s)
+JTERMS2 N=4 J=500 t: nP 1.093856457400e-04 nPk 1.090346e-04 5.721234e-07 3.038144e-09 nD 3.290517376819e-05 nR0 3.056469121154e-07 tailX 1.591830e-17 tailXm 1.768302e-17 tailB 1.114018e-33 ann 2.184443e-15 near 1.425964664225e-04 | D4 34938 terms, deg2 10, tot 10, Q degree 2, budgets 2,4,6,8,10 (45.0 s)
+JTERMS2 N=4 J=600 t: nP 9.104218099387e-05 nPk 9.079860e-05 3.969555e-07 1.755572e-09 nD 1.576491608927e-05 nR0 1.469227015029e-07 tailX 4.850365e-21 tailXm 5.287447e-21 tailB 1.890970e-40 ann 6.532464e-19 near 1.069540197846e-04 | D4 34938 terms, deg2 10, tot 10, Q degree 2, budgets 2,4,6,8,10 (45.2 s)
+INFO C-REP-PROP N=4 t: J = 300 nD, nR0 against out_kt_c_t_trade_v1_1_tn4.out mode fbm (its own builders): worst relative difference 2.83e-03
+INFO MAJFIX N=4 t: cap calls 24, steps 5916, atom splits 1080
+INFO LOSS N=4 J=300 t (nD law per order): near law 4.469179e-04 vs near 4.462811e-04: 0.143%
+INFO LOSS N=4 J=300 t (nD law (300/J)^4): near law 4.469119e-04 vs near 4.462811e-04: 0.141%
+L-nP N=4 J=400 t: 1.369856e-04 <= law 1.375788e-04 (ratio 0.995689) -> PASS
+L-nD-s N=4 J=400 t: 8.112942e-05 <= law 8.247258e-05 (ratio 0.983714) -> PASS
+L-nD-o N=4 J=400 t: 8.112942e-05 <= law 8.219985e-05 (ratio 0.986978) -> PASS
+L-nR0 N=4 J=400 t: 7.498434e-07 <= law 7.559476e-07 (ratio 0.991925) -> PASS
+L-tailX N=4 J=400 t: 5.215316e-14 <= law 6.235961e-14 (ratio 0.836329) -> PASS
+L-ann N=4 J=400 t: 7.360351e-12 <= law 7.644255e-12 (ratio 0.962861) -> PASS
+L-tailB N=4 J=400 t: 6.499012e-27 <= law 3.734117e-20 (ratio 0.000000) -> PASS
+INFO LOSS N=4 J=400 t (nD law per order): near law 2.205346e-04 vs near 2.188649e-04: 0.763%
+INFO LOSS N=4 J=400 t (nD law (300/J)^4): near law 2.208073e-04 vs near 2.188649e-04: 0.887%
+L-nP N=4 J=500 t: 1.093856e-04 <= law 1.099178e-04 (ratio 0.995159) -> PASS
+L-nD-s N=4 J=500 t: 3.290517e-05 <= law 3.378077e-05 (ratio 0.974080) -> PASS
+L-nD-o N=4 J=500 t: 3.290517e-05 <= law 3.360168e-05 (ratio 0.979272) -> PASS
+L-nR0 N=4 J=500 t: 3.056469e-07 <= law 3.096361e-07 (ratio 0.987116) -> PASS
+L-tailX N=4 J=500 t: 1.591830e-17 <= law 1.892858e-17 (ratio 0.840966) -> PASS
+L-ann N=4 J=500 t: 2.184443e-15 <= law 2.320331e-15 (ratio 0.941436) -> PASS
+L-tailB N=4 J=500 t: 1.114018e-33 <= law 3.734117e-20 (ratio 0.000000) -> PASS
+INFO LOSS N=4 J=500 t (nD law per order): near law 1.438291e-04 vs near 1.425965e-04: 0.864%
+INFO LOSS N=4 J=500 t (nD law (300/J)^4): near law 1.440082e-04 vs near 1.425965e-04: 0.990%
+L-nP N=4 J=600 t: 9.104218e-05 <= law 9.151763e-05 (ratio 0.994805) -> PASS
+L-nD-s N=4 J=600 t: 1.576492e-05 <= law 1.629088e-05 (ratio 0.967714) -> PASS
+L-nD-o N=4 J=600 t: 1.576492e-05 <= law 1.618288e-05 (ratio 0.974173) -> PASS
+L-nR0 N=4 J=600 t: 1.469227e-07 <= law 1.493230e-07 (ratio 0.983926) -> PASS
+L-tailX N=4 J=600 t: 4.850365e-21 <= law 5.745566e-21 (ratio 0.844193) -> PASS
+L-ann N=4 J=600 t: 6.532464e-19 <= law 7.043111e-19 (ratio 0.927497) -> PASS
+L-tailB N=4 J=600 t: 1.890970e-40 <= law 3.734117e-20 (ratio 0.000000) -> PASS
+INFO LOSS N=4 J=600 t (nD law per order): near law 1.078498e-04 vs near 1.069540e-04: 0.838%
+INFO LOSS N=4 J=600 t (nD law (300/J)^4): near law 1.079578e-04 vs near 1.069540e-04: 0.939%
+FORMAT M4_KILLTEST_PROP_v1 FLOAT
+ITEM jtn4 mode prop cpu 216.6 s, peak resident memory 1863 MiB
+VERDICT VALID

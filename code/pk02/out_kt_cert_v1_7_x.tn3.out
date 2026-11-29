@@ -1,0 +1,16 @@
+kt_cert_v1_7 sha256 efe4c40db1b82f7d6e4106d7a5e1f878c6d3cac2405b9c1d56c4cab86c24b5ab ITEM=x.tn3 LIM=360 (RLIMIT_CPU soft 360, hard 365)
+C-HASH PASS (5 engine files, 1 own files, 11 predecessor outputs, 6 inputs, 4 trial-set files, 12 float references, 1 replay record)
+ENV: python-flint 0.9.0, numpy 2.5.3, python 3.14.4, ctx.prec 512
+FORMAT KT_CERT_RECORD_v1_7 CERTIFIED
+KERNEL arbeng_c2b_v2.py fb8cd1b5162930b1e9ff83c35fb652575a9f2ff1649f733c5d45bdf7f7762993 ctx.prec 512
+C-TILT (a) N=3: c_m 0.59545911617622549 >= -log(1 - a)/(2a) = 0.595459116176 (a 0.30250000000000005), c_e 0.61984319809502719 >= -log(1 - a)/(2a) = 0.619843198095 (a 0.35999999999999999), c_pp 1.3625639128541667 >= -log(1 - a)/(2a) = 1.36256391285 (a 0.91806662960623808); a_pp 0.91806662960623808 >= sin^2(asin rho_m + delta) = 0.918066629606; Chernoff lambdas 0.45 0.5 > 0 -> PASS
+PLANT-TILT N=3: c_m (1 - 1e-9) passes the rate test: False; a lambda = 1e3 tilt certified positive definite: False -> FIRES
+EXPLICIT N=3 t: series and conditional expectations to order 3, 120.2 s
+K-ORTH N=3: |B0(e1,e1) - 1| <= 9.90e-13, |B0(e3,e3) - 1| <= 5.26e-11, |B0(e1,e3)| <= 1.94e-12 -> PASS (126.1 s)
+EXPLICIT N=3 t  : m0 0.667284257131754 0.03262379212491944 0.004752868856831205 0.017610031549484224 | m1 0.3012403641629469 0.02799212353124071 0.0054362363299256455 0.012629141227800733 | m2 0.18437296744468767 0.025172814028337598 0.006068465416319668 0.011101879412308335 | m3 0.14173783236765303 0.02155284071341157 0.00705672986805439 0.009967421647161245; |r0| <= 5.15e-17 |r1| <= 2.602659e-03 |r2| <= 2.375848e-01; deg r3 7 (126.2 s)
+K-T0 N=3: |r0| <= 5.15e-17, psi coefficient 0.667284257132 vs exact 0.667284257132, e1 coefficient 3.26e-02 -> PASS
+C-KTC0 N=3: t's C = |r1|_B0 2.602659e-03 (from the midpoint of the B0 ball; the printed upper value is 2.602659e-03) vs out_kt_c0_v1_1's C_t 2.602659e-03: rel 9.5e-08 (tolerance 5e-7) -> PASS
+K-INV N=3 t: leading residual order 1, X share 4.3e-16 -> PASS
+HANDOFF N=3 t x: hand_kt_cert_v1_7_x.tn3.txt sha256 ba91bfcd5d7290feea2f0f63526f3084203fa282dff1d3f3622b2f6998809916 (196570 bytes, 2285 rows; cpu 126.3 s)
+ITEM x.tn3 cpu 126.4 s, peak resident memory 3391 MiB
+VERDICT VALID

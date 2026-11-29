@@ -1,0 +1,30 @@
+kt_cert_v1_8 sha256 bbabfb08b8b60c9d8b9615db45e53dede10058fc40b773c2b45fdc3ca2c5eda5 ITEM=tA.e1n3 LIM=6 (RLIMIT_CPU soft 6, hard 11)
+C-HASH PASS (5 engine files, 2 own files, 11 predecessor outputs, 6 inputs, 4 trial-set files, 12 float references, 1 replay record)
+ENV: python-flint 0.9.0, numpy 2.5.3, python 3.14.4, ctx.prec 512
+FORMAT KT_CERT_RECORD_v1_8 CERTIFIED
+KERNEL arbeng_c2b_v2.py 12c839a6dcde8028d61e88dad31ad3dc3bf0faae850e8f9065407e3ace092cb0 ctx.prec 512
+C-TILT (a) N=3: c_m 0.59545911617622549 >= -log(1 - a)/(2a) = 0.595459116176 (a 0.30250000000000005), c_e 0.61984319809502719 >= -log(1 - a)/(2a) = 0.619843198095 (a 0.35999999999999999), c_pp 1.3625639128541667 >= -log(1 - a)/(2a) = 1.36256391285 (a 0.91806662960623808); a_pp 0.91806662960623808 >= sin^2(asin rho_m + delta) = 0.918066629606; Chernoff lambdas 0.45 0.5 > 0 -> PASS
+PLANT-TILT N=3: c_m (1 - 1e-9) passes the rate test: False; a lambda = 1e3 tilt certified positive definite: False -> FIRES
+C-IMPORT N=3: majfix_v1_1 from /mnt/g2/release/root/code/pk02/majfix_v1_1.py -> PASS
+C-RADV N=3: main chart (a_m, 4 a_m; a_e, 4 a_e) and annulus (a_m, 4 a_m; a_pp, 4 a_pp) vectors -> PASS; PLANT-RADV (today's AVt on the annulus) -> FIRES
+PLANT-TRADE-POS N=3: the expanded D2 (cross coefficient -2) given to the cap -> FIRES
+C-P0SUB N=3 e1 tA: xibar (inner and outer, l = 0..5) evaluated vs the direct expansion (l = 0: Q/2 + t cfac D2/8; l >= 1: today's entries): 0 mismatches -> PASS
+MAJFIX N=3 e1 tA: pi0'' budget 1 (today's degree), radii a_pp on sigma''
+C-MAJ-SAMPLE N=3 e1 tA: 1 cells x 503 points x 3 tau0 (seed 20261110; annulus), 0 failing -> PASS; PLANT-MAJ-SAMPLE (today's xibar l0): 3 failing cells, 15 at the fixed points -> FIRES
+MAJFIX N=3 e1 tA: pi0'' budget 1 (today's degree), radii a_pp on sigma''
+STAGE-CPU N=3 e1: tail polynomial A (4 terms, degree 1, Q degree 1) done at cpu 0.3 s
+STAGE-CPU N=3 e1: tail table A0 (degree 2; 0 rank-deficient subsets as exact zeros) done at cpu 0.3 s
+C-SING N=3 e1 A0: 55 subsets kept (full rank; det balls identical to direct), 0 dropped (rank-deficient; det balls contain 0, largest radius 0.00e+00), all 55 allowed subsets covered; degree-4 tables with and without the rule overlap in 826 moments -> PASS
+PLANT-SING N=3: the rule with X0's column of W10 zeroed stops -> FIRES
+TAIL N=3 e1 A0: e^{-lam J c} N E[F^2] = 2.579600990e-18 +- 4.2e-169 (rel 1.6e-151)
+STAGE-CPU N=3 e1: tail table A1 (degree 2; 0 rank-deficient subsets as exact zeros) done at cpu 0.4 s
+C-SING N=3 e1 A1: 55 subsets kept (full rank; det balls identical to direct), 0 dropped (rank-deficient; det balls contain 0, largest radius 0.00e+00), all 55 allowed subsets covered; degree-4 tables with and without the rule overlap in 826 moments -> PASS
+TAIL N=3 e1 A1: e^{-lam J c} N E[F^2] = 9.839368796e-19 +- 6.8e-170 (rel 6.9e-152)
+STAGE-CPU N=3 e1: tail table A2 (degree 2; 0 rank-deficient subsets as exact zeros) done at cpu 0.4 s
+C-SING N=3 e1 A2: 55 subsets kept (full rank; det balls identical to direct), 0 dropped (rank-deficient; det balls contain 0, largest radius 0.00e+00), all 55 allowed subsets covered; degree-4 tables with and without the rule overlap in 826 moments -> PASS
+TAIL N=3 e1 A2: e^{-lam J c} N E[F^2] = 2.579600990e-18 +- 1.9e-169 (rel 7.2e-152)
+HANDOFF N=3 e1 tA: hand_kt_cert_v1_8_tA.e1n3.txt sha256 9a2535d7c4f013741b173e3e61917d8b860e0e13a9529a149ebbabd21c9e7ae6 (512 bytes, 3 rows; cpu 0.4 s)
+C-TILT (b) N=3: 3 positive-definiteness tests (tilt A0, tilt A1, tilt A2), all certified: True; smallest leading minor lower end 8.992e+00 -> PASS
+C-TMONO N=3 e1 tA: ann pi0pp (capped): 2 polynomials, 0 coefficients not certainly >= 0 -> PASS
+ITEM tA.e1n3 cpu 0.4 s, peak resident memory 78 MiB
+VERDICT VALID

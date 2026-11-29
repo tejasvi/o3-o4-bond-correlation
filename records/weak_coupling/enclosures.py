@@ -134,7 +134,7 @@ Ph_tot, Php = prod_minus_one_over_w([u_rho, u_N, u_beta, u_sigh])
 # a2^h/u0 = pref0*[ -sig_h psi2(0)/w + nu2 sqrt2 beta_w (1-sig_h) cos th2 - sig_h (gamma/w) nu2 sin th2 ];  sqrt2 cos th = cos eps - sin eps
 # a2^h/u0 - 2 = 2[Ph*nu2*cos eps2 - 1] - 2 Ph nu2 sin eps2 + small ; a4^h/u0 - 2 = 2[Ph nu4 cos eps4 - 1] + 2 Ph nu4 sin eps4 + small
 inner_h, _ = prod_minus_one_over_w([u_rho, u_N, u_beta, u_sigh, u_nu, u_c])
-small_h = pref0 * (I(-1, 1) * w * sigh_w2 * psi0w.b * w / J0.b * 0 + I(-1, 1) * (w * sigh_w2 * psi0w.b * J + w * w * sigh_w2 * J * gamJ3))
+small_h = pref0 * (I(-1, 1) * w * sigh_w2 * psi0w.b * w / J0.b * 0 + I(-1, 1) * (w * sigh_w2 * psi0w.b * J + w * w * sigh_w2 * gamJ3))
 d2h = 2 * J * inner_h - 2 * Php * nu2 * sinJ + small_h
 d4h = 2 * J * inner_h + 2 * Php * nu4 * sinJ + small_h
 print('h (unit as above):'); show('delta2^h/J', d2h); show('delta4^h/J', d4h)

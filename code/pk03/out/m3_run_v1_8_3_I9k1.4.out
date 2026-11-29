@@ -1,0 +1,277 @@
+m3_run_v1_8_3 item I9k1.4 LIM 540; script sha256 d2d7f1709b5b16180869389660eeaa2fb2bb11aa9eef9337cca3ff6703e5283c; python 3.14.4
+STAGE-CPU C-HASH start 0.05 s
+C-HASH (10 modules, the kernel files, 37 inputs) -> PASS
+PLANT-HASH (m3_scal_v2 against a sha with its last digit changed) -> FIRES
+C-IMPORT (generic names from their pinned files in /mnt/g2/release/root/code/pk03; kernel arbeng_ma_v1_3 and arb kernel arbeng_ma_stub_v1_1 from /mnt/g2/release/root/code/pk02) -> PASS
+STAGE-CPU C-VALIDATED start 0.16 s
+C-VALIDATED (layer arbeng_ma_v1_3:9530f2c3; 5 validation records with exactly ["VERDICT VALID"] and the close by sha256; TAG '') -> PASS
+PLANT-DENY (arbeng_ma_v1_1 placed in a copy of VALIDATED must still be refused the certified tag) -> FIRES
+C-SERIES (no *_series( call in 10 modules, the kernel files and this script) -> PASS
+PLANT-SERIES (a planted *_series( call must be flagged) -> FIRES
+C-PREC (flint ctx.prec 512 = the layer's PREC 512) -> PASS
+PRECISION start: iv.dps 40 (iv.prec 136); flint ctx.prec 512, ctx.cap 10; env M-e probes PASS (round-to-nearest both signs; subnormals kept in python and numpy); numpy 2.5.3; arbeng_ma_v1_3; ctx.prec 512, ctx.cap 10; static check PASS (no series function, no ctx.cap assignment, no sequential numpy accumulation)
+C-CX (M3's own mp.iv <-> arb crossings: round trips contain their sources) -> PASS
+PLANT-CX (the unsigned to_man_exp form must lose -1/3) -> FIRES
+C-CX2 (asymmetric straddling and zero-end intervals [-0.25, 0.75], [-0.75, 0.25], [-0.5, 0]: iv -> arb holds both ends, arb -> iv holds the source) -> PASS
+PLANT-CX2 (the unsigned to_man_exp form of [-0.25, 0.75] must lose -0.25) -> FIRES
+PLANT-GUARD (an mp.iv value handed to either kernel converter must raise) -> FIRES
+C-FALLBACK-PATH (a forced MAFallback: the arb kernel's E2 [-330.000000000 +/- 2.94e-12] overlaps the layer's [-330.000000000 +/- 2.64e-11]) -> PASS
+PLANT-FALLBACK-ONLY (a ValueError in the layer's E2 must reach the caller) -> FIRES
+STAGE-CPU I9 keys piece 1 start 0.17 s
+C-GRAPH-LIST (I9: couplings equal the list's columns ['vac', 'int', 'vac'] as a set; pairs [(0, 1), (0, 2), (1, 2), (3, 6), (6, 7), (6, 8), (7, 8)] equal the list's) -> PASS
+PLANT-GRAPH-LIST (I9: the pair list without its first pair) -> FIRES
+C-HANDOFF (m3_run_v1_8_3_I9u.4.json: producer record VERDICT lines exactly ['VERDICT VALID'], file sha256, END checksum, header) -> PASS
+C-HANDOFF (m3_run_v1_8_3_I9c.4.json: producer record VERDICT lines exactly ['VERDICT VALID'], file sha256, END checksum, header) -> PASS
+PIECE-START I9 piece 1 resumes at entry 0 after 0 capped piece(s); stop factor 1.5
+C-RULE (I9: the reference radii^2 = min(80 G_vv/300, 0.6) and rho'^2 = 0.7^2, G_vv the certified mids: max relative difference 4.7e-16 (tol 1e-12)) -> PASS
+PLANT-RULE (I9: 80 and 0.6 times 1.01) -> FIRES
+PREP tilts: c certainly positive definite, p certainly positive definite
+C-TILT (a) 9 tilt rates rounded up from their mp.iv enclosures; (b) both tilts certainly positive definite (lowest pivots 2.241056025892169, 2.239486019390087) -> PASS
+C-PREP-REF (I9: m3ref_v1_15_V9I.4.all_z9sym.out PREPJSON of family V9I, N 4, J 300.0) -> PASS
+GDATA-CPU Iht,1: 2.14 s (group series, majorants and F_i)
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 8 caps {1: 6}: 5863 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 8 caps {1: 6}: 4.23 s
+UNIT Iht,1 ak: 4.25 s
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 4 caps {1: 12}: 77 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 4 caps {1: 12}: 0.09 s
+UNIT Iht,1 m0u: 0.09 s
+TABLE c forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 4 caps {1: 12}: 77 exact zeros
+TABLE-CPU c forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 4 caps {1: 12}: 0.09 s
+UNIT Iht,1 m0c: 0.09 s
+TABLE u forms [10] D 4 caps None: 0 exact zeros
+TABLE-CPU u forms [10] D 4 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|0|4|u: 0.00 s
+TABLE u forms [3, 6, 12, 13, 14, 15] D 12 caps None: 15 exact zeros
+TABLE-CPU u forms [3, 6, 12, 13, 14, 15] D 12 caps None: 0.06 s
+UNIT Iht,1 g|1|ser|1|4|u: 0.06 s
+TABLE u forms [0, 2] D 8 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 2] D 8 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|1|4|u: 0.00 s
+TABLE u forms [12] D 4 caps None: 0 exact zeros
+TABLE-CPU u forms [12] D 4 caps None: 0.00 s
+UNIT Iht,1 g|1|ser|0|4|u: 0.00 s
+TABLE u forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 128 exact zeros
+TABLE-CPU u forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 6.39 s
+UNIT Iht,1 g|1|ser|2|4|u: 6.59 s
+TABLE u forms [0, 2] D 12 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 2] D 12 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|2|4|u: 0.01 s
+TABLE u forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 128 exact zeros
+TABLE-CPU u forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 28.29 s
+UNIT Iht,1 g|1|ser|3|4|u: 34.64 s
+TABLE u forms [0, 2] D 16 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 2] D 16 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|3|4|u: 0.00 s
+TABLE c forms [10] D 4 caps None: 0 exact zeros
+TABLE-CPU c forms [10] D 4 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|0|4|c: 0.00 s
+TABLE c forms [3, 6, 12, 13, 14, 15] D 12 caps None: 15 exact zeros
+TABLE-CPU c forms [3, 6, 12, 13, 14, 15] D 12 caps None: 0.06 s
+UNIT Iht,1 g|1|ser|1|4|c: 0.06 s
+TABLE c forms [0, 2] D 8 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 2] D 8 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|1|4|c: 0.00 s
+TABLE c forms [12] D 4 caps None: 0 exact zeros
+TABLE-CPU c forms [12] D 4 caps None: 0.00 s
+UNIT Iht,1 g|1|ser|0|4|c: 0.00 s
+TABLE c forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 128 exact zeros
+TABLE-CPU c forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 4.61 s
+UNIT Iht,1 g|1|ser|2|4|c: 4.73 s
+TABLE c forms [0, 2] D 12 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 2] D 12 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|2|4|c: 0.00 s
+TABLE c forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 128 exact zeros
+TABLE-CPU c forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 25.09 s
+UNIT Iht,1 g|1|ser|3|4|c: 31.26 s
+TABLE c forms [0, 2] D 16 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 2] D 16 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|3|4|c: 0.00 s
+TABLE c forms [10] D 8 caps None: 0 exact zeros
+TABLE-CPU c forms [10] D 8 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|0|8|c: 0.00 s
+TABLE c forms [12] D 8 caps None: 0 exact zeros
+TABLE-CPU c forms [12] D 8 caps None: 0.00 s
+UNIT Iht,1 g|1|ser|0|8|c: 0.00 s
+TABLE c forms [0, 2, 10] D 4 caps None: 1 exact zeros
+TABLE-CPU c forms [0, 2, 10] D 4 caps None: 0.00 s
+UNIT Iht,1 g|0|bar|0|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|4|2|c: 0.49 s
+UNIT Iht,1 g|0|bar|1|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|3|2|c: 0.17 s
+UNIT Iht,1 g|0|bar|2|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|2|2|c: 0.06 s
+UNIT Iht,1 g|0|bar|3|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|1|2|c: 0.01 s
+UNIT Iht,1 g|0|bar|4|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|0|2|c: 0.01 s
+TABLE p forms [0, 2, 10] D 8 caps None: 1 exact zeros
+TABLE-CPU p forms [0, 2, 10] D 8 caps None: 0.00 s
+UNIT Iht,1 g|0|barp|0|4|p: 0.01 s
+TABLE p forms [3, 6, 7, 8, 12, 13, 14, 15] D 24 caps None: 128 exact zeros
+TABLE-CPU p forms [3, 6, 7, 8, 12, 13, 14, 15] D 24 caps None: 97.53 s
+UNIT Iht,1 g|1|barp|0|4|p: 99.25 s
+GDATA-CPU Iht,1: 2.35 s (group series, majorants and F_i)
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 8 caps {1: 6}: 5863 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 8 caps {1: 6}: 3.81 s
+UNIT Iht,1 ak: 3.83 s
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 4 caps {1: 12}: 77 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 4 caps {1: 12}: 0.10 s
+UNIT Iht,1 m0u: 0.10 s
+TABLE c forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 4 caps {1: 12}: 77 exact zeros
+TABLE-CPU c forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 4 caps {1: 12}: 0.09 s
+UNIT Iht,1 m0c: 0.09 s
+GDATA-CPU Iht,1: 2.29 s (group series, majorants and F_i)
+TABLE u forms [10] D 4 caps None: 0 exact zeros
+TABLE-CPU u forms [10] D 4 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|0|4|u: 0.00 s
+TABLE u forms [3, 6, 12, 13, 14, 15] D 12 caps None: 15 exact zeros
+TABLE-CPU u forms [3, 6, 12, 13, 14, 15] D 12 caps None: 0.06 s
+UNIT Iht,1 g|1|ser|1|4|u: 0.06 s
+TABLE u forms [0, 2] D 8 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 2] D 8 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|1|4|u: 0.00 s
+TABLE u forms [12] D 4 caps None: 0 exact zeros
+TABLE-CPU u forms [12] D 4 caps None: 0.00 s
+UNIT Iht,1 g|1|ser|0|4|u: 0.00 s
+TABLE u forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 128 exact zeros
+TABLE-CPU u forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 5.12 s
+UNIT Iht,1 g|1|ser|2|4|u: 5.24 s
+TABLE u forms [0, 2] D 12 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 2] D 12 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|2|4|u: 0.00 s
+TABLE u forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 128 exact zeros
+TABLE-CPU u forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 25.49 s
+UNIT Iht,1 g|1|ser|3|4|u: 31.81 s
+TABLE u forms [0, 2] D 16 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 2] D 16 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|3|4|u: 0.01 s
+TABLE c forms [10] D 4 caps None: 0 exact zeros
+TABLE-CPU c forms [10] D 4 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|0|4|c: 0.00 s
+TABLE c forms [3, 6, 12, 13, 14, 15] D 12 caps None: 15 exact zeros
+TABLE-CPU c forms [3, 6, 12, 13, 14, 15] D 12 caps None: 0.06 s
+UNIT Iht,1 g|1|ser|1|4|c: 0.07 s
+TABLE c forms [0, 2] D 8 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 2] D 8 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|1|4|c: 0.00 s
+TABLE c forms [12] D 4 caps None: 0 exact zeros
+TABLE-CPU c forms [12] D 4 caps None: 0.00 s
+UNIT Iht,1 g|1|ser|0|4|c: 0.00 s
+TABLE c forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 128 exact zeros
+TABLE-CPU c forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 5.90 s
+UNIT Iht,1 g|1|ser|2|4|c: 6.11 s
+TABLE c forms [0, 2] D 12 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 2] D 12 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|2|4|c: 0.01 s
+TABLE c forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 128 exact zeros
+TABLE-CPU c forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 26.62 s
+UNIT Iht,1 g|1|ser|3|4|c: 32.51 s
+TABLE c forms [0, 2] D 16 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 2] D 16 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|3|4|c: 0.00 s
+TABLE c forms [10] D 8 caps None: 0 exact zeros
+TABLE-CPU c forms [10] D 8 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|0|8|c: 0.00 s
+TABLE c forms [12] D 8 caps None: 0 exact zeros
+TABLE-CPU c forms [12] D 8 caps None: 0.00 s
+UNIT Iht,1 g|1|ser|0|8|c: 0.00 s
+TABLE c forms [0, 2, 10] D 4 caps None: 1 exact zeros
+TABLE-CPU c forms [0, 2, 10] D 4 caps None: 0.00 s
+UNIT Iht,1 g|0|bar|0|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|4|2|c: 0.49 s
+UNIT Iht,1 g|0|bar|1|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|3|2|c: 0.18 s
+UNIT Iht,1 g|0|bar|2|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|2|2|c: 0.05 s
+UNIT Iht,1 g|0|bar|3|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|1|2|c: 0.01 s
+UNIT Iht,1 g|0|bar|4|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|0|2|c: 0.01 s
+TABLE p forms [0, 2, 10] D 8 caps None: 1 exact zeros
+TABLE-CPU p forms [0, 2, 10] D 8 caps None: 0.00 s
+UNIT Iht,1 g|0|barp|0|4|p: 0.01 s
+TABLE p forms [3, 6, 7, 8, 12, 13, 14, 15] D 24 caps None: 128 exact zeros
+TABLE-CPU p forms [3, 6, 7, 8, 12, 13, 14, 15] D 24 caps None: 99.36 s
+UNIT Iht,1 g|1|barp|0|4|p: 101.10 s
+GDATA-CPU Iht,1: 2.27 s (group series, majorants and F_i)
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 8 caps {1: 6}: 5863 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 8 caps {1: 6}: 3.85 s
+UNIT Iht,1 ak: 3.87 s
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 4 caps {1: 12}: 77 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 4 caps {1: 12}: 0.10 s
+UNIT Iht,1 m0u: 0.10 s
+TABLE c forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 4 caps {1: 12}: 77 exact zeros
+TABLE-CPU c forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15] D 4 caps {1: 12}: 0.09 s
+UNIT Iht,1 m0c: 0.09 s
+TABLE u forms [10] D 4 caps None: 0 exact zeros
+TABLE-CPU u forms [10] D 4 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|0|4|u: 0.00 s
+TABLE u forms [3, 6, 12, 13, 14, 15] D 12 caps None: 15 exact zeros
+TABLE-CPU u forms [3, 6, 12, 13, 14, 15] D 12 caps None: 0.06 s
+UNIT Iht,1 g|1|ser|1|4|u: 0.07 s
+TABLE u forms [0, 2] D 8 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 2] D 8 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|1|4|u: 0.00 s
+TABLE u forms [12] D 4 caps None: 0 exact zeros
+TABLE-CPU u forms [12] D 4 caps None: 0.00 s
+UNIT Iht,1 g|1|ser|0|4|u: 0.00 s
+TABLE u forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 128 exact zeros
+TABLE-CPU u forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 4.62 s
+UNIT Iht,1 g|1|ser|2|4|u: 4.75 s
+TABLE u forms [0, 2] D 12 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 2] D 12 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|2|4|u: 0.00 s
+TABLE u forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 128 exact zeros
+TABLE-CPU u forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 26.98 s
+UNIT Iht,1 g|1|ser|3|4|u: 33.49 s
+TABLE u forms [0, 2] D 16 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 2] D 16 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|3|4|u: 0.00 s
+GDATA-CPU Iht,1: 2.23 s (group series, majorants and F_i)
+TABLE c forms [10] D 4 caps None: 0 exact zeros
+TABLE-CPU c forms [10] D 4 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|0|4|c: 0.00 s
+TABLE c forms [3, 6, 12, 13, 14, 15] D 12 caps None: 15 exact zeros
+TABLE-CPU c forms [3, 6, 12, 13, 14, 15] D 12 caps None: 0.07 s
+UNIT Iht,1 g|1|ser|1|4|c: 0.07 s
+TABLE c forms [0, 2] D 8 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 2] D 8 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|1|4|c: 0.00 s
+TABLE c forms [12] D 4 caps None: 0 exact zeros
+TABLE-CPU c forms [12] D 4 caps None: 0.00 s
+UNIT Iht,1 g|1|ser|0|4|c: 0.00 s
+TABLE c forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 128 exact zeros
+TABLE-CPU c forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 4.20 s
+UNIT Iht,1 g|1|ser|2|4|c: 4.31 s
+TABLE c forms [0, 2] D 12 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 2] D 12 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|2|4|c: 0.00 s
+TABLE c forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 128 exact zeros
+TABLE-CPU c forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 23.77 s
+UNIT Iht,1 g|1|ser|3|4|c: 29.39 s
+TABLE c forms [0, 2] D 16 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 2] D 16 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|3|4|c: 0.00 s
+TABLE c forms [10] D 8 caps None: 0 exact zeros
+TABLE-CPU c forms [10] D 8 caps None: 0.00 s
+UNIT Iht,1 g|0|ser|0|8|c: 0.00 s
+TABLE c forms [12] D 8 caps None: 0 exact zeros
+TABLE-CPU c forms [12] D 8 caps None: 0.00 s
+UNIT Iht,1 g|1|ser|0|8|c: 0.00 s
+TABLE c forms [0, 2, 10] D 4 caps None: 1 exact zeros
+TABLE-CPU c forms [0, 2, 10] D 4 caps None: 0.00 s
+UNIT Iht,1 g|0|bar|0|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|4|2|c: 0.44 s
+UNIT Iht,1 g|0|bar|1|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|3|2|c: 0.15 s
+UNIT Iht,1 g|0|bar|2|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|2|2|c: 0.05 s
+UNIT Iht,1 g|0|bar|3|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|1|2|c: 0.01 s
+UNIT Iht,1 g|0|bar|4|2|c: 0.00 s
+UNIT Iht,1 g|1|bar|0|2|c: 0.01 s
+TABLE p forms [0, 2, 10] D 8 caps None: 1 exact zeros
+TABLE-CPU p forms [0, 2, 10] D 8 caps None: 0.00 s
+UNIT Iht,1 g|0|barp|0|4|p: 0.01 s
+CAP-STOP SIGXCPU at cpu 540.1 s in stage I9 keys piece 1
+VERDICT INCOMPLETE (CAP-STOP)

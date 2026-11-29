@@ -153,7 +153,7 @@ INPUTS = {
     (HANDD_IN, 'm3_run_v1_8_Nc.3.json'): '26f8b56a0786d0012622ca15b7079f6a381106b6ba1f52a68cb1171ec6fabbf1',
     (OWN + '/tmp/r16', 'mock_arbeng_v1_4.py'): '324ae7e77e67c7f8fc84e7f3819f17de59d46bfcc88f7d14294bab5cf8e4b02e',   # PLANT-MOCK's file
     (MYD, 'S9H_RUN_LIST_v1_1.json'): 'df4212e17a659b03f061c88b6fd0603005a8122a8789f28df1a0867fd8a7b312',   # m3_run_s9h_v1_1: the certified list (C-LIST)
-    (OWN, 'm3_run_v1_10_4.py'): '7091a12185443623e8e1cbc56e42c0029508b84f8feac62fd72780ab77f997a6',   # m3_run_s9h_v1_1: the parent (PARENT_SHA, the prep producer; C-CORE's source)
+    (OWN, 'm3_run_v1_10_4.py'): '6d7b9aef9f75d387190cad4a92378997b05ae0443f8593c780e71df3efd09d33',   # m3_run_s9h_v1_1: the parent (PARENT_SHA, the prep producer; C-CORE's source)
     (HANDD_IN, 'm3_run_v1_10_4_VNu.4.json'): '03367cad8d3e15328d5d2c7b6d6e8c8866069c8a161eb058319ab581e3bce90f',   # m3_run_s9h_v1_1: the parent's prep hand-off
     (OUTD_IN, 'm3_run_v1_10_4_VNu.4.out'): '6ab147b390b0badc41086bf53ec85603a5a093034050837c108b47d02c1096ba',   # m3_run_s9h_v1_1: its producer output
     (HANDD_IN, 'm3_run_v1_10_4_VNu.3.json'): '37119d972e6002ae60bbd0816a530fc2bfa2801b79bc36a7150f27948d5da414',   # m3_run_s9h_v1_1: the parent's prep hand-off

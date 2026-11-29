@@ -1,0 +1,47 @@
+m3ref_v1_15 item V9I.3.all LIM 400; python 3.14.4
+C-COPY (12 pinned copies in /mnt/g2/release/root/code/pk03/pin) -> PASS
+PLANT-COPY (riglap2 bytes plus one byte) -> FIRES
+C-SRC (lapl2 l.63-79, vacmod2 l.8-9 and l.12-13, endw l.16-19, vacrig11f l.166-170, 173-175, 178-186, 196-197, 240-244, 247, 250-287, riglap5s l.22-34 (C-SRC-H) against this file; source shas) -> PASS
+PLANT-SRC (strip_graph text with one character changed) -> FIRES
+C-HASH (15 pk10 inputs and J = 170 records, 4 trial files and 4 S8 lists in pk11/out, 6 m3ref_v1_2 records, the S9 list and 2 m3ref_v1_10 base records) -> PASS
+PLANT-HASH (vacres_K3_N4 against a sha with its last digit changed) -> FIRES
+versions: numpy 2.5.3, scipy 1.18.1; engines from /mnt/g2/release/root/code/pk03/pin
+PLANT-NPGUARD (riglap5b's guarded NPoly product is installed and refuses x^3 times x^2 in base 4) -> FIRES
+TRIAL z9sym
+inputs: N = 3, kbar 0.5514259266145797 (m2_N3_J170.json.b), trial set ts_N3_S_z9sym_v1.json, vacres_K3_N3_sym_v1.json
+family V9I N=3: V 9, F 16, pairs [(0, 1), (1, 2), (0, 2), (6, 7), (7, 8), (6, 8), (3, 6)], NPOLY_B 15, qcap 6, 3 keys: Iht,0, Iht,1, Iht,3
+C-NPB (npoly base 15 for F = 16 forms: 15**16 = 6568408355712890625, below 2**63 = 9223372036854775808) -> PASS
+STAGE-CPU graph 0.00 s
+C-GRAPH (the column specs of D (v1_1, v2), N, E2, FF and L (v2) give strip_graph(2), strip_graph(3), Emix, Efree and strip_graph(4) exactly) -> PASS
+PLANT-GRAPH (D with its T-B coupling times 1 + 1e-12) -> FIRES
+TABLE-START D 16 (cpu so far 1.1 s)
+TABLE-BUILD D 16 F 9 moments 2042975: 4.69 s (cpu so far 5.8 s)
+TABLE-START D 14 (cpu so far 8.0 s)
+TABLE-BUILD D 14 F 9 moments 817190: 1.47 s (cpu so far 9.4 s)
+TABLE-START D 18 (cpu so far 20.5 s)
+TABLE-BUILD D 18 F 9 moments 4686825: 14.71 s (cpu so far 35.2 s)
+TABLE-START D 16 (cpu so far 53.9 s)
+TABLE-BUILD D 16 F 9 moments 2042975: 4.99 s (cpu so far 58.9 s)
+TABLE-START D 18 (cpu so far 139.4 s)
+TABLE-BUILD D 18 F 9 moments 4686825: 14.05 s (cpu so far 153.4 s)
+STAGE-CPU prep J=300 172.82 s (ok True)
+PROFILE prep J=300 {"AllMom2.E2": [30, 130.7], "AllMom2.init": [10, 40.73], "NPoly.mul": [305, 0.02], "pmul": [305, 1.15]}
+C-THETA theta0 0.9500000000000001 reproduces farbase 1.6349818530335018e-55: relative 0.0e+00 -> PASS
+PLANT-THETA (the base times 1 + 1e-9) -> FIRES
+PREPJSON {"family": "V9I", "N": 3, "J": 300.0, "rho": [0.3445428396422637, 0.2969461359352778, 0.34454283964226357, 0.2984629603805553, 0.2419656546232602, 0.29846296038055525, 0.34454283964226357, 0.2969461359352778, 0.3445428396422635], "a_v": [0.11870976834875462, 0.08817700764689249, 0.11870976834875455, 0.08908013871912493, 0.05854737801726284, 0.0890801387191249, 0.11870976834875455, 0.08817700764689249, 0.1187097683487545], "ap": 0.48999999999999994, "ok": true, "tree": [1.2637626158259734, 1.2637626158259734, 1.2637626158259734, 1.2637626158259734, 1.0, 1.0, 1.0, 1.0], "theta0": 0.9500000000000001, "logmain": -57.462250902323056, "cpu_prep": 172.82, "rE": 2.710545760252355e-07, "rE_parts": {"t4|H4|": 1.3529665895823966e-08, "t5 h5/120": 5.151054700595979e-09, "t4 H2^2/2": 2.0614986177611624e-08, "t6 h3^2/72": 5.35481527836666e-10, "t4|H1H3|": 4.6841250244083875e-08, "t5|H1H4|": 1.3658428337832783e-09, "t6|H1|h5/120": 6.799955308259704e-10, "t5|H2|h3/6": 6.3363873494410516e-09, "t4 H1^2|H2|/2": 1.1690937149480945e-07, "t5 H1^2 h3/12": 2.0379104232176145e-08, "t5|H1|h2^2/8": 3.751830723172054e-08, "E2^3 term": 1.1931288065269785e-09}, "nE": [1.0, 1.5592765318512838, 3.3861320624255202, 12.819318191046664], "nE4": [1.0, 3.3087399405099904, 43.29540066953181, 9345.282961273018], "nC8": 0.0493881595191427, "nC6": 0.023825331663297512, "Nc": 1.0117941683623615, "Np": 1.0153897325631966, "Pout": 3.823518829762436e-17, "Pout_p": 4.248939172607561e-17, "farbase": 1.6349818530335018e-55}
+KEYJSON {"family": "V9I", "N": 3, "J": 300.0, "key": "Iht,0", "index": 0, "ak": [0.6672842571320248, 0.8529855223943694, 0.9577565032858567, 1.0631808029147134], "B": {"rem": 3.675234667076865e-07, "tail": 7.1406274047401514e-09, "ann": 9.845739194967897e-09, "far": 2.795628262290756e-48}, "err": 3.845098333073945e-07, "cpu": 57.85, "refs": [], "rem_split": {"overflow": 1.37e-08, "F.R_E": 2.57e-07, "rho4": 3.66e-08, "rho4_C8": 2.39e-07, "rho4_C6": 3.66e-08, "R_F": 5.99e-08}}
+STAGE-CPU key Iht,0 J=300 57.85 s
+PROFILE after Iht,0 J=300 {"AllMom2.E": [10, 0.04], "AllMom2.E2": [59, 133.38], "AllMom2.init": [38, 93.37], "NPoly.mul": [7983, 0.51], "pmul": [1011, 2.91]}
+KEYJSON {"family": "V9I", "N": 3, "J": 300.0, "key": "Iht,1", "index": 1, "ak": [0.032623792124601536, 0.0006347712487959623, 0.029897384232440483, 0.0913183247935141], "B": {"rem": 1.624242162781929e-06, "tail": 3.9419946718360524e-08, "ann": 7.33079202581628e-08, "far": 2.912730262297965e-47}, "err": 1.7369700297584524e-06, "cpu": 2.73, "refs": [], "rem_split": {"overflow": 1.33e-07, "F.R_E": 7.06e-07, "rho4": 3.46e-07, "rho4_C8": 6.56e-07, "rho4_C6": 3.46e-07, "R_F": 4.4e-07}}
+STAGE-CPU key Iht,1 J=300 2.73 s
+PROFILE after Iht,1 J=300 {"AllMom2.E": [15, 0.04], "AllMom2.E2": [81, 133.39], "AllMom2.init": [56, 96.09], "NPoly.mul": [7999, 0.51], "pmul": [1073, 2.91]}
+KEYJSON {"family": "V9I", "N": 3, "J": 300.0, "key": "Iht,3", "index": 2, "ak": [0.004752868897381024, 0.6387571824284668, 1.0090351913550948, 1.26393257039868], "B": {"rem": 3.545512503192641e-06, "tail": 7.321221789936778e-08, "ann": 2.201732560647186e-07, "far": 1.8188346515685883e-46}, "err": 3.838897977156728e-06, "cpu": 0.02, "refs": [], "rem_split": {"overflow": 2.2e-07, "F.R_E": 1.25e-06, "rho4": 6.37e-07, "rho4_C8": 1.16e-06, "rho4_C6": 6.37e-07, "R_F": 1.44e-06}}
+STAGE-CPU key Iht,3 J=300 0.02 s
+PROFILE after Iht,3 J=300 {"AllMom2.E": [20, 0.04], "AllMom2.E2": [103, 133.39], "AllMom2.init": [70, 96.1], "NPoly.mul": [8035, 0.51], "pmul": [1157, 2.91]}
+keys done 3 of range 0-2
+C-PREP9-REF (m3ref_v1_10_V3N.3.all_z9sym.out: sha256 pinned, VERDICT lines ['VERDICT VALID']) -> PASS
+C-PREP9 (V9I against V3N at N = 3: 37 prep values, largest relative difference 0.0e+00 at theta0) -> PASS
+PLANT-PREP9 (the base family's rE times 1 + 1e-9) -> FIRES
+V9-INFO V9I N=3: 3 keys; CPU per key: max 57.85 s at Iht,0, total 60.6 s
+STAGE-CPU total 233.59 s
+VERDICT VALID

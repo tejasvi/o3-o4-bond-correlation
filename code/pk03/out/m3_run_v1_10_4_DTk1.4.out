@@ -1,0 +1,247 @@
+m3_run_v1_10_4 item DTk1.4 LIM 540; script sha256 6d7b9aef9f75d387190cad4a92378997b05ae0443f8593c780e71df3efd09d33; python 3.14.4
+STAGE-CPU C-HASH start 0.05 s
+C-HASH (10 modules, the kernel files, 30 inputs) -> PASS
+PLANT-HASH (m3_scal_v2 against a sha with its last digit changed) -> FIRES
+C-IMPORT (generic names from their pinned files in /mnt/g2/release/root/code/pk03; kernel arbeng_ma_v1_4_1 and arb kernel arbeng_ma_stub_v1_1 from /mnt/g2/release/root/code/pk02) -> PASS
+STAGE-CPU C-VALIDATED start 0.17 s
+C-VALIDATED (layer arbeng_ma_v1_4_1:1f58ad80; 5 validation records with exactly ["VERDICT VALID"] and the close by sha256; TAG '') -> PASS
+PLANT-DENY (arbeng_ma_v1_1 placed in a copy of VALIDATED must still be refused the certified tag) -> FIRES
+C-VALREC-RUN (MANIFEST_KT_MA_VAL_v1_6_RUN.sha256: 73 files re-hashed against it, 12 validation outputs with exactly ["VERDICT VALID"]) -> PASS
+PLANT-MOCK (pk03's mock tmp/r16/mock_arbeng_v1_4.py, sha256 324ae7e7, offered as arbeng_ma_v1_4_1.py and under its own name, must be refused the certified tag) -> FIRES
+C-CALLER (m3_bar_v16_1: 3 kernel calls; every E2_combine passes plan= and fallback=False, every load_view an expected sha256, every MomTableU block=; 6 layer calls in E2_ma/lp_moment_ma/lp_ma/pos_ma/E2_ball/e2, each with fallback=False, 6 wanted) -> PASS
+PLANT-CALLER (m3_bar_v16_1 with one E2_combine call's plan= removed) -> FIRES
+PLANT-CALLER-FLAG (m3_bar_v16_1 with pos_ma's fallback=False dropped) -> FIRES
+C-SERIES (no *_series( call in 10 modules, the kernel files and this script) -> PASS
+PLANT-SERIES (a planted *_series( call must be flagged) -> FIRES
+C-PREC (flint ctx.prec 512 = the layer's PREC 512) -> PASS
+PRECISION start: iv.dps 40 (iv.prec 136); flint ctx.prec 512, ctx.cap 10; env M-e probes PASS (round-to-nearest both signs; subnormals kept in python and numpy); numpy 2.5.3; arbeng_ma_v1_4_1; ctx.prec 512, ctx.cap 10; static check PASS (no series function, no ctx.cap assignment, no sequential numpy accumulation)
+C-CX (M3's own mp.iv <-> arb crossings: round trips contain their sources) -> PASS
+PLANT-CX (the unsigned to_man_exp form must lose -1/3) -> FIRES
+C-CX2 (asymmetric straddling and zero-end intervals [-0.25, 0.75], [-0.75, 0.25], [-0.5, 0]: iv -> arb holds both ends, arb -> iv holds the source) -> PASS
+PLANT-CX2 (the unsigned to_man_exp form of [-0.25, 0.75] must lose -0.25) -> FIRES
+PLANT-GUARD (an mp.iv value handed to either kernel converter must raise) -> FIRES
+C-FALLBACK-PATH (a forced MAFallback: the arb kernel's E2 [-330.000000000 +/- 2.94e-12] overlaps the layer's [-330.000000000 +/- 2.64e-11]) -> PASS
+PLANT-FALLBACK-ONLY (a ValueError in the layer's E2 must reach the caller) -> FIRES
+C-EXEMPT (BIGRULE_EXEMPT_v1_10_4_N4.json, sha256 1e12ea4fec58c15ce44891ffac87cb512a90bad67dda10545efc8bfb13c7a917, read-only, N 4: [('DT:SM4,1,2:g|0|ser|3|6|c', 4.724), ('DT:SM4,1,2:g|0|ser|3|6|u', 4.795), ('DT:SM4,2,2:g|0|ser|3|6|c', 4.724), ('DT:SM4,2,2:g|0|ser|3|6|u', 4.795)]) -> PASS
+STAGE-CPU DT keys piece 1 start 0.20 s
+C-GRAPH-LIST (DT: the columns ['vac', 'vac'] give V 6 and 9 edges; the list's 7 pairs [(0, 1), (0, 2), (0, 3), (1, 2), (3, 4), (3, 5), (4, 5)], F 13 (the list: 13); the entries use 7 of them) -> PASS
+PLANT-GRAPH-LIST (DT: the list's pairs without (0, 1), a pair an entry uses) -> FIRES
+C-HANDOFF (m3_run_v1_10_4_VDu.4.json: producer record VERDICT lines exactly ['VERDICT VALID'], file sha256, END checksum, header) -> PASS
+C-HANDOFF (m3_run_v1_10_4_VDc.4.json: producer record VERDICT lines exactly ['VERDICT VALID'], file sha256, END checksum, header) -> PASS
+C-PREP-STAGES (VD: VDu.4 and VDc.4, of VD and VD, scalars ['nE', 'nE4', 'rE', 'rE_parts'] and ['Pout', 'Pout_p', 'alpha_lo', 'farbase', 'nC6', 'nC8']) -> PASS
+PLANT-PART-DROP (Gxt,0,0: its first group without its first factor ['cp', 0, 0]) -> FIRES
+PLANT-PART-DUP (SM4,2,0 with a third xhT01 in group 1 (its own two copies pass C-PART-ID)) -> FIRES
+PLANT-PART-MOVE (Y4 with ['xi', 'MB', 0] moved from group 0 to group 1: C-PART-ID passes, C-PART-RULE must fail) -> FIRES
+PLANT-NORM-REL (entry_moment at NORM_REL 0.02 on [0.97, 1.03] sqrt, [0.91, 1.09] p 6, [0.85, 1.15] p 6, [0.94, 1.06] sqrt and a MAFallback: ['ma', 'ma', 'fb', 'fb', 'fb']; ma, ma, fb, fb, fb wanted) -> FIRES
+PLANT-BIGRULE (declared set {kA}: kA on a 10-moment table with [0.97, 1.03] sqrt, [0.85, 1.15] p 6 and a MAFallback, kB on a 1e7-moment table with [0.85, 1.15] p 6: ['ma', 'big', 'fb', 'fb']; ma, big, fb, fb wanted; the big one's inflation 2.356707e-02 against 1.15^(1/6) - 1 = 2.356707e-02) -> FIRES
+PLANT-TABLE-COUNT (layer tables on 3 forms at D 4: 35 moments, and with the pair form capped at 1: 25; table_moments 35 and 25 wanted) -> FIRES
+PLANT-PARTLINE (part_lines on m0u 0.1, a barp 0.2, a c series norm 0.05 and an undefined u series norm: {'rem': 1.32825, 'tail': 1.265, 'ann': 1.38, 'far': 1.15}, {'rem': 1.32825, 'tail': 1.265, 'ann': 1.38, 'far': 1.15} wanted; part_ok refuses rem at its line x (1 + 1e-6) and a part without big-rule factors at 1.16) -> FIRES
+PLANT-PARTLINE-EXEMPT (an exempt factor of inflation 0.34 beside a non-exempt 0.0666: unwidened rem line 1.226590000, widened 1.643630600; a part at the unwidened line x (1 + 1e-6) must fail, the widened line would pass it) -> FIRES
+PLANT-BIGCAP (cap_over at a cap of 0.10 on inflations 0.05, 0.34 and undefined, with k2 exempt and without) -> FIRES
+PLANT-EXEMPT-E (exempt_over with declared e 4.795: e = 1.1 x 4.795 + 1 ulp refused, e = 1.1 x 4.795 passed; e 4.795 against a declared e lowered by 20%, and an undefined e, refused) -> FIRES
+PLANT-NORM-OK (norm_ok on radius 2.1e-2, midpoint 0 and radius 1.9e-2: [False, False, True]; [False, False, True] wanted) -> FIRES
+PLANT-BUDGET (budget_ok must refuse a norm radius 1.05 NORM_REL and rnd 0.11 x bar, and pass 0.95 NORM_REL with rnd 0.09 x bar) -> FIRES
+PIECE-START DT piece 1 resumes at entry 0 after 0 capped piece(s); stop factor 1.5
+C-RULE (VD: the reference radii^2 = min(80 G_vv/300, 0.6) and rho'^2 = 0.7^2, G_vv the certified mids: max relative difference 4.5e-16 (tol 1e-12)) -> PASS
+PLANT-RULE (VD: 80 and 0.6 times 1.01) -> FIRES
+PREP tilts: c certainly positive definite, p certainly positive definite
+C-TILT (a) 6 tilt rates rounded up from their mp.iv enclosures; (b) both tilts certainly positive definite (lowest pivots 2.9079446291720417, 2.9064250871702875) -> PASS
+C-PREP-REF (VD: m3ref_v1_10_V3D.4.0-32_z9sym.out PREPJSON of family V3D, N 4, J 300.0) -> PASS
+PARTITION Gxt,0,0 rule col: G 2: {["cp", 0, 0], ["xh", "T", 0, 1]} | {["cp", 0, 1]}
+C-PART-ID (Gxt,0,0 rule col: the 2 groups hold exactly the entry's 3 factors as a multiset, none empty; G 2) -> PASS
+C-PART-RULE (Gxt,0,0: the groups against the rule col recomputed from the list's encodings: equal; against the float twin's KEYJSON rule 'col', G 2, partition: equal) -> PASS
+QCAP Gxt,0,0: the largest pair degree of its F_i 5; qcap 6 (the float twin's 6); qcap_of 4.60 s (the groups' series, majorants and F_i)
+BIGRULE-SET Gxt,0,0: 29 norms declared; the big set ['g|0|ser|3|4|u forms 8 D 20 moments 3108105', 'g|0|ser|3|4|c forms 8 D 20 moments 3108105', 'g|0|bar|4|2|c forms 8 D 18 moments 1562275', 'g|0|barp|0|4|p forms 8 D 24 moments 10518300']
+GDATA-CPU Gxt,0,0: 0.01 s (group series, majorants and F_i)
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] D 7 caps {1: 6}: 4011 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] D 7 caps {1: 6}: 1.54 s
+AK-TERMS Gxt,0,0: 0 of 10 terms over FALLBACK_REL 0.001 (largest term radius / |mid| 7.22e-09); totals radius / |mid| ['7.21e-15', '3.42e-13', '1.57e-11', '8.65e-10']; every total passes
+UNIT Gxt,0,0 ak: 1.56 s
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] D 2 caps {1: 12}: 0 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] D 2 caps {1: 12}: 0.01 s
+UNIT Gxt,0,0 m0u: 0.01 s
+TABLE c forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] D 2 caps {1: 12}: 0 exact zeros
+TABLE-CPU c forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] D 2 caps {1: 12}: 0.01 s
+UNIT Gxt,0,0 m0c: 0.01 s
+TABLE u forms [8] D 4 caps None: 0 exact zeros
+TABLE-CPU u forms [8] D 4 caps None: 0.00 s
+UNIT Gxt,0,0 g|0|ser|0|4|u: 0.00 s
+TABLE u forms [10, 11, 12] D 8 caps None: 1 exact zeros
+TABLE-CPU u forms [10, 11, 12] D 8 caps None: 0.00 s
+UNIT Gxt,0,0 g|1|ser|1|4|u: 0.01 s
+TABLE u forms [0, 3, 6, 7, 8, 9] D 12 caps None: 15 exact zeros
+TABLE-CPU u forms [0, 3, 6, 7, 8, 9] D 12 caps None: 0.10 s
+UNIT Gxt,0,0 g|0|ser|1|4|u: 0.11 s
+UNIT Gxt,0,0 g|1|ser|0|4|u: 0.00 s
+TABLE u forms [3, 4, 5, 10, 11, 12] D 12 caps None: 26 exact zeros
+TABLE-CPU u forms [3, 4, 5, 10, 11, 12] D 12 caps None: 0.09 s
+UNIT Gxt,0,0 g|1|ser|2|4|u: 0.12 s
+TABLE u forms [0, 1, 2, 3, 6, 7, 8, 9] D 16 caps None: 128 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 6, 7, 8, 9] D 16 caps None: 8.92 s
+UNIT Gxt,0,0 g|0|ser|2|4|u: 9.05 s
+TABLE u forms [3, 4, 5, 10, 11, 12] D 16 caps None: 26 exact zeros
+TABLE-CPU u forms [3, 4, 5, 10, 11, 12] D 16 caps None: 0.23 s
+UNIT Gxt,0,0 g|1|ser|3|4|u: 0.37 s
+TABLE u forms [0, 1, 2, 3, 6, 7, 8, 9] D 20 caps None: 128 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 6, 7, 8, 9] D 20 caps None: 30.93 s
+UNIT Gxt,0,0 g|0|ser|3|4|u: 37.72 s
+TABLE c forms [8] D 4 caps None: 0 exact zeros
+TABLE-CPU c forms [8] D 4 caps None: 0.00 s
+UNIT Gxt,0,0 g|0|ser|0|4|c: 0.00 s
+TABLE c forms [10, 11, 12] D 8 caps None: 1 exact zeros
+TABLE-CPU c forms [10, 11, 12] D 8 caps None: 0.00 s
+UNIT Gxt,0,0 g|1|ser|1|4|c: 0.00 s
+TABLE c forms [0, 3, 6, 7, 8, 9] D 12 caps None: 15 exact zeros
+TABLE-CPU c forms [0, 3, 6, 7, 8, 9] D 12 caps None: 0.06 s
+UNIT Gxt,0,0 g|0|ser|1|4|c: 0.07 s
+UNIT Gxt,0,0 g|1|ser|0|4|c: 0.00 s
+TABLE c forms [3, 4, 5, 10, 11, 12] D 12 caps None: 26 exact zeros
+TABLE-CPU c forms [3, 4, 5, 10, 11, 12] D 12 caps None: 0.05 s
+UNIT Gxt,0,0 g|1|ser|2|4|c: 0.07 s
+TABLE c forms [0, 1, 2, 3, 6, 7, 8, 9] D 16 caps None: 128 exact zeros
+TABLE-CPU c forms [0, 1, 2, 3, 6, 7, 8, 9] D 16 caps None: 4.88 s
+UNIT Gxt,0,0 g|0|ser|2|4|c: 5.02 s
+TABLE c forms [3, 4, 5, 10, 11, 12] D 16 caps None: 26 exact zeros
+TABLE-CPU c forms [3, 4, 5, 10, 11, 12] D 16 caps None: 0.23 s
+UNIT Gxt,0,0 g|1|ser|3|4|c: 0.37 s
+TABLE c forms [0, 1, 2, 3, 6, 7, 8, 9] D 20 caps None: 128 exact zeros
+TABLE-CPU c forms [0, 1, 2, 3, 6, 7, 8, 9] D 20 caps None: 31.77 s
+UNIT Gxt,0,0 g|0|ser|3|4|c: 39.61 s
+TABLE c forms [8] D 8 caps None: 0 exact zeros
+TABLE-CPU c forms [8] D 8 caps None: 0.00 s
+UNIT Gxt,0,0 g|0|ser|0|8|c: 0.00 s
+UNIT Gxt,0,0 g|1|ser|0|8|c: 0.00 s
+UNIT Gxt,0,0 g|0|bar|0|2|c: 0.01 s
+UNIT Gxt,0,0 g|1|bar|4|2|c: 0.02 s
+UNIT Gxt,0,0 g|0|bar|1|2|c: 0.01 s
+UNIT Gxt,0,0 g|1|bar|3|2|c: 0.01 s
+UNIT Gxt,0,0 g|0|bar|2|2|c: 0.06 s
+UNIT Gxt,0,0 g|1|bar|2|2|c: 0.01 s
+UNIT Gxt,0,0 g|0|bar|3|2|c: 0.25 s
+UNIT Gxt,0,0 g|1|bar|1|2|c: 0.00 s
+UNIT Gxt,0,0 g|0|bar|4|2|c: 0.59 s
+UNIT Gxt,0,0 g|1|bar|0|2|c: 0.00 s
+TABLE p forms [0, 1, 2, 3, 6, 7, 8, 9] D 24 caps None: 128 exact zeros
+TABLE-CPU p forms [0, 1, 2, 3, 6, 7, 8, 9] D 24 caps None: 114.77 s
+UNIT Gxt,0,0 g|0|barp|0|4|p: 116.57 s
+TABLE p forms [3, 4, 5, 10, 11, 12] D 16 caps None: 26 exact zeros
+TABLE-CPU p forms [3, 4, 5, 10, 11, 12] D 16 caps None: 0.23 s
+UNIT Gxt,0,0 g|1|barp|0|4|p: 0.28 s
+NORM-RULE Gxt,0,0: 0 entry-level moments took v13's call (norm radius over NORM_REL 0.02 of its midpoint, or a MAFallback of the layer's other kinds; computed in this run, restored units not counted); 0 norms of the entry took the big-table rule (restored units and the group cache included; largest inflation 0.000e+00)
+C-PART-EXP (Gxt,0,0: G 2; 30 group norms at (kind, exponent) [('bar', 2), ('barp', 4), ('ser', 4), ('ser', 8)]; G x 1/q exactly 1/2, 1/4, 1 and 1/2 for ser 2G, ser 4G, bar G and barp 2G, every group with its barp) -> PASS
+PLANT-PART-EXP (Gxt,0,0: the same norms with exponents from G - 1 = 1) -> FIRES
+GDATA-CPU Gxt,0,0 (standard grouping, series only): 0.14 s (group series, majorants and F_i)
+AK-TERMS Gxt,0,0 (standard grouping, series only): 0 of 10 terms over FALLBACK_REL 0.001 (largest term radius / |mid| 7.10e-09); totals radius / |mid| ['6.54e-15', '3.31e-13', '1.55e-11', '8.52e-10']; every total passes
+UNIT Gxt,0,0 (standard grouping, series only) ak: 0.02 s
+AK-ONLY-INFO Gxt,0,0: forms equal to the partition run's, Dn 7 (the partition run: 7), tables 15 -> 15, 0.23 s
+C-AK-SAME (Gxt,0,0 rule col: its a_k balls against the standard grouping's series-only a_k: overlap [True, True, True, True]; largest mid difference / max(1, |a_k|) 0.00e+00, INFO) -> PASS
+GDATA-CPU Gxt,0,0 (planted: ['xh', 'T', 0, 1] dropped): 0.14 s (group series, majorants and F_i)
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12] D 6 caps {1: 6}: 1322 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12] D 6 caps {1: 6}: 0.25 s
+AK-TERMS Gxt,0,0 (planted: ['xh', 'T', 0, 1] dropped): 0 of 10 terms over FALLBACK_REL 0.001 (largest term radius / |mid| 2.43e-09); totals radius / |mid| ['4.55e-15', '8.25e-14', '2.69e-12', '1.13e-10']; every total passes
+UNIT Gxt,0,0 (planted: ['xh', 'T', 0, 1] dropped) ak: 0.27 s
+PLANT-AK-DROP (Gxt,0,0: its partition without the factor ['xh', 'T', 0, 1]: overlap with the standard a_k [False, False, False, False]; 0.45 s) -> FIRES
+C-MONO-FAR Gxt,0,0: far rate alpha_min - (m_F + n(V-1)/2)/J_REF = 6.5366e-01 > 0 (m_F 3) -> PASS
+C-BUDGET Gxt,0,0: largest relative radius of a norm 2.098e-05 (<= NORM_REL 0.02; big-rule norms out), rnd 8.82e-15 <= 0.1 x bar 2.518e-07 -> PASS
+C-BIGCAP Gxt,0,0: big-rule inflations at most 0.1 but the exempt [], whose e is at most 1.1 x declared: over [], exempt over [] -> PASS
+BIGRULE-INFO Gxt,0,0: 0 norms by the big-table rule, largest inflation 0.000e+00
+REP-B-INFO Gxt,0,0: certified/float bar parts / their lines far 1.000000/1.150000, rem 1.000001/1.150000, ann 1.000075/1.150000, tail 1.000075/1.150000; largest ratio 1.000075 (tail); margin 0.869630 (tail) (asm's C-REP-B: ratio <= line)
+AKRAD-INFO Gxt,0,0: largest relative radius of an a_k 8.65e-10
+ENTRY Gxt,0,0 ak ['1.0009263857', '1.20355385139', '1.58093252089', '1.94065059483'] err 2.518285263e-07 parts rem 2.031668773e-07 tail 2.197275324e-08 ann 2.668888690e-08 far 6.349676466e-70 rnd 8.820e-15 groups 2 Dn 7 forms 13
+STAGE-CPU entry Gxt,0,0 217.36 s
+PARTITION Y4 rule colxh: G 3: {["cp", 0, 0], ["xi", "MB", 0]} | {["xh", "T", 0, 1]} | {["cp", 0, 1]}
+C-PART-ID (Y4 rule colxh: the 3 groups hold exactly the entry's 4 factors as a multiset, none empty; G 3) -> PASS
+C-PART-RULE (Y4: the groups against the rule colxh recomputed from the list's encodings: equal; against the float twin's KEYJSON rule 'colxh', G 3, partition: equal) -> PASS
+QCAP Y4: the largest pair degree of its F_i 6; qcap 6 (the float twin's 6); qcap_of 2.19 s (the groups' series, majorants and F_i)
+BIGRULE-SET Y4: 44 norms declared; the big set ['g|0|ser|3|6|u forms 6 D 30 moments 1947792', 'g|0|ser|3|6|c forms 6 D 30 moments 1947792', 'g|0|bar|4|3|c forms 6 D 27 moments 1107568', 'g|0|barp|0|6|p forms 6 D 36 moments 5245786']
+GDATA-CPU Y4: 0.01 s (group series, majorants and F_i)
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] D 8 caps {1: 6}: 5292 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] D 8 caps {1: 6}: 1.96 s
+AK-TERMS Y4: 0 of 10 terms over FALLBACK_REL 0.001 (largest term radius / |mid| 5.02e-08); totals radius / |mid| ['2.37e-14', '1.54e-12', '9.20e-11', '6.02e-09']; every total passes
+UNIT Y4 ak: 1.98 s
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] D 4 caps {1: 12}: 109 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] D 4 caps {1: 12}: 0.07 s
+UNIT Y4 m0u: 0.07 s
+TABLE c forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] D 4 caps {1: 12}: 109 exact zeros
+TABLE-CPU c forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] D 4 caps {1: 12}: 0.07 s
+UNIT Y4 m0c: 0.07 s
+TABLE u forms [9] D 6 caps None: 0 exact zeros
+TABLE-CPU u forms [9] D 6 caps None: 0.00 s
+UNIT Y4 g|0|ser|0|6|u: 0.00 s
+TABLE u forms [8] D 6 caps None: 0 exact zeros
+TABLE-CPU u forms [8] D 6 caps None: 0.00 s
+UNIT Y4 g|1|ser|0|6|u: 0.00 s
+TABLE u forms [10, 11, 12] D 12 caps None: 1 exact zeros
+TABLE-CPU u forms [10, 11, 12] D 12 caps None: 0.00 s
+UNIT Y4 g|2|ser|1|6|u: 0.01 s
+TABLE u forms [0, 3] D 12 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 3] D 12 caps None: 0.00 s
+UNIT Y4 g|1|ser|1|6|u: 0.00 s
+UNIT Y4 g|2|ser|0|6|u: 0.00 s
+TABLE u forms [1, 2, 6, 7, 9] D 18 caps None: 8 exact zeros
+TABLE-CPU u forms [1, 2, 6, 7, 9] D 18 caps None: 0.10 s
+UNIT Y4 g|0|ser|1|6|u: 0.11 s
+TABLE u forms [3, 4, 5, 10, 11, 12] D 18 caps None: 26 exact zeros
+TABLE-CPU u forms [3, 4, 5, 10, 11, 12] D 18 caps None: 0.44 s
+UNIT Y4 g|2|ser|2|6|u: 0.66 s
+TABLE u forms [0, 3] D 18 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 3] D 18 caps None: 0.00 s
+UNIT Y4 g|1|ser|2|6|u: 0.00 s
+TABLE u forms [0, 1, 2, 6, 7, 9] D 24 caps None: 26 exact zeros
+TABLE-CPU u forms [0, 1, 2, 6, 7, 9] D 24 caps None: 2.26 s
+UNIT Y4 g|0|ser|2|6|u: 3.94 s
+TABLE u forms [3, 4, 5, 10, 11, 12] D 24 caps None: 26 exact zeros
+TABLE-CPU u forms [3, 4, 5, 10, 11, 12] D 24 caps None: 2.20 s
+UNIT Y4 g|2|ser|3|6|u: 6.95 s
+TABLE u forms [0, 3] D 24 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 3] D 24 caps None: 0.00 s
+UNIT Y4 g|1|ser|3|6|u: 0.01 s
+TABLE u forms [0, 1, 2, 6, 7, 9] D 30 caps None: 26 exact zeros
+TABLE-CPU u forms [0, 1, 2, 6, 7, 9] D 30 caps None: 8.42 s
+UNIT Y4 g|0|ser|3|6|u: 58.57 s
+TABLE c forms [9] D 6 caps None: 0 exact zeros
+TABLE-CPU c forms [9] D 6 caps None: 0.00 s
+UNIT Y4 g|0|ser|0|6|c: 0.00 s
+TABLE c forms [8] D 6 caps None: 0 exact zeros
+TABLE-CPU c forms [8] D 6 caps None: 0.00 s
+UNIT Y4 g|1|ser|0|6|c: 0.00 s
+TABLE c forms [10, 11, 12] D 12 caps None: 1 exact zeros
+TABLE-CPU c forms [10, 11, 12] D 12 caps None: 0.00 s
+UNIT Y4 g|2|ser|1|6|c: 0.01 s
+TABLE c forms [0, 3] D 12 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 3] D 12 caps None: 0.00 s
+UNIT Y4 g|1|ser|1|6|c: 0.00 s
+UNIT Y4 g|2|ser|0|6|c: 0.00 s
+TABLE c forms [1, 2, 6, 7, 9] D 18 caps None: 8 exact zeros
+TABLE-CPU c forms [1, 2, 6, 7, 9] D 18 caps None: 0.09 s
+UNIT Y4 g|0|ser|1|6|c: 0.10 s
+TABLE c forms [3, 4, 5, 10, 11, 12] D 18 caps None: 26 exact zeros
+TABLE-CPU c forms [3, 4, 5, 10, 11, 12] D 18 caps None: 0.42 s
+UNIT Y4 g|2|ser|2|6|c: 0.64 s
+TABLE c forms [0, 3] D 18 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 3] D 18 caps None: 0.00 s
+UNIT Y4 g|1|ser|2|6|c: 0.01 s
+TABLE c forms [0, 1, 2, 6, 7, 9] D 24 caps None: 26 exact zeros
+TABLE-CPU c forms [0, 1, 2, 6, 7, 9] D 24 caps None: 2.07 s
+UNIT Y4 g|0|ser|2|6|c: 3.53 s
+TABLE c forms [3, 4, 5, 10, 11, 12] D 24 caps None: 26 exact zeros
+TABLE-CPU c forms [3, 4, 5, 10, 11, 12] D 24 caps None: 2.06 s
+UNIT Y4 g|2|ser|3|6|c: 6.84 s
+TABLE c forms [0, 3] D 24 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 3] D 24 caps None: 0.01 s
+UNIT Y4 g|1|ser|3|6|c: 0.01 s
+TABLE c forms [0, 1, 2, 6, 7, 9] D 30 caps None: 26 exact zeros
+TABLE-CPU c forms [0, 1, 2, 6, 7, 9] D 30 caps None: 9.05 s
+UNIT Y4 g|0|ser|3|6|c: 59.25 s
+C-PIECE (DT piece 1: entries 0..0 of 9 done, next 1; 60 units computed, 27 units of Y4 carried) -> PASS
+FALLBACKS 0 (MAFallback recomputes in arb, INFO)
+HANDOFF m3_run_v1_10_4_DTk1.4.json a82d04fcca8dbdec06a1edcb209643fc2ceed4e1bb55e073c09c5d53dc706007
+C-HANDOFF-RT (the hand-off decodes to exactly the values written) -> PASS
+PLANT-HANDOFF (body byte tampered in memory) -> FIRES
+PLANT-HANDOFF (header script sha tampered in memory) -> FIRES
+PLANT-HANDOFF (END checksum tampered in memory) -> FIRES
+PLANT-VERDICT (a producer record whose VERDICT line extends 'VERDICT VALID' must be refused) -> FIRES
+PRECISION end: iv.dps 40 (iv.prec 136); flint ctx.prec 512, ctx.cap 10
+C-PREC-END (flint ctx.prec 512 at the end of the item; C-PREC checked the start) -> PASS
+STAGE-CPU total 362.87 s
+VERDICT VALID

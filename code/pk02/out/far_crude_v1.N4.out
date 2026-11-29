@@ -1,0 +1,62 @@
+far_crude_v1 sha256 025ca7464732d38283b852a17e24b95c256d7da13fe562865e08d9b713aaf8e6 N=4 OUTDIR /mnt/g2/release/root/code/pk02; python 3.14.4
+C-HASH: 31 pinned files (code, the reader, the note, both vacuum records with their asm outputs and manifests, the six OFJSON files, the call list, the z9sym trial files, kt_cert_v1_8, vacrig11f, riglap2/3 and their imports, pk03's cited modules) -> PASS
+PLANT-HASH (pk02/NOTE_FAR_CRUDE_v1.md against a sha256 with its last digit changed) -> FIRES
+C-SRC: (7 blocks copied verbatim from kt_cert_v1_8 2bd634d6: l.333-334, l.341-341, l.818-818, l.1438-1444, l.1470-1474, l.1521-1535, l.1555-1566) -> PASS
+PLANT-SRC (the copy of l.1438-1444 with one token changed must differ) -> FIRES
+C-CITE: (27 cited lines of vacrig11f, kt_cert_v1_8, m3_major_v2, m3_vac_v2_1, m3_bar_v10 and m3_record_v5 hold the cited code) -> PASS
+PLANT-CITE (a swapped ONE/ZERO at m3_major_v2 l.116 must be missing) -> FIRES
+C-TRIAL: (the z9sym files ts_N4_J170_D_S_z9sym_v1.json and vacres_K3_N4_sym_v1.json are the ones kt_cert_v1_8's TRIAL pins, by full sha256) -> PASS
+C-CALLS: (the list's total of distinct calls per N 29 equals the reader's 29 call keys; its G per kind and its S per graph (E4, E3: 3..8; ED: 0..5) are the reader's) -> PASS
+C-BIND: (m3_vac_N4_J150_v2_1.json through m3_reader_v5.load, bound to m3_vac_v2_1_asm.4.out (VERDICT lines exactly ['VERDICT VALID'], one RECORD line with its sha256); both shas as in MANIFEST_m3_vac_v2_1_asm.4.sha256) -> PASS
+PLANT-BIND (m3_reader_v5 refuses: the asm VERDICT VALID-PRECERT; lam_star 0.4 at E4; law.a_m at E3 the binary64 0.55 ** 2) -> FIRES
+C-ENGINE: (the record's engine names m3_vac_v2_1 d719cc7f, m3_major_v2 7d94b18b, m3_bar_v10 b80f4e3b, m3_record_v5 8e615ab0 and m3_reader_v5 57d17d7b: the files C-CITE read) -> PASS
+C-GEOM: (E4_f, E3_f, ED_f with their binary64 couplings, V, the call list's S and the far_mixed columns equal m3ref_v1_4's OFJSON of N=4, which m3_vac_v2_1's C-GRAPH-REF matched: E4 ok, E3 ok, ED ok) -> PASS
+PLANT-GEOM (E4_f with the coupling of (0, 2) one ulp up must differ) -> FIRES
+C-AP: (the record's A_P 0.81 equals kt_cert's RHO_P ** 2 and 0.81 exactly; m3_vac_v2_1 l.384 sets 0.9 ** 2) -> PASS
+PLANT-AP (A_P one ulp up must differ) -> FIRES
+C-AM: (every VAC_OF law.a_m is Fraction(0.55)^2 = a_V; kt_cert's a_m = binary64(0.55 ** 2) = a_kt; a_V - a_kt = 2.220446e-18 (a_kt below a_V); the region factor e^(lam 150 (a_V - a_kt)) and the rate lam a_kt carry it, for either sign) -> PASS
+PLANT-AM (items whose a_m is the binary64 square must fail the a_m test) -> FIRES
+C-VAC: (J_REF 150; per graph lam* >= 1/2, r >= a_V/2 > 0, chart > 0, far >= 0, finite: E4 lam* 1.0 r 3.808053e-01 chart 6.395685e-19 far 7.197928e-11, E3 lam* 1.0 r 4.407324e-01 chart 6.149257e-19 far 2.017191e-16, ED lam* 1.0 r 1.082505e+00 chart 5.912491e-19 far 7.864399e-58) -> PASS
+GRAPH N=4 E4: V(300) <= 1.12318345995e-35 (chart 6.395685e-19 x e^(lam (150 a_V - 300 a_kt)) + far 7.197928e-11 x e^(-150 r)); c = min(lam a_kt, r) = 3.02500000000e-01 (lam* 1.0, r 3.808052616e-01)
+GRAPH N=4 E3: V(300) <= 1.20979196028e-38 (chart 6.149257e-19 x e^(lam (150 a_V - 300 a_kt)) + far 2.017191e-16 x e^(-150 r)); c = min(lam a_kt, r) = 3.02500000000e-01 (lam* 1.0, r 4.407324117e-01)
+GRAPH N=4 ED: V(300) <= 1.16321070411e-38 (chart 5.912491e-19 x e^(lam (150 a_V - 300 a_kt)) + far 7.864399e-58 x e^(-150 r)); c = min(lam a_kt, r) = 3.02500000000e-01 (lam* 1.0, r 1.082504878e+00)
+C-SUP: (29 sup polynomials: every coefficient > 0; sup|F|(300) equals riglap3.sup_F3 on the same tuples within 1e-12 relative; riglap2.BASIS9 == BASIS) -> PASS
+C-MF: (each item's top J-degree equals the factor-by-factor count; p = mF ranges over [2, 3, 4]) -> PASS
+PLANT-SUP (E3:e1:e1's xi factor with the |.| dropped must fail the coefficient or the sup_F3 test) -> FIRES
+PLANT-MF (the p factor's degree without the "- i" must differ: 2 vs 1) -> FIRES
+ITEM N=4 E3:e1:e1         supF(300) 2.065437e+06 mF 2 -> X300 <= 2.49874860979e-32, p 2, c 3.02500000000e-01, w 1
+ITEM N=4 E3:e1:e3         supF(300) 1.289070e+07 mF 2 -> X300 <= 1.55950630266e-31, p 2, c 3.02500000000e-01, w 1
+ITEM N=4 E3:e1:psi        supF(300) 2.433500e+05 mF 2 -> X300 <= 2.94402846781e-33, p 2, c 3.02500000000e-01, w 1
+ITEM N=4 E3:e3:e1         supF(300) 1.289070e+07 mF 2 -> X300 <= 1.55950630266e-31, p 2, c 3.02500000000e-01, w 1
+ITEM N=4 E3:e3:e3         supF(300) 8.045277e+07 mF 2 -> X300 <= 9.73311160036e-31, p 2, c 3.02500000000e-01, w 1
+ITEM N=4 E3:e3:psi        supF(300) 1.518784e+06 mF 2 -> X300 <= 1.83741210812e-32, p 2, c 3.02500000000e-01, w 1
+ITEM N=4 E3:psi:e1        supF(300) 2.433500e+05 mF 2 -> X300 <= 2.94402846781e-33, p 2, c 3.02500000000e-01, w 1
+ITEM N=4 E3:psi:e2        supF(300) 7.678855e+05 mF 2 -> X300 <= 9.28981696395e-33, p 2, c 3.02500000000e-01, w 1
+ITEM N=4 E3:psi:e3        supF(300) 1.518784e+06 mF 2 -> X300 <= 1.83741210812e-32, p 2, c 3.02500000000e-01, w 1
+ITEM N=4 E3:psi:psi       supF(300) 2.867152e+04 mF 2 -> X300 <= 3.46865770543e-34, p 2, c 3.02500000000e-01, w 1
+ITEM N=4 E4:e1:e1         supF(300) 2.065437e+06 mF 2 -> X300 <= 2.31986424215e-29, p 2, c 3.02500000000e-01, w 2
+ITEM N=4 E4:e3:e3         supF(300) 8.045277e+07 mF 2 -> X300 <= 9.03632221268e-28, p 2, c 3.02500000000e-01, w 2
+ITEM N=4 E4:psi:psi       supF(300) 2.867152e+04 mF 2 -> X300 <= 3.22033795140e-31, p 2, c 3.02500000000e-01, w 2
+ITEM N=4 ED:a_src:a_src   supF(300) 1.032175e+10 mF 4 -> X300 <= 1.20063677522e-28, p 4, c 3.02500000000e-01, w 0
+ITEM N=4 ED:a_src:e1      supF(300) 1.460100e+08 mF 3 -> X300 <= 1.69840379474e-30, p 3, c 3.02500000000e-01, w 0
+ITEM N=4 ED:a_src:e3      supF(300) 9.112701e+08 mF 3 -> X300 <= 1.05999915797e-29, p 3, c 3.02500000000e-01, w 0
+ITEM N=4 ED:a_src:psi     supF(300) 1.720291e+07 mF 3 -> X300 <= 2.00106129202e-31, p 3, c 3.02500000000e-01, w 0
+ITEM N=4 ED:am_src:am_src supF(300) 1.032175e+10 mF 4 -> X300 <= 1.20063677522e-28, p 4, c 3.02500000000e-01, w 0
+ITEM N=4 ED:am_src:e2     supF(300) 4.607313e+08 mF 3 -> X300 <= 5.35927575310e-30, p 3, c 3.02500000000e-01, w 0
+ITEM N=4 ED:e1:e1         supF(300) 2.065437e+06 mF 2 -> X300 <= 2.40253797778e-32, p 2, c 3.02500000000e-01, w 0
+ITEM N=4 ED:e1:e2         supF(300) 6.517440e+06 mF 2 -> X300 <= 7.58115565340e-32, p 2, c 3.02500000000e-01, w 0
+ITEM N=4 ED:e1:e3         supF(300) 1.289070e+07 mF 2 -> X300 <= 1.49945981123e-31, p 2, c 3.02500000000e-01, w 0
+ITEM N=4 ED:e2:e2         supF(300) 2.056564e+07 mF 2 -> X300 <= 2.39221696276e-31, p 2, c 3.02500000000e-01, w 0
+ITEM N=4 ED:e3:e2         supF(300) 4.067631e+07 mF 2 -> X300 <= 4.73151239650e-31, p 2, c 3.02500000000e-01, w 0
+ITEM N=4 ED:e3:e3         supF(300) 8.045277e+07 mF 2 -> X300 <= 9.35835248503e-31, p 2, c 3.02500000000e-01, w 0
+ITEM N=4 ED:psi:e1        supF(300) 2.433500e+05 mF 2 -> X300 <= 2.83067299122e-33, p 2, c 3.02500000000e-01, w 0
+ITEM N=4 ED:psi:e2        supF(300) 7.678855e+05 mF 2 -> X300 <= 8.93212625516e-33, p 2, c 3.02500000000e-01, w 0
+ITEM N=4 ED:psi:e3        supF(300) 1.518784e+06 mF 2 -> X300 <= 1.76666526328e-32, p 2, c 3.02500000000e-01, w 0
+ITEM N=4 ED:psi:psi       supF(300) 2.867152e+04 mF 2 -> X300 <= 3.33510215337e-34, p 2, c 3.02500000000e-01, w 0
+C-MONO-FAR4: ((w + p)/c <= 300 exactly for all 29 items (largest 13.223)) -> PASS
+PLANT-MONO (E3:e1:e1 with c = (w + p)/301 must fail) -> FIRES
+C-RT: (far_crude_reader_v1.loads on the record bytes (sha256 7140b2a5) returns exactly the 29 (X300, p, c), w and the graphs' V300, c) -> PASS
+PLANT-RT (far_crude_reader_v1 refuses each: one digit of X300 changed, RECORD not re-bound refused; an item dropped refused; X300 0/1 refused; p true refused; VERDICT VALID-PRECERT refused; format FAR_CRUDE_v1_PRECERT refused; t's oSS mapped to E4:e1:e1 refused; an item's c off its graph's refused) -> FIRES
+STAGE-CPU total 0.17 s
+RECORD FAR_CRUDE_v1_N4.json 7140b2a55eea6a9b433905ca834d050e3660bb69ee4cf8244667cd0c63c1a2ef
+VERDICT VALID

@@ -1,0 +1,100 @@
+m3ref_v1_18_1 item P2NTT.3.all LIM 540; python 3.14.4
+C-COPY (12 pinned copies in /mnt/g2/release/root/code/pk03/pin) -> PASS
+PLANT-COPY (riglap2 bytes plus one byte) -> FIRES
+C-SRC (lapl2 l.63-79, vacmod2 l.8-9 and l.12-13, endw l.16-19, vacrig11f l.166-170, 173-175, 178-186, 196-197, 240-244, 247, 250-287, riglap5s l.22-34 (C-SRC-H) against this file; source shas) -> PASS
+PLANT-SRC (strip_graph text with one character changed) -> FIRES
+C-HASH (15 pk10 inputs and J = 170 records, 4 trial files and 4 S8 lists in pk11/out, 6 m3ref_v1_2 records, the S9 list, the P2 run list and 4 m3ref_v1_10 base records) -> PASS
+PLANT-HASH (vacres_K3_N4 against a sha with its last digit changed) -> FIRES
+versions: numpy 2.5.3, scipy 1.18.1; engines from /mnt/g2/release/root/code/pk03/pin
+PLANT-NPGUARD (riglap5b's guarded NPoly product is installed and refuses x^3 times x^2 in base 4) -> FIRES
+TRIAL z9sym
+inputs: N = 3, kbar 0.5514259266145797 (m2_N3_J170.json.b), trial set ts_N3_S_z9sym_v1.json, vacres_K3_N3_sym_v1.json
+family P2NTT N=3: V 9, F 16, pairs [(0, 1), (1, 2), (0, 2), (6, 7), (7, 8), (6, 8), (0, 3)], NPOLY_B 15, qcap 6, 1 keys: W2
+C-NPB (npoly base 15 for F = 16 forms: 15**16 = 6568408355712890625, below 2**63 = 9223372036854775808) -> PASS
+C-P2-GRAPH (P2NTT: graph NTT from the P2 list's columns ['vac', 'int', 'vac'] and 7 pairs: V 9, F 16 (the list: 16); 1 keys ['W2'] (the set: 1)) -> PASS
+PLANT-P2-GRAPH (the list's F plus one must mismatch) -> FIRES
+C-RULE-OF (RULE_OF names the list's 23 keys exactly, rules ['col', 'colxh', 'std']: std 10, col 2, colxh 11) -> PASS
+PLANT-RULE-OF (RULE_OF without its first key must not name the list's keys) -> FIRES
+STAGE-CPU graph 0.00 s
+C-GRAPH (the column specs of D (v1_1, v2), N, E2, FF and L (v2) give strip_graph(2), strip_graph(3), Emix, Efree and strip_graph(4) exactly) -> PASS
+PLANT-GRAPH (D with its T-B coupling times 1 + 1e-12) -> FIRES
+TABLE-START D 16 (cpu so far 1.1 s)
+TABLE-BUILD D 16 F 9 moments 2042975: 4.86 s (cpu so far 6.0 s)
+TABLE-START D 14 (cpu so far 8.0 s)
+TABLE-BUILD D 14 F 9 moments 817190: 1.47 s (cpu so far 9.5 s)
+TABLE-START D 18 (cpu so far 20.5 s)
+TABLE-BUILD D 18 F 9 moments 4686825: 14.25 s (cpu so far 34.7 s)
+TABLE-START D 16 (cpu so far 55.6 s)
+TABLE-BUILD D 16 F 9 moments 2042975: 4.72 s (cpu so far 60.3 s)
+TABLE-START D 18 (cpu so far 135.7 s)
+TABLE-BUILD D 18 F 9 moments 4686825: 13.73 s (cpu so far 149.4 s)
+STAGE-CPU prep J=300 168.40 s (ok True)
+PROFILE prep J=300 {"AllMom2.E2": [30, 127.15], "AllMom2.init": [10, 39.89], "NPoly.mul": [305, 0.02], "pmul": [305, 1.14]}
+C-THETA theta0 0.9500000000000001 reproduces farbase 1.6349818530335018e-55: relative 0.0e+00 -> PASS
+PLANT-THETA (the base times 1 + 1e-9) -> FIRES
+PREPJSON {"family": "P2NTT", "N": 3, "J": 300.0, "rho": [0.3445428396422637, 0.2969461359352778, 0.34454283964226357, 0.2984629603805553, 0.2419656546232602, 0.29846296038055525, 0.34454283964226357, 0.2969461359352778, 0.3445428396422635], "a_v": [0.11870976834875462, 0.08817700764689249, 0.11870976834875455, 0.08908013871912493, 0.05854737801726284, 0.0890801387191249, 0.11870976834875455, 0.08817700764689249, 0.1187097683487545], "ap": 0.48999999999999994, "ok": true, "tree": [1.2637626158259734, 1.2637626158259734, 1.2637626158259734, 1.2637626158259734, 1.0, 1.0, 1.0, 1.0], "theta0": 0.9500000000000001, "logmain": -57.462250902323056, "cpu_prep": 168.4, "rE": 2.710545760252355e-07, "rE_parts": {"t4|H4|": 1.3529665895823966e-08, "t5 h5/120": 5.151054700595979e-09, "t4 H2^2/2": 2.0614986177611624e-08, "t6 h3^2/72": 5.35481527836666e-10, "t4|H1H3|": 4.6841250244083875e-08, "t5|H1H4|": 1.3658428337832783e-09, "t6|H1|h5/120": 6.799955308259704e-10, "t5|H2|h3/6": 6.3363873494410516e-09, "t4 H1^2|H2|/2": 1.1690937149480945e-07, "t5 H1^2 h3/12": 2.0379104232176145e-08, "t5|H1|h2^2/8": 3.751830723172054e-08, "E2^3 term": 1.1931288065269785e-09}, "nE": [1.0, 1.5592765318512838, 3.3861320624255202, 12.819318191046664], "nE4": [1.0, 3.3087399405099904, 43.29540066953181, 9345.282961273018], "nC8": 0.0493881595191427, "nC6": 0.023825331663297512, "Nc": 1.0117941683623615, "Np": 1.0153897325631966, "Pout": 3.823518829762436e-17, "Pout_p": 4.248939172607561e-17, "farbase": 1.6349818530335018e-55}
+PARTITION W2 rule colxh: G 3: {["cp", 0, 0], ["xi", "MB", 0]} | {["xh", "T", 0, 1]} | {["cp", 0, 2]}
+C-PART-ID (W2 rule colxh: the 3 groups hold exactly the entry's 4 factors as a multiset, none empty) -> PASS
+PLANT-PART-ID (W2: the first group without its first factor must fail) -> FIRES
+QCAP W2: the largest pair degree of its F_i 6; qcap 6
+TABLE-START D 18 (cpu so far 172.0 s)
+TABLE-BUILD D 18 F 5 moments 33649: 0.01 s (cpu so far 172.1 s)
+TABLE-START D 18 (cpu so far 172.1 s)
+TABLE-BUILD D 18 F 6 moments 134596: 0.08 s (cpu so far 172.1 s)
+TABLE-START D 18 (cpu so far 172.2 s)
+TABLE-BUILD D 18 F 2 moments 190: 0.00 s (cpu so far 172.2 s)
+TABLE-START D 24 (cpu so far 172.2 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.43 s (cpu so far 172.6 s)
+TABLE-START D 24 (cpu so far 172.9 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.43 s (cpu so far 173.3 s)
+TABLE-START D 24 (cpu so far 174.1 s)
+TABLE-BUILD D 24 F 2 moments 325: 0.00 s (cpu so far 174.1 s)
+TABLE-START D 30 (cpu so far 174.3 s)
+TABLE-BUILD D 30 F 6 moments 1947792: 2.03 s (cpu so far 176.3 s)
+TABLE-START D 18 (cpu so far 184.5 s)
+TABLE-BUILD D 18 F 5 moments 33649: 0.01 s (cpu so far 184.6 s)
+TABLE-START D 18 (cpu so far 184.6 s)
+TABLE-BUILD D 18 F 6 moments 134596: 0.08 s (cpu so far 184.6 s)
+TABLE-START D 18 (cpu so far 184.7 s)
+TABLE-BUILD D 18 F 2 moments 190: 0.00 s (cpu so far 184.7 s)
+TABLE-START D 24 (cpu so far 184.7 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.44 s (cpu so far 185.1 s)
+TABLE-START D 24 (cpu so far 185.4 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.43 s (cpu so far 185.9 s)
+TABLE-START D 24 (cpu so far 186.6 s)
+TABLE-BUILD D 24 F 2 moments 325: 0.00 s (cpu so far 186.6 s)
+TABLE-START D 30 (cpu so far 186.8 s)
+TABLE-BUILD D 30 F 6 moments 1947792: 2.01 s (cpu so far 188.8 s)
+TABLE-START D 18 (cpu so far 197.1 s)
+TABLE-BUILD D 18 F 6 moments 134596: 0.08 s (cpu so far 197.2 s)
+TABLE-START D 21 (cpu so far 197.6 s)
+TABLE-BUILD D 21 F 6 moments 296010: 0.20 s (cpu so far 197.8 s)
+TABLE-START D 18 (cpu so far 198.1 s)
+TABLE-BUILD D 18 F 6 moments 134596: 0.08 s (cpu so far 198.1 s)
+TABLE-START D 15 (cpu so far 198.2 s)
+TABLE-BUILD D 15 F 6 moments 54264: 0.03 s (cpu so far 198.2 s)
+TABLE-START D 15 (cpu so far 198.3 s)
+TABLE-BUILD D 15 F 2 moments 136: 0.00 s (cpu so far 198.3 s)
+TABLE-START D 21 (cpu so far 199.1 s)
+TABLE-BUILD D 21 F 6 moments 296010: 0.19 s (cpu so far 199.3 s)
+TABLE-START D 24 (cpu so far 201.4 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.44 s (cpu so far 201.8 s)
+TABLE-START D 27 (cpu so far 206.4 s)
+TABLE-BUILD D 27 F 6 moments 1107568: 0.99 s (cpu so far 207.4 s)
+TABLE-START D 36 (cpu so far 207.6 s)
+TABLE-BUILD D 36 F 6 moments 5245786: 6.87 s (cpu so far 214.4 s)
+TABLE-START D 24 (cpu so far 216.2 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.43 s (cpu so far 216.6 s)
+C-AK-SAME (W2 rule colxh: its a_k against the standard grouping's series-only a_k: largest |diff| / max(1, |a_k|) 4.44e-16, tol 1e-12) -> PASS
+PLANT-AK-SAME (W2: the standard a_k with its largest coefficient times 1 + 1e-6) -> FIRES
+KEYJSON {"family": "P2NTT", "N": 3, "J": 300.0, "key": "W2", "index": 0, "ak": [0.37031880164497283, 0.5335805887834311, 0.6513158119110396, 0.772501558870401], "B": {"rem": 1.3599555945410368e-06, "tail": 2.770361820912815e-08, "ann": 2.2171324030490865e-08, "far": 1.6773769573744538e-45}, "err": 1.4098305367806557e-06, "cpu": 48.14, "refs": [], "rem_split": {"overflow": 2.65e-07, "F.R_E": 2.12e-07, "rho4": 1.9e-07, "rho4_C8": 1.97e-07, "rho4_C6": 1.9e-07, "R_F": 6.93e-07}, "rule": "colxh", "G": 3, "partition": [[["cp", 0, 0], ["xi", "MB", 0]], [["xh", "T", 0, 1]], [["cp", 0, 2]]], "qcap": 6}
+STAGE-CPU key W2 J=300 48.14 s
+PROFILE after W2 J=300 {"AllMom2.E": [15, 0.07], "AllMom2.E2": [79, 147.42], "AllMom2.init": [53, 57.91], "NPoly.mul": [7999, 0.48], "pmul": [1820, 10.19]}
+keys done 1 of range 0-0
+C-PREP9-REF (m3ref_v1_10_V3N.3.all_z9sym.out: sha256 pinned, VERDICT lines ['VERDICT VALID']) -> PASS
+C-PREP9 (P2NTT against V3N at N = 3: 37 prep values, largest relative difference 0.0e+00 at theta0) -> PASS
+PLANT-PREP9 (the base family's rE times 1 + 1e-9) -> FIRES
+V9-INFO P2NTT N=3: 1 keys; CPU per key: max 48.14 s at W2, total 48.1 s
+P2-INFO P2NTT W2 N=3: err 1.409831e-06, max|a_k| 7.725e-01, value at J = 300 3.721047e-01
+STAGE-CPU total 216.71 s
+VERDICT VALID

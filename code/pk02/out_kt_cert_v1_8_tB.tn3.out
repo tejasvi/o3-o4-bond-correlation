@@ -1,0 +1,29 @@
+kt_cert_v1_8 sha256 bbabfb08b8b60c9d8b9615db45e53dede10058fc40b773c2b45fdc3ca2c5eda5 ITEM=tB.tn3 LIM=250 (RLIMIT_CPU soft 250, hard 255)
+C-HASH PASS (5 engine files, 2 own files, 11 predecessor outputs, 6 inputs, 4 trial-set files, 12 float references, 1 replay record)
+ENV: python-flint 0.9.0, numpy 2.5.3, python 3.14.4, ctx.prec 512
+FORMAT KT_CERT_RECORD_v1_8 CERTIFIED
+KERNEL arbeng_c2b_v2.py 12c839a6dcde8028d61e88dad31ad3dc3bf0faae850e8f9065407e3ace092cb0 ctx.prec 512
+C-TILT (a) N=3: c_m 0.59545911617622549 >= -log(1 - a)/(2a) = 0.595459116176 (a 0.30250000000000005), c_e 0.61984319809502719 >= -log(1 - a)/(2a) = 0.619843198095 (a 0.35999999999999999), c_pp 1.3625639128541667 >= -log(1 - a)/(2a) = 1.36256391285 (a 0.91806662960623808); a_pp 0.91806662960623808 >= sin^2(asin rho_m + delta) = 0.918066629606; Chernoff lambdas 0.45 0.5 > 0 -> PASS
+PLANT-TILT N=3: c_m (1 - 1e-9) passes the rate test: False; a lambda = 1e3 tilt certified positive definite: False -> FIRES
+C-IMPORT N=3: majfix_v1_1 from /mnt/g2/release/root/code/pk02/majfix_v1_1.py -> PASS
+STAGE-CPU N=3 t: tail polynomial B (2930 terms, degree 7, Q degree 3) done at cpu 0.2 s
+STAGE-CPU N=3 t: tail table B0 (degree 14; 512 rank-deficient subsets as exact zeros) done at cpu 52.1 s
+C-SING N=3 t B0: 511 subsets kept (full rank; det balls identical to direct), 512 dropped (rank-deficient; det balls contain 0, largest radius 1.09e-01), all 1023 allowed subsets covered; degree-4 tables with and without the rule overlap in 1001 moments -> PASS
+PLANT-SING N=3: the rule with X0's column of W10 zeroed stops -> FIRES
+TAIL N=3 t B0: e^{-lam J c} N E[F^2] = 4.628655378e-24 +- 5.2e-174 (rel 1.1e-150)
+C-TAILM N=3 t B0: Minkowski-per-order term 5.455778755e-24 +- 9.3e-172 (rel 1.7e-148), not certainly below the joint term (the triangle inequality) -> PASS
+PLANT-TAILM N=3 t B0: C-TAILM on a planted Minkowski term TAIL/2 fails: True -> FIRES
+STAGE-CPU N=3 t: tail table B1 (degree 14; 512 rank-deficient subsets as exact zeros) done at cpu 104.8 s
+C-SING N=3 t B1: 511 subsets kept (full rank; det balls identical to direct), 512 dropped (rank-deficient; det balls contain 0, largest radius 5.41e-152), all 1023 allowed subsets covered; degree-4 tables with and without the rule overlap in 1001 moments -> PASS
+TAIL N=3 t B1: e^{-lam J c} N E[F^2] = 7.882184828e-25 +- 1.1e-174 (rel 1.4e-150)
+C-TAILM N=3 t B1: Minkowski-per-order term 8.370845068e-25 +- 1.1e-171 (rel 1.3e-147), not certainly below the joint term (the triangle inequality) -> PASS
+PLANT-TAILM N=3 t B1: C-TAILM on a planted Minkowski term TAIL/2 fails: True -> FIRES
+STAGE-CPU N=3 t: tail table B2 (degree 14; 512 rank-deficient subsets as exact zeros) done at cpu 155.3 s
+C-SING N=3 t B2: 511 subsets kept (full rank; det balls identical to direct), 512 dropped (rank-deficient; det balls contain 0, largest radius 8.45e-152), all 1023 allowed subsets covered; degree-4 tables with and without the rule overlap in 1001 moments -> PASS
+TAIL N=3 t B2: e^{-lam J c} N E[F^2] = 8.282093582e-25 +- 1.9e-174 (rel 2.3e-150)
+C-TAILM N=3 t B2: Minkowski-per-order term 8.905177089e-25 +- 1.1e-171 (rel 1.2e-147), not certainly below the joint term (the triangle inequality) -> PASS
+PLANT-TAILM N=3 t B2: C-TAILM on a planted Minkowski term TAIL/2 fails: True -> FIRES
+HANDOFF N=3 t tB: hand_kt_cert_v1_8_tB.tn3.txt sha256 7b74071efd4165427e2e67f58db35a4fdf24e1193c74d34bbf396da1b430527c (850 bytes, 6 rows; cpu 155.4 s)
+C-TILT (b) N=3: 3 positive-definiteness tests (tilt B0, tilt B1, tilt B2), all certified: True; smallest leading minor lower end 8.092e+00 -> PASS
+ITEM tB.tn3 cpu 155.4 s, peak resident memory 985 MiB
+VERDICT VALID

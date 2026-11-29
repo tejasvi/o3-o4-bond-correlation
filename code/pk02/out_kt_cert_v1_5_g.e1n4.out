@@ -1,0 +1,27 @@
+kt_cert_v1_5 sha256 bf1995af9ae714e5ba225d2d4ea3c7a8802709ad2dfe55f2163e0452eee0e37b ITEM=g.e1n4 LIM=540 (RLIMIT_CPU soft 540, hard 545)
+C-HASH PASS (5 engine files, 1 own files, 10 predecessor outputs, 6 inputs)
+ENV: python-flint 0.9.0, numpy 2.5.3, python 3.14.4, ctx.prec 512
+C-TILT (a) N=4: c_m 0.59545911617622549 >= -log(1 - a)/(2a) = 0.595459116176 (a 0.30250000000000005), c_e 0.61984319809502719 >= -log(1 - a)/(2a) = 0.619843198095 (a 0.35999999999999999), c_pp 1.3625639128541667 >= -log(1 - a)/(2a) = 1.36256391285 (a 0.91806662960623808); a_pp 0.91806662960623808 >= sin^2(asin rho_m + delta) = 0.918066629606; Chernoff lambdas 0.45 0.5 > 0 -> PASS
+PLANT-TILT N=4: c_m (1 - 1e-9) passes the rate test: False; a lambda = 1e3 tilt certified positive definite: False -> FIRES
+HANDOFF-READ N=4 e1 x: hand_kt_cert_v1_5_x.e1n4.txt sha256 79200c38d4962fc92567707f797da87bbe06a9c85be2a6be11743fd802064697 equals its record (out_kt_cert_v1_5_x.e1n4.out); body checksum and header PASS
+PLANT-HANDOFF N=4 e1 x: (a) rejected: body checksum; (b) rejected: sha256 differs from the record; (c) rejected: header -> FIRES
+HANDOFF-READ N=4 e1 c: hand_kt_cert_v1_5_c.e1n4.txt sha256 ef9d303afe5ce24b3e31ca1bc64ffa48c2e708c5a36d837e7e437966edd38f15 equals its record (out_kt_cert_v1_5_c.e1n4.out); body checksum and header PASS
+HANDOFF-READ N=4 e1 tX0: hand_kt_cert_v1_5_tX0.e1n4.txt sha256 3c505d493658881cb5103508b398f06a5d7b3630955a7ca14d73890860bea112 equals its record (out_kt_cert_v1_5_tX0.e1n4.out); body checksum and header PASS
+HANDOFF-READ N=4 e1 tX1: hand_kt_cert_v1_5_tX1.e1n4.txt sha256 3bcb91ae4ea51644013b3013db8a7540e020fa75fbc307f89b4eb407f63ecef6 equals its record (out_kt_cert_v1_5_tX1.e1n4.out); body checksum and header PASS
+HANDOFF-READ N=4 e1 tX2: hand_kt_cert_v1_5_tX2.e1n4.txt sha256 4c256dfec20b80d2966bfd5230cd53c8eb5b7846eef16b7c7badf2f529381b7e equals its record (out_kt_cert_v1_5_tX2.e1n4.out); body checksum and header PASS
+HANDOFF-READ N=4 e1 tB: hand_kt_cert_v1_5_tB.e1n4.txt sha256 3c7b742192056d53f37301a371c6ec7f6557aebdabbc00f0a2260693a48bee52 equals its record (out_kt_cert_v1_5_tB.e1n4.out); body checksum and header PASS
+HANDOFF-READ N=4 e1 tA: hand_kt_cert_v1_5_tA.e1n4.txt sha256 8e26525738c72f290f5ed7e8e9e2ace9dfaacaa239d4c8ea5eabe2631a178565 equals its record (out_kt_cert_v1_5_tA.e1n4.out); body checksum and header PASS
+STAGE-CPU N=4 e1: L0 remainder (1912 terms) done at cpu 0.6 s
+STAGE-CPU N=4 e1: nP, nR0 done at cpu 5.4 s
+STAGE-CPU N=4 e1: far (FLOAT parts with the cross terms) done at cpu 17.3 s
+SOURCES N=4 e1: nD from hand-off c; tails X0 from hand-off tX0, X1 from hand-off tX1, X2 from hand-off tX2, B0 from hand-off tB, B1 from hand-off tB, B2 from hand-off tB, A0 from hand-off tA, A1 from hand-off tA, A2 from hand-off tA
+ENGINE N=4 J=300 e1: bound 7.135989746e-04 +- 2.2e-81 (rel 3.1e-78) | nP 4.671626368e-04 +- 2.2e-81 (rel 4.7e-78) | nD 2.437213558e-04 +- 3.0e-84 (rel 1.2e-80) | nR0 2.713571028e-06 +- 6.1e-152 (rel 2.2e-146) | tailX 3.467e-10 tailB 5.763e-12 ann 1.041e-09 | gB 1.784e-11 | far 1.236936131e-17 +- 1.3e-170 (rel 1.0e-153) (FLOAT parts) | D4 34353 terms, deg2 10, tot 10 | cpu wish 5.0 far 11.9 (17.2 s)
+FLOAT-IN N=4 e1 (repr; F4, for M2/M3): oSS np.float64(9.310476585478498e-18) | logR 1.4210854715202004e-14 | oS_psi np.float64(1.4035848846799533e-18) | oS_e1 np.float64(9.68269913394665e-18) | oS_e3 np.float64(2.9863061271390565e-17) | oD_psi_psi np.float64(2.1175590913932075e-19) | oD_psi_e1 np.float64(1.4536990065686846e-18) | oD_psi_e3 np.float64(4.487986131388117e-18) | oD_e1_e1 np.float64(1.0297173094712277e-17) | oD_e1_e3 np.float64(3.158754767970267e-17) | oD_e3_e3 np.float64(9.72626776541895e-17) | gBb 1.2415065191840287e-14 | eps_r 1.0385622774904195e-05 | Z: a_k [0.9999999999999999, -0.40689993586826617, -0.27763005272326974, -0.10357551100397175] remainder 2.7067269544724994e-05 -> Z 9.986135110e-01 +- 2.2e-154 (rel 2.2e-154)
+VALUE N=4 J=300 e1: R_e1 <= 7.131228442e-04 (ball 7.131228427e-04 +- 2.2e-81 (rel 3.1e-78); rounded up; eps_r, s and Z FLOAT)
+F2A N=4 e1: R_e1^{|f|} <= 7.131228442e-04, the same ball as R_e1 (SPEC ADD2 v1 sect. 6; check C-F holds with equality)
+C-REP N=4 e1 against out_kt_c_v2_3_e1n4.out: bound 7.135989746e-04 vs 7.135990058e-04 (v2_3 7.135990e-04 with far 1.24e-17 -> 1.237e-17 and tailB 7.54e-20 -> 5.763e-12; rel 4.4e-08); nP 4.6716e-04 vs 4.672e-04; nD 2.4372e-04 vs 2.437e-04; nR0 2.7136e-06 vs 2.714e-06; tailX 3.4668e-10 vs 3.47e-10; ann 1.0407e-09 vs 1.04e-09; tailB 5.7626e-12 (F1 form; v2_3 printed 7.54e-20, not compared) -> PASS
+C-RAD N=4: worst relative radius over the bound and the main parts 4.68e-78 -> PASS
+C-R N=4 e1: |log R| = 1.42e-14 <= 1e-10 (R = main_N^2/(main_D main_4) = 1 by the matrix-tree theorem; S2 of the REVIEW_kt_cert_v1_3) -> PASS
+C-TILT (b) N=4: 1 positive-definiteness tests (tilted_cov), all certified: True; smallest leading minor lower end 8.488e+00 -> PASS
+ITEM g.e1n4 cpu 17.3 s, peak resident memory 232 MiB
+VERDICT VALID

@@ -1,0 +1,28 @@
+kt_cert_v1_8 sha256 bbabfb08b8b60c9d8b9615db45e53dede10058fc40b773c2b45fdc3ca2c5eda5 ITEM=c.tn4 LIM=540 (RLIMIT_CPU soft 540, hard 545)
+C-HASH PASS (5 engine files, 2 own files, 11 predecessor outputs, 6 inputs, 4 trial-set files, 12 float references, 1 replay record)
+ENV: python-flint 0.9.0, numpy 2.5.3, python 3.14.4, ctx.prec 512
+FORMAT KT_CERT_RECORD_v1_8 CERTIFIED
+KERNEL arbeng_c2b_v2.py 12c839a6dcde8028d61e88dad31ad3dc3bf0faae850e8f9065407e3ace092cb0 ctx.prec 512
+C-TILT (a) N=4: c_m 0.59545911617622549 >= -log(1 - a)/(2a) = 0.595459116176 (a 0.30250000000000005), c_e 0.61984319809502719 >= -log(1 - a)/(2a) = 0.619843198095 (a 0.35999999999999999), c_pp 1.3625639128541667 >= -log(1 - a)/(2a) = 1.36256391285 (a 0.91806662960623808); a_pp 0.91806662960623808 >= sin^2(asin rho_m + delta) = 0.918066629606; Chernoff lambdas 0.45 0.5 > 0 -> PASS
+PLANT-TILT N=4: c_m (1 - 1e-9) passes the rate test: False; a lambda = 1e3 tilt certified positive definite: False -> FIRES
+C-IMPORT N=4: majfix_v1_1 from /mnt/g2/release/root/code/pk02/majfix_v1_1.py -> PASS
+C-RADV N=4: main chart (a_m, 4 a_m; a_e, 4 a_e) and annulus (a_m, 4 a_m; a_pp, 4 a_pp) vectors -> PASS; PLANT-RADV (today's AVt on the annulus) -> FIRES
+PLANT-TRADE-POS N=4: the expanded D2 (cross coefficient -2) given to the cap -> FIRES
+C-P0SUB N=4 t c: xibar (inner and outer, l = 0..5) evaluated vs the direct expansion (l = 0: Q/2 + t cfac D2/8; l >= 1: today's entries): 0 mismatches -> PASS
+MAJFIX N=4 t c: D4 budgets 2,4,6,8,10 (TOT 10 = max(today's, 10)); cap calls 5, steps 831, atom splits 144; formal-t orders 0..5 (cpu 0.8 s)
+C-MAJ-SAMPLE N=4 t c: 5 cells x 503 points x 3 tau0 (seed 20261111; main chart), 0 failing -> PASS; PLANT-MAJ-SAMPLE (today's xibar l0): 3 failing cells, 15 at the fixed points -> FIRES
+C-DEG N=4 t: D4 deg2 10, total 10 (budget 10), Q degree 2 (today's 2) -> PASS
+STAGE-CPU N=4 t: D4 (34938 terms) done at cpu 1.0 s
+STAGE-CPU N=4 t: CondMomA (Dc 10) done at cpu 295.6 s
+STAGE-CPU N=4 t: conditional expectation of D4 (8008 terms) done at cpu 308.5 s
+STAGE-CPU N=4 t: nD done at cpu 325.9 s
+C-NDK N=4 t: sum over the formal-t orders of nD_k 2.606599732e-04 +- 1.1e-151 (rel 4.4e-148), not certainly below nD 2.606540671e-04 +- 1.1e-151 (rel 4.4e-148) (the triangle inequality) -> PASS
+STAGE-CPU N=4 t: nD per formal-t order (6 orders) done at cpu 466.8 s
+STAGE-C N=4 t: nD 2.606540671e-04 +- 1.1e-151 (rel 4.4e-148) | D4 34938 terms, deg2 10, tot 10 (cpu 466.0 s)
+NDK N=4 t: nD per formal-t order: k0 2.571990350e-04 +- 1.1e-151 (rel 4.4e-148) | k1 3.446988303e-06 +- 1.1e-153 (rel 3.1e-148) | k2 1.390891629e-08 +- 1.9e-156 (rel 1.3e-148) | k3 4.088389417e-11 +- 4.9e-159 (rel 1.2e-148) | k4 4.173037172e-14 +- 1.8e-162 (rel 4.4e-149) | k5 6.605912173e-18 +- 1.8e-166 (rel 2.8e-149) (budgets 2,4,6,8,10, TOT 10)
+C-REP-FIX N=4 t c against out_kt_c_t_trade_v1_3_jtn4.out: nD 2.606540670807e-04 vs 2.606540670807e-04; nD_k0 2.571990e-04 vs 2.571990e-04; nD_k1 3.446988e-06 vs 3.446988e-06; nD_k2 1.390892e-08 vs 1.390892e-08; nD_k3 4.088389e-11 vs 4.088389e-11; nD_k4 4.173037e-14 vs 4.173037e-14; nD_k5 6.605912e-18 vs 6.605912e-18 -> PASS
+HANDOFF N=4 t c: hand_kt_cert_v1_8_c.tn4.txt sha256 decc81af677b1b9ec780b307d73828ffba6f4f2ca2761bfffa1d968b460ce015 (941 bytes, 8 rows; cpu 467.6 s)
+C-TILT (b) N=4: 2 positive-definiteness tests (A - 2 c_e t I, tilted_cov), all certified: True; smallest leading minor lower end 2.437e+00 -> PASS
+C-TMONO N=4 t c: D4 pis (capped): 5 polynomials, 0 coefficients not certainly >= 0 -> PASS
+ITEM c.tn4 cpu 467.6 s, peak resident memory 5213 MiB
+VERDICT VALID

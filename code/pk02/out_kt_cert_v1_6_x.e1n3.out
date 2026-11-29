@@ -1,0 +1,13 @@
+kt_cert_v1_6 sha256 7e48fd63d42b1c87448432f8c8403dce517c7bb8469834f9103ccfe4bed01982 ITEM=x.e1n3 LIM=540 (RLIMIT_CPU soft 540, hard 545)
+C-HASH PASS (5 engine files, 1 own files, 10 predecessor outputs, 6 inputs, 4 trial-set files, 8 float references, 1 replay record)
+ENV: python-flint 0.9.0, numpy 2.5.3, python 3.14.4, ctx.prec 512
+C-TILT (a) N=3: c_m 0.59545911617622549 >= -log(1 - a)/(2a) = 0.595459116176 (a 0.30250000000000005), c_e 0.61984319809502719 >= -log(1 - a)/(2a) = 0.619843198095 (a 0.35999999999999999), c_pp 1.3625639128541667 >= -log(1 - a)/(2a) = 1.36256391285 (a 0.91806662960623808); a_pp 0.91806662960623808 >= sin^2(asin rho_m + delta) = 0.918066629606; Chernoff lambdas 0.45 0.5 > 0 -> PASS
+PLANT-TILT N=3: c_m (1 - 1e-9) passes the rate test: False; a lambda = 1e3 tilt certified positive definite: False -> FIRES
+EXPLICIT N=3 e1: series and conditional expectations to order 3, 128.5 s
+K-ORTH N=3: |B0(e1,e1) - 1| <= 9.90e-13, |B0(e3,e3) - 1| <= 5.26e-11, |B0(e1,e3)| <= 1.94e-12 -> PASS (134.0 s)
+EXPLICIT N=3 e1 : m0 -4.3711844037030806e-13 0.14589803375031546 3.2069636047482774e-154 | m1 -0.045970718663860585 0.08180100680874039 0.005576321726307826 | m2 0.03023391416040733 0.047854155593086034 0.009261058294214308 | m3 0.06148596753231149 0.02710079401731491 0.01318051666021347; |r0| <= 3.57e-18 |r1| <= 8.381028e-03 |r2| <= 7.844038e-01; deg r3 7 (134.1 s)
+K-EIG N=3 e1: |r0| <= 3.57e-18, m_diag 0.145898033750 vs lam0 0.145898033750, others 4.37e-13 -> PASS
+K-INV N=3 e1: leading residual order 1, X share 1.8e-17 -> PASS
+HANDOFF N=3 e1 x: hand_kt_cert_v1_6_x.e1n3.txt sha256 f6742d49f0a9a7ee265dc4fb7256aff41920519bade9f4865ce72a4f667a4c6e (168034 bytes, 2281 rows; cpu 134.3 s)
+ITEM x.e1n3 cpu 134.3 s, peak resident memory 3379 MiB
+VERDICT VALID

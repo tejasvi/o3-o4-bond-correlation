@@ -96,7 +96,7 @@ PINS = {
     OUTD + '/ts_N3_S_z9sym_v1.json': 'a298db655d832c0685a9aba093dd123d372698fa2fb7905a15f442bb0e35f8e6',
     OUTD + '/vacres_K3_N4_sym_v1.json': 'b40859de2607f64cd127cb1834a04e9f33b3c2cbe4af9fe4f2bb80badaacd43e',
     OUTD + '/vacres_K3_N3_sym_v1.json': 'e5a9b49fde1896ff1d87de1d4a44571376eeeeb31b0ce4205faecdd2463115c0',
-    LIST: '46401dd1f784aaf842206b43eb5377fa6996eeb7e9dedc77fd6b6d16a4831730',
+    LIST: 'f092f6db8ba27646af25708ae2958d0981ad12666255239d2a6aeab44cc2a06c',
 }
 for _fam, _ps in REF[N].items():
     for _p in _ps:

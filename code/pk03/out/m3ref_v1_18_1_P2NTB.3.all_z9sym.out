@@ -1,0 +1,361 @@
+m3ref_v1_18_1 item P2NTB.3.all LIM 540; python 3.14.4
+C-COPY (12 pinned copies in /mnt/g2/release/root/code/pk03/pin) -> PASS
+PLANT-COPY (riglap2 bytes plus one byte) -> FIRES
+C-SRC (lapl2 l.63-79, vacmod2 l.8-9 and l.12-13, endw l.16-19, vacrig11f l.166-170, 173-175, 178-186, 196-197, 240-244, 247, 250-287, riglap5s l.22-34 (C-SRC-H) against this file; source shas) -> PASS
+PLANT-SRC (strip_graph text with one character changed) -> FIRES
+C-HASH (15 pk10 inputs and J = 170 records, 4 trial files and 4 S8 lists in pk11/out, 6 m3ref_v1_2 records, the S9 list, the P2 run list and 4 m3ref_v1_10 base records) -> PASS
+PLANT-HASH (vacres_K3_N4 against a sha with its last digit changed) -> FIRES
+versions: numpy 2.5.3, scipy 1.18.1; engines from /mnt/g2/release/root/code/pk03/pin
+PLANT-NPGUARD (riglap5b's guarded NPoly product is installed and refuses x^3 times x^2 in base 4) -> FIRES
+TRIAL z9sym
+inputs: N = 3, kbar 0.5514259266145797 (m2_N3_J170.json.b), trial set ts_N3_S_z9sym_v1.json, vacres_K3_N3_sym_v1.json
+family P2NTB N=3: V 9, F 17, pairs [(0, 1), (1, 2), (0, 2), (6, 7), (7, 8), (6, 8), (0, 3), (5, 8)], NPOLY_B 13, qcap 6, 9 keys: X3, SM3,0,0, SM3,1,0, SM3,0,1, SM3,2,0, SM3,0,2, SM3,2,1, SM3,1,2, SM3,2,2
+C-NPB (npoly base 13 for F = 17 forms: 13**17 = 8650415919381337933, below 2**63 = 9223372036854775808) -> PASS
+C-P2-GRAPH (P2NTB: graph NTB from the P2 list's columns ['vac', 'int', 'vac'] and 8 pairs: V 9, F 17 (the list: 17); 9 keys ['X3', 'SM3,0,0', 'SM3,1,0', 'SM3,0,1', 'SM3,2,0', 'SM3,0,2', 'SM3,2,1', 'SM3,1,2', 'SM3,2,2'] (the set: 9)) -> PASS
+PLANT-P2-GRAPH (the list's F plus one must mismatch) -> FIRES
+C-RULE-OF (RULE_OF names the list's 23 keys exactly, rules ['col', 'colxh', 'std']: std 10, col 2, colxh 11) -> PASS
+PLANT-RULE-OF (RULE_OF without its first key must not name the list's keys) -> FIRES
+STAGE-CPU graph 0.00 s
+C-GRAPH (the column specs of D (v1_1, v2), N, E2, FF and L (v2) give strip_graph(2), strip_graph(3), Emix, Efree and strip_graph(4) exactly) -> PASS
+PLANT-GRAPH (D with its T-B coupling times 1 + 1e-12) -> FIRES
+TABLE-START D 16 (cpu so far 1.1 s)
+TABLE-BUILD D 16 F 9 moments 2042975: 4.73 s (cpu so far 5.8 s)
+TABLE-START D 14 (cpu so far 7.8 s)
+TABLE-BUILD D 14 F 9 moments 817190: 1.43 s (cpu so far 9.2 s)
+TABLE-START D 18 (cpu so far 20.5 s)
+TABLE-BUILD D 18 F 9 moments 4686825: 13.95 s (cpu so far 34.4 s)
+TABLE-START D 16 (cpu so far 53.7 s)
+TABLE-BUILD D 16 F 9 moments 2042975: 4.71 s (cpu so far 58.4 s)
+TABLE-START D 18 (cpu so far 140.7 s)
+TABLE-BUILD D 18 F 9 moments 4686825: 14.33 s (cpu so far 155.0 s)
+STAGE-CPU prep J=300 174.68 s (ok True)
+PROFILE prep J=300 {"AllMom2.E2": [30, 133.31], "AllMom2.init": [10, 39.97], "NPoly.mul": [305, 0.02], "pmul": [305, 1.17]}
+C-THETA theta0 0.9500000000000001 reproduces farbase 1.6349818530335018e-55: relative 0.0e+00 -> PASS
+PLANT-THETA (the base times 1 + 1e-9) -> FIRES
+PREPJSON {"family": "P2NTB", "N": 3, "J": 300.0, "rho": [0.3445428396422637, 0.2969461359352778, 0.34454283964226357, 0.2984629603805553, 0.2419656546232602, 0.29846296038055525, 0.34454283964226357, 0.2969461359352778, 0.3445428396422635], "a_v": [0.11870976834875462, 0.08817700764689249, 0.11870976834875455, 0.08908013871912493, 0.05854737801726284, 0.0890801387191249, 0.11870976834875455, 0.08817700764689249, 0.1187097683487545], "ap": 0.48999999999999994, "ok": true, "tree": [1.2637626158259734, 1.2637626158259734, 1.2637626158259734, 1.2637626158259734, 1.0, 1.0, 1.0, 1.0], "theta0": 0.9500000000000001, "logmain": -57.462250902323056, "cpu_prep": 174.68, "rE": 2.710545760252355e-07, "rE_parts": {"t4|H4|": 1.3529665895823966e-08, "t5 h5/120": 5.151054700595979e-09, "t4 H2^2/2": 2.0614986177611624e-08, "t6 h3^2/72": 5.35481527836666e-10, "t4|H1H3|": 4.6841250244083875e-08, "t5|H1H4|": 1.3658428337832783e-09, "t6|H1|h5/120": 6.799955308259704e-10, "t5|H2|h3/6": 6.3363873494410516e-09, "t4 H1^2|H2|/2": 1.1690937149480945e-07, "t5 H1^2 h3/12": 2.0379104232176145e-08, "t5|H1|h2^2/8": 3.751830723172054e-08, "E2^3 term": 1.1931288065269785e-09}, "nE": [1.0, 1.5592765318512838, 3.3861320624255202, 12.819318191046664], "nE4": [1.0, 3.3087399405099904, 43.29540066953181, 9345.282961273018], "nC8": 0.0493881595191427, "nC6": 0.023825331663297512, "Nc": 1.0117941683623615, "Np": 1.0153897325631966, "Pout": 3.823518829762436e-17, "Pout_p": 4.248939172607561e-17, "farbase": 1.6349818530335018e-55}
+PARTITION X3 rule std: G 2: {["cp", 0, 0], ["xh", "T", 0, 1]} | {["xh", "B", 1, 7], ["cp", 0, 2]}
+C-PART-ID (X3 rule std: the 2 groups hold exactly the entry's 4 factors as a multiset, none empty) -> PASS
+PLANT-PART-ID (X3: the first group without its first factor must fail) -> FIRES
+QCAP X3: the largest pair degree of its F_i 6; qcap 6
+TABLE-BUILD D 8 F 17 moments 1040820: 4.54 s (cpu so far 180.4 s)
+TABLE-START D 16 (cpu so far 180.6 s)
+TABLE-BUILD D 16 F 8 moments 735471: 1.07 s (cpu so far 181.7 s)
+TABLE-START D 16 (cpu so far 181.7 s)
+TABLE-BUILD D 16 F 8 moments 735471: 1.08 s (cpu so far 182.8 s)
+TABLE-START D 20 (cpu so far 182.9 s)
+TABLE-BUILD D 20 F 8 moments 3108105: 6.79 s (cpu so far 189.6 s)
+TABLE-START D 20 (cpu so far 190.9 s)
+TABLE-BUILD D 20 F 8 moments 3108105: 6.61 s (cpu so far 197.5 s)
+TABLE-START D 16 (cpu so far 198.5 s)
+TABLE-BUILD D 16 F 8 moments 735471: 0.94 s (cpu so far 199.5 s)
+TABLE-START D 16 (cpu so far 199.5 s)
+TABLE-BUILD D 16 F 8 moments 735471: 0.98 s (cpu so far 200.5 s)
+TABLE-START D 20 (cpu so far 200.5 s)
+TABLE-BUILD D 20 F 8 moments 3108105: 6.29 s (cpu so far 206.8 s)
+TABLE-START D 20 (cpu so far 208.0 s)
+TABLE-BUILD D 20 F 8 moments 3108105: 6.16 s (cpu so far 214.2 s)
+TABLE-START D 18 (cpu so far 216.6 s)
+TABLE-BUILD D 18 F 8 moments 1562275: 2.80 s (cpu so far 219.4 s)
+TABLE-START D 16 (cpu so far 219.8 s)
+TABLE-BUILD D 16 F 8 moments 735471: 1.08 s (cpu so far 220.9 s)
+TABLE-START D 14 (cpu so far 221.0 s)
+TABLE-BUILD D 14 F 8 moments 319770: 0.33 s (cpu so far 221.4 s)
+TABLE-START D 14 (cpu so far 221.5 s)
+TABLE-BUILD D 14 F 8 moments 319770: 0.32 s (cpu so far 221.8 s)
+TABLE-START D 16 (cpu so far 222.2 s)
+TABLE-BUILD D 16 F 8 moments 735471: 1.09 s (cpu so far 223.3 s)
+TABLE-START D 18 (cpu so far 224.5 s)
+TABLE-BUILD D 18 F 8 moments 1562275: 2.84 s (cpu so far 227.3 s)
+TABLE-START D 24 (cpu so far 227.4 s)
+TABLE-BUILD D 24 F 8 moments 10518300: 31.28 s (cpu so far 258.7 s)
+TABLE-START D 24 (cpu so far 259.0 s)
+TABLE-BUILD D 24 F 8 moments 10518300: 30.98 s (cpu so far 290.0 s)
+KEYJSON {"family": "P2NTB", "N": 3, "J": 300.0, "key": "X3", "index": 0, "ak": [0.4491917780431502, 0.6158910847228749, 0.7263835510019898, 0.8385607966528453], "B": {"rem": 4.999663175738902e-07, "tail": 1.3994628444250395e-08, "ann": 1.4608237209501015e-08, "far": 1.6773769573744538e-45}, "err": 5.285691832276416e-07, "cpu": 115.46, "refs": [], "rem_split": {"overflow": 3.48e-08, "F.R_E": 2.49e-07, "rho4": 1.03e-07, "rho4_C8": 2.32e-07, "rho4_C6": 1.03e-07, "R_F": 1.13e-07}, "rule": "std", "G": 2, "partition": [[["cp", 0, 0], ["xh", "T", 0, 1]], [["xh", "B", 1, 7], ["cp", 0, 2]]], "qcap": 6}
+STAGE-CPU key X3 J=300 115.46 s
+PROFILE after X3 J=300 {"AllMom2.E": [10, 0.07], "AllMom2.E2": [62, 138.68], "AllMom2.init": [41, 145.59], "NPoly.mul": [10597, 0.7], "pmul": [1735, 4.55]}
+PARTITION SM3,0,0 rule std: G 2: {["cp", 0, 0]} | {["cp", 0, 2]}
+C-PART-ID (SM3,0,0 rule std: the 2 groups hold exactly the entry's 2 factors as a multiset, none empty) -> PASS
+QCAP SM3,0,0: the largest pair degree of its F_i 4; qcap 6
+TABLE-START D 16 (cpu so far 290.8 s)
+TABLE-BUILD D 16 F 6 moments 74613: 0.04 s (cpu so far 290.9 s)
+TABLE-START D 16 (cpu so far 290.9 s)
+TABLE-BUILD D 16 F 6 moments 74613: 0.04 s (cpu so far 290.9 s)
+TABLE-START D 16 (cpu so far 291.0 s)
+TABLE-BUILD D 16 F 6 moments 74613: 0.04 s (cpu so far 291.0 s)
+TABLE-START D 16 (cpu so far 291.0 s)
+TABLE-BUILD D 16 F 6 moments 74613: 0.04 s (cpu so far 291.1 s)
+TABLE-START D 14 (cpu so far 291.1 s)
+TABLE-BUILD D 14 F 6 moments 38760: 0.02 s (cpu so far 291.1 s)
+TABLE-START D 14 (cpu so far 291.2 s)
+TABLE-BUILD D 14 F 6 moments 38760: 0.02 s (cpu so far 291.3 s)
+TABLE-START D 16 (cpu so far 291.3 s)
+TABLE-BUILD D 16 F 6 moments 74613: 0.04 s (cpu so far 291.3 s)
+TABLE-START D 16 (cpu so far 291.3 s)
+TABLE-BUILD D 16 F 6 moments 74613: 0.04 s (cpu so far 291.4 s)
+KEYJSON {"family": "P2NTB", "N": 3, "J": 300.0, "key": "SM3,0,0", "index": 1, "ak": [1.0, 1.1869180323090958, 1.2662935804566626, 1.350520336542086], "B": {"rem": 2.974452631220163e-07, "tail": 6.358185037634302e-09, "ann": 6.6358848713299534e-09, "far": 4.659380437151261e-51}, "err": 3.1043933303098053e-07, "cpu": 1.04, "refs": [], "rem_split": {"overflow": 3.5e-09, "F.R_E": 2.72e-07, "rho4": 1.38e-08, "rho4_C8": 2.51e-07, "rho4_C6": 1.38e-08, "R_F": 8.63e-09}, "rule": "std", "G": 2, "partition": [[["cp", 0, 0]], [["cp", 0, 2]]], "qcap": 6}
+STAGE-CPU key SM3,0,0 J=300 1.04 s
+PROFILE after SM3,0,0 J=300 {"AllMom2.E": [20, 0.08], "AllMom2.E2": [88, 138.77], "AllMom2.init": [65, 145.93], "NPoly.mul": [15661, 1.03], "pmul": [3071, 4.67]}
+PARTITION SM3,1,0 rule std: G 2: {["cp", 0, 0], ["xh", "T", 0, 1]} | {["cp", 0, 2]}
+C-PART-ID (SM3,1,0 rule std: the 2 groups hold exactly the entry's 3 factors as a multiset, none empty) -> PASS
+QCAP SM3,1,0: the largest pair degree of its F_i 5; qcap 6
+KEYJSON {"family": "P2NTB", "N": 3, "J": 300.0, "key": "SM3,1,0", "index": 2, "ak": [0.6672842571320248, 0.8529855223943699, 0.957756503285853, 1.0631808029146945], "B": {"rem": 3.675234667076874e-07, "tail": 7.1406274047401514e-09, "ann": 9.845739194967897e-09, "far": 2.795628262290756e-48}, "err": 3.845098333073954e-07, "cpu": 0.02, "refs": [], "rem_split": {"overflow": 1.37e-08, "F.R_E": 2.57e-07, "rho4": 3.66e-08, "rho4_C8": 2.39e-07, "rho4_C6": 3.66e-08, "R_F": 5.99e-08}, "rule": "std", "G": 2, "partition": [[["cp", 0, 0], ["xh", "T", 0, 1]], [["cp", 0, 2]]], "qcap": 6}
+STAGE-CPU key SM3,1,0 J=300 0.02 s
+PROFILE after SM3,1,0 J=300 {"AllMom2.E": [20, 0.08], "AllMom2.E2": [100, 138.77], "AllMom2.init": [67, 145.94], "NPoly.mul": [15661, 1.03], "pmul": [3778, 4.68]}
+PARTITION SM3,0,1 rule std: G 2: {["cp", 0, 0]} | {["xh", "B", 1, 7], ["cp", 0, 2]}
+C-PART-ID (SM3,0,1 rule std: the 2 groups hold exactly the entry's 3 factors as a multiset, none empty) -> PASS
+QCAP SM3,0,1: the largest pair degree of its F_i 5; qcap 6
+KEYJSON {"family": "P2NTB", "N": 3, "J": 300.0, "key": "SM3,0,1", "index": 3, "ak": [0.6672842571320249, 0.85298552239437, 0.957756503285852, 1.0631808029147085], "B": {"rem": 3.675234667076871e-07, "tail": 7.140627404740151e-09, "ann": 9.845739194967895e-09, "far": 2.795628262290756e-48}, "err": 3.845098333073951e-07, "cpu": 0.01, "refs": [], "rem_split": {"overflow": 1.37e-08, "F.R_E": 2.57e-07, "rho4": 3.66e-08, "rho4_C8": 2.39e-07, "rho4_C6": 3.66e-08, "R_F": 5.99e-08}, "rule": "std", "G": 2, "partition": [[["cp", 0, 0]], [["xh", "B", 1, 7], ["cp", 0, 2]]], "qcap": 6}
+STAGE-CPU key SM3,0,1 J=300 0.01 s
+PROFILE after SM3,0,1 J=300 {"AllMom2.E": [20, 0.08], "AllMom2.E2": [112, 138.77], "AllMom2.init": [67, 145.94], "NPoly.mul": [15661, 1.03], "pmul": [4485, 4.68]}
+PARTITION SM3,2,0 rule colxh: G 3: {["cp", 0, 0]} | {["xh", "T", 0, 1], ["xh", "T", 0, 1]} | {["cp", 0, 2]}
+C-PART-ID (SM3,2,0 rule colxh: the 3 groups hold exactly the entry's 4 factors as a multiset, none empty) -> PASS
+QCAP SM3,2,0: the largest pair degree of its F_i 6; qcap 6
+TABLE-START D 18 (cpu so far 291.4 s)
+TABLE-BUILD D 18 F 3 moments 1330: 0.00 s (cpu so far 291.4 s)
+TABLE-START D 18 (cpu so far 291.4 s)
+TABLE-BUILD D 18 F 6 moments 134596: 0.08 s (cpu so far 291.5 s)
+TABLE-START D 24 (cpu so far 291.5 s)
+TABLE-BUILD D 24 F 3 moments 2925: 0.00 s (cpu so far 291.5 s)
+TABLE-START D 18 (cpu so far 291.5 s)
+TABLE-BUILD D 18 F 6 moments 134596: 0.08 s (cpu so far 291.6 s)
+TABLE-START D 24 (cpu so far 291.7 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.43 s (cpu so far 292.1 s)
+TABLE-START D 30 (cpu so far 292.9 s)
+TABLE-BUILD D 30 F 3 moments 5456: 0.00 s (cpu so far 292.9 s)
+TABLE-START D 24 (cpu so far 292.9 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.43 s (cpu so far 293.3 s)
+TABLE-START D 18 (cpu so far 294.1 s)
+TABLE-BUILD D 18 F 3 moments 1330: 0.00 s (cpu so far 294.1 s)
+TABLE-START D 18 (cpu so far 294.1 s)
+TABLE-BUILD D 18 F 6 moments 134596: 0.08 s (cpu so far 294.1 s)
+TABLE-START D 24 (cpu so far 294.2 s)
+TABLE-BUILD D 24 F 3 moments 2925: 0.00 s (cpu so far 294.2 s)
+TABLE-START D 18 (cpu so far 294.2 s)
+TABLE-BUILD D 18 F 6 moments 134596: 0.08 s (cpu so far 294.3 s)
+TABLE-START D 24 (cpu so far 294.3 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.43 s (cpu so far 294.8 s)
+TABLE-START D 30 (cpu so far 295.5 s)
+TABLE-BUILD D 30 F 3 moments 5456: 0.00 s (cpu so far 295.5 s)
+TABLE-START D 24 (cpu so far 295.5 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.43 s (cpu so far 296.0 s)
+TABLE-START D 24 (cpu so far 296.7 s)
+TABLE-BUILD D 24 F 1 moments 25: 0.00 s (cpu so far 296.7 s)
+TABLE-START D 21 (cpu so far 297.2 s)
+TABLE-BUILD D 21 F 6 moments 296010: 0.19 s (cpu so far 297.4 s)
+TABLE-START D 18 (cpu so far 297.6 s)
+TABLE-BUILD D 18 F 6 moments 134596: 0.08 s (cpu so far 297.7 s)
+TABLE-START D 15 (cpu so far 297.7 s)
+TABLE-BUILD D 15 F 3 moments 816: 0.00 s (cpu so far 297.7 s)
+TABLE-START D 15 (cpu so far 297.7 s)
+TABLE-BUILD D 15 F 6 moments 54264: 0.03 s (cpu so far 297.8 s)
+TABLE-START D 18 (cpu so far 297.8 s)
+TABLE-BUILD D 18 F 3 moments 1330: 0.00 s (cpu so far 297.8 s)
+TABLE-START D 21 (cpu so far 297.8 s)
+TABLE-BUILD D 21 F 3 moments 2024: 0.00 s (cpu so far 297.8 s)
+TABLE-START D 15 (cpu so far 297.9 s)
+TABLE-BUILD D 15 F 6 moments 54264: 0.03 s (cpu so far 297.9 s)
+TABLE-START D 18 (cpu so far 298.1 s)
+TABLE-BUILD D 18 F 6 moments 134596: 0.08 s (cpu so far 298.2 s)
+TABLE-START D 21 (cpu so far 298.6 s)
+TABLE-BUILD D 21 F 6 moments 296010: 0.20 s (cpu so far 298.8 s)
+TABLE-START D 24 (cpu so far 298.8 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.44 s (cpu so far 299.3 s)
+TABLE-START D 24 (cpu so far 299.4 s)
+TABLE-BUILD D 24 F 3 moments 2925: 0.00 s (cpu so far 299.4 s)
+TABLE-START D 24 (cpu so far 299.4 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.43 s (cpu so far 299.8 s)
+C-AK-SAME (SM3,2,0 rule colxh: its a_k against the standard grouping's series-only a_k: largest |diff| / max(1, |a_k|) 5.96e-16, tol 1e-12) -> PASS
+PLANT-AK-SAME (SM3,2,0: the standard a_k with its largest coefficient times 1 + 1e-6) -> FIRES
+KEYJSON {"family": "P2NTB", "N": 3, "J": 300.0, "key": "SM3,2,0", "index": 4, "ak": [0.8905365596324764, 1.1591101280215792, 1.3232498898362701, 1.4903523286341112], "B": {"rem": 6.738983556870726e-06, "tail": 1.1810839490335001e-07, "ann": 8.338618108133848e-08, "far": 1.6773769573744538e-45}, "err": 6.940478132855415e-06, "cpu": 8.5, "refs": [], "rem_split": {"overflow": 1.8e-06, "F.R_E": 6.33e-07, "rho4": 5.88e-07, "rho4_C8": 5.88e-07, "rho4_C6": 8.09e-07, "R_F": 3.72e-06}, "rule": "colxh", "G": 3, "partition": [[["cp", 0, 0]], [["xh", "T", 0, 1], ["xh", "T", 0, 1]], [["cp", 0, 2]]], "qcap": 6}
+STAGE-CPU key SM3,2,0 J=300 8.50 s
+PROFILE after SM3,2,0 J=300 {"AllMom2.E": [35, 0.1], "AllMom2.E2": [158, 141.95], "AllMom2.init": [101, 149.45], "NPoly.mul": [15745, 1.04], "pmul": [5365, 6.43]}
+PARTITION SM3,0,2 rule colxh: G 3: {["cp", 0, 0]} | {["xh", "B", 1, 7], ["xh", "B", 1, 7]} | {["cp", 0, 2]}
+C-PART-ID (SM3,0,2 rule colxh: the 3 groups hold exactly the entry's 4 factors as a multiset, none empty) -> PASS
+QCAP SM3,0,2: the largest pair degree of its F_i 6; qcap 6
+TABLE-START D 18 (cpu so far 299.9 s)
+TABLE-BUILD D 18 F 3 moments 1330: 0.00 s (cpu so far 299.9 s)
+TABLE-START D 24 (cpu so far 299.9 s)
+TABLE-BUILD D 24 F 3 moments 2925: 0.00 s (cpu so far 299.9 s)
+TABLE-START D 30 (cpu so far 299.9 s)
+TABLE-BUILD D 30 F 3 moments 5456: 0.00 s (cpu so far 299.9 s)
+TABLE-START D 18 (cpu so far 299.9 s)
+TABLE-BUILD D 18 F 3 moments 1330: 0.00 s (cpu so far 299.9 s)
+TABLE-START D 24 (cpu so far 299.9 s)
+TABLE-BUILD D 24 F 3 moments 2925: 0.00 s (cpu so far 299.9 s)
+TABLE-START D 30 (cpu so far 299.9 s)
+TABLE-BUILD D 30 F 3 moments 5456: 0.00 s (cpu so far 299.9 s)
+TABLE-START D 24 (cpu so far 299.9 s)
+TABLE-BUILD D 24 F 1 moments 25: 0.00 s (cpu so far 299.9 s)
+TABLE-START D 15 (cpu so far 299.9 s)
+TABLE-BUILD D 15 F 3 moments 816: 0.00 s (cpu so far 299.9 s)
+TABLE-START D 18 (cpu so far 299.9 s)
+TABLE-BUILD D 18 F 3 moments 1330: 0.00 s (cpu so far 299.9 s)
+TABLE-START D 21 (cpu so far 299.9 s)
+TABLE-BUILD D 21 F 3 moments 2024: 0.00 s (cpu so far 299.9 s)
+TABLE-START D 24 (cpu so far 299.9 s)
+TABLE-BUILD D 24 F 3 moments 2925: 0.00 s (cpu so far 299.9 s)
+C-AK-SAME (SM3,0,2 rule colxh: its a_k against the standard grouping's series-only a_k: largest |diff| / max(1, |a_k|) 5.07e-15, tol 1e-12) -> PASS
+KEYJSON {"family": "P2NTB", "N": 3, "J": 300.0, "key": "SM3,0,2", "index": 5, "ak": [0.8905365596324766, 1.15911012802158, 1.3232498898362741, 1.4903523286341391], "B": {"rem": 6.738983556870709e-06, "tail": 1.1810839490334985e-07, "ann": 8.338618108133843e-08, "far": 1.6773769573744538e-45}, "err": 6.940478132855397e-06, "cpu": 0.05, "refs": [], "rem_split": {"overflow": 1.8e-06, "F.R_E": 6.33e-07, "rho4": 5.88e-07, "rho4_C8": 5.88e-07, "rho4_C6": 8.09e-07, "R_F": 3.72e-06}, "rule": "colxh", "G": 3, "partition": [[["cp", 0, 0]], [["xh", "B", 1, 7], ["xh", "B", 1, 7]], [["cp", 0, 2]]], "qcap": 6}
+STAGE-CPU key SM3,0,2 J=300 0.05 s
+PROFILE after SM3,0,2 J=300 {"AllMom2.E": [40, 0.1], "AllMom2.E2": [190, 141.96], "AllMom2.init": [115, 149.47], "NPoly.mul": [15829, 1.05], "pmul": [6197, 6.44]}
+PARTITION SM3,2,1 rule colxh: G 4: {["cp", 0, 0]} | {["xh", "T", 0, 1], ["xh", "T", 0, 1]} | {["xh", "B", 1, 7]} | {["cp", 0, 2]}
+C-PART-ID (SM3,2,1 rule colxh: the 4 groups hold exactly the entry's 5 factors as a multiset, none empty) -> PASS
+QCAP SM3,2,1: the largest pair degree of its F_i 7; qcap 7
+TABLE-BUILD D 9 F 17 moments 3048760: 14.10 s (cpu so far 314.1 s)
+TABLE-START D 16 (cpu so far 315.6 s)
+TABLE-BUILD D 16 F 1 moments 17: 0.00 s (cpu so far 315.6 s)
+TABLE-START D 16 (cpu so far 315.6 s)
+TABLE-BUILD D 16 F 3 moments 969: 0.00 s (cpu so far 315.6 s)
+TABLE-START D 16 (cpu so far 315.6 s)
+TABLE-BUILD D 16 F 2 moments 153: 0.00 s (cpu so far 315.6 s)
+TABLE-START D 16 (cpu so far 315.6 s)
+TABLE-BUILD D 16 F 3 moments 969: 0.00 s (cpu so far 315.6 s)
+TABLE-START D 24 (cpu so far 316.1 s)
+TABLE-BUILD D 24 F 2 moments 325: 0.00 s (cpu so far 316.1 s)
+TABLE-START D 32 (cpu so far 316.1 s)
+TABLE-BUILD D 32 F 3 moments 6545: 0.00 s (cpu so far 316.1 s)
+TABLE-START D 32 (cpu so far 316.8 s)
+TABLE-BUILD D 32 F 6 moments 2760681: 3.10 s (cpu so far 319.9 s)
+TABLE-START D 32 (cpu so far 335.7 s)
+TABLE-BUILD D 32 F 2 moments 561: 0.00 s (cpu so far 335.7 s)
+TABLE-START D 40 (cpu so far 335.7 s)
+TABLE-BUILD D 40 F 3 moments 12341: 0.00 s (cpu so far 335.7 s)
+TABLE-START D 32 (cpu so far 336.1 s)
+TABLE-BUILD D 32 F 6 moments 2760681: 3.16 s (cpu so far 339.2 s)
+TABLE-START D 16 (cpu so far 354.7 s)
+TABLE-BUILD D 16 F 1 moments 17: 0.00 s (cpu so far 354.7 s)
+TABLE-START D 16 (cpu so far 354.7 s)
+TABLE-BUILD D 16 F 3 moments 969: 0.00 s (cpu so far 354.7 s)
+TABLE-START D 16 (cpu so far 354.7 s)
+TABLE-BUILD D 16 F 2 moments 153: 0.00 s (cpu so far 354.7 s)
+TABLE-START D 16 (cpu so far 354.7 s)
+TABLE-BUILD D 16 F 3 moments 969: 0.00 s (cpu so far 354.7 s)
+TABLE-START D 24 (cpu so far 355.1 s)
+TABLE-BUILD D 24 F 2 moments 325: 0.00 s (cpu so far 355.1 s)
+TABLE-START D 32 (cpu so far 355.1 s)
+TABLE-BUILD D 32 F 3 moments 6545: 0.00 s (cpu so far 355.1 s)
+TABLE-START D 32 (cpu so far 355.9 s)
+TABLE-BUILD D 32 F 6 moments 2760681: 3.18 s (cpu so far 359.0 s)
+TABLE-START D 32 (cpu so far 374.8 s)
+TABLE-BUILD D 32 F 2 moments 561: 0.00 s (cpu so far 374.8 s)
+TABLE-START D 40 (cpu so far 374.8 s)
+TABLE-BUILD D 40 F 3 moments 12341: 0.00 s (cpu so far 374.8 s)
+TABLE-START D 32 (cpu so far 375.1 s)
+TABLE-BUILD D 32 F 6 moments 2760681: 3.27 s (cpu so far 378.4 s)
+TABLE-START D 32 (cpu so far 393.9 s)
+TABLE-BUILD D 32 F 1 moments 33: 0.00 s (cpu so far 393.9 s)
+TABLE-START D 16 (cpu so far 393.9 s)
+TABLE-BUILD D 16 F 1 moments 17: 0.00 s (cpu so far 393.9 s)
+TABLE-START D 16 (cpu so far 394.0 s)
+TABLE-BUILD D 16 F 6 moments 74613: 0.04 s (cpu so far 394.1 s)
+TABLE-START D 16 (cpu so far 394.1 s)
+TABLE-BUILD D 16 F 3 moments 969: 0.00 s (cpu so far 394.1 s)
+TABLE-START D 28 (cpu so far 396.8 s)
+TABLE-BUILD D 28 F 6 moments 1344904: 1.25 s (cpu so far 398.0 s)
+TABLE-START D 24 (cpu so far 399.5 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.44 s (cpu so far 400.0 s)
+TABLE-START D 20 (cpu so far 400.5 s)
+TABLE-BUILD D 20 F 6 moments 230230: 0.14 s (cpu so far 400.6 s)
+TABLE-START D 16 (cpu so far 400.6 s)
+TABLE-BUILD D 16 F 2 moments 153: 0.00 s (cpu so far 400.6 s)
+TABLE-START D 16 (cpu so far 400.7 s)
+TABLE-BUILD D 16 F 6 moments 74613: 0.04 s (cpu so far 400.7 s)
+TABLE-START D 20 (cpu so far 400.7 s)
+TABLE-BUILD D 20 F 2 moments 231: 0.00 s (cpu so far 400.7 s)
+TABLE-START D 20 (cpu so far 400.8 s)
+TABLE-BUILD D 20 F 3 moments 1771: 0.00 s (cpu so far 400.8 s)
+TABLE-START D 24 (cpu so far 400.8 s)
+TABLE-BUILD D 24 F 3 moments 2925: 0.00 s (cpu so far 400.8 s)
+TABLE-START D 28 (cpu so far 400.8 s)
+TABLE-BUILD D 28 F 3 moments 4495: 0.00 s (cpu so far 400.8 s)
+TABLE-START D 20 (cpu so far 401.4 s)
+TABLE-BUILD D 20 F 6 moments 230230: 0.14 s (cpu so far 401.5 s)
+TABLE-START D 24 (cpu so far 403.0 s)
+TABLE-BUILD D 24 F 6 moments 593775: 0.43 s (cpu so far 403.4 s)
+TABLE-START D 28 (cpu so far 406.1 s)
+TABLE-BUILD D 28 F 6 moments 1344904: 1.26 s (cpu so far 407.4 s)
+TABLE-START D 32 (cpu so far 407.5 s)
+TABLE-BUILD D 32 F 6 moments 2760681: 3.07 s (cpu so far 410.6 s)
+TABLE-START D 32 (cpu so far 411.6 s)
+TABLE-BUILD D 32 F 3 moments 6545: 0.00 s (cpu so far 411.6 s)
+TABLE-START D 16 (cpu so far 411.6 s)
+TABLE-BUILD D 16 F 3 moments 969: 0.00 s (cpu so far 411.6 s)
+TABLE-START D 32 (cpu so far 411.7 s)
+TABLE-BUILD D 32 F 6 moments 2760681: 3.27 s (cpu so far 415.0 s)
+C-AK-SAME (SM3,2,1 rule colxh: its a_k against the standard grouping's series-only a_k: largest |diff| / max(1, |a_k|) 1.87e-15, tol 1e-12) -> PASS
+KEYJSON {"family": "P2NTB", "N": 3, "J": 300.0, "key": "SM3,2,1", "index": 6, "ak": [0.6047133810420812, 0.8444660852676422, 1.0131812052613336, 1.1881269060242334], "B": {"rem": 5.8063871963802184e-05, "tail": 2.7495583340563253e-06, "ann": 3.479339576207273e-07, "far": 1.0064261744246722e-42}, "err": 6.116136425547923e-05, "cpu": 116.12, "refs": [], "rem_split": {"overflow": 2.28e-05, "F.R_E": 9.17e-07, "rho4": 8.54e-07, "rho4_C8": 8.54e-07, "rho4_C6": 1.05e-05, "R_F": 3.35e-05}, "rule": "colxh", "G": 4, "partition": [[["cp", 0, 0]], [["xh", "T", 0, 1], ["xh", "T", 0, 1]], [["xh", "B", 1, 7]], [["cp", 0, 2]]], "qcap": 7}
+STAGE-CPU key SM3,2,1 J=300 116.12 s
+PROFILE after SM3,2,1 J=300 {"AllMom2.E": [60, 0.2], "AllMom2.E2": [246, 208.29], "AllMom2.init": [162, 187.95], "NPoly.mul": [15845, 1.05], "pmul": [7222, 17.59]}
+PARTITION SM3,1,2 rule colxh: G 4: {["cp", 0, 0]} | {["xh", "T", 0, 1]} | {["xh", "B", 1, 7], ["xh", "B", 1, 7]} | {["cp", 0, 2]}
+C-PART-ID (SM3,1,2 rule colxh: the 4 groups hold exactly the entry's 5 factors as a multiset, none empty) -> PASS
+QCAP SM3,1,2: the largest pair degree of its F_i 7; qcap 7
+TABLE-START D 16 (cpu so far 416.1 s)
+TABLE-BUILD D 16 F 1 moments 17: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 16 (cpu so far 416.1 s)
+TABLE-BUILD D 16 F 2 moments 153: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 32 (cpu so far 416.1 s)
+TABLE-BUILD D 32 F 3 moments 6545: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 24 (cpu so far 416.1 s)
+TABLE-BUILD D 24 F 2 moments 325: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 40 (cpu so far 416.1 s)
+TABLE-BUILD D 40 F 3 moments 12341: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 32 (cpu so far 416.1 s)
+TABLE-BUILD D 32 F 2 moments 561: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 16 (cpu so far 416.1 s)
+TABLE-BUILD D 16 F 2 moments 153: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 32 (cpu so far 416.1 s)
+TABLE-BUILD D 32 F 3 moments 6545: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 24 (cpu so far 416.1 s)
+TABLE-BUILD D 24 F 2 moments 325: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 40 (cpu so far 416.1 s)
+TABLE-BUILD D 40 F 3 moments 12341: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 32 (cpu so far 416.1 s)
+TABLE-BUILD D 32 F 2 moments 561: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 32 (cpu so far 416.1 s)
+TABLE-BUILD D 32 F 1 moments 33: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 16 (cpu so far 416.1 s)
+TABLE-BUILD D 16 F 3 moments 969: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 20 (cpu so far 416.1 s)
+TABLE-BUILD D 20 F 3 moments 1771: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 24 (cpu so far 416.1 s)
+TABLE-BUILD D 24 F 3 moments 2925: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 28 (cpu so far 416.1 s)
+TABLE-BUILD D 28 F 3 moments 4495: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 16 (cpu so far 416.1 s)
+TABLE-BUILD D 16 F 2 moments 153: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 20 (cpu so far 416.1 s)
+TABLE-BUILD D 20 F 2 moments 231: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 16 (cpu so far 416.1 s)
+TABLE-BUILD D 16 F 3 moments 969: 0.00 s (cpu so far 416.1 s)
+TABLE-START D 32 (cpu so far 416.1 s)
+TABLE-BUILD D 32 F 3 moments 6545: 0.00 s (cpu so far 416.1 s)
+C-AK-SAME (SM3,1,2 rule colxh: its a_k against the standard grouping's series-only a_k: largest |diff| / max(1, |a_k|) 1.01e-14, tol 1e-12) -> PASS
+KEYJSON {"family": "P2NTB", "N": 3, "J": 300.0, "key": "SM3,1,2", "index": 7, "ak": [0.6047133810420812, 0.8444660852676431, 1.0131812052613407, 1.1881269060242547], "B": {"rem": 5.8063871963802055e-05, "tail": 2.749558334056324e-06, "ann": 3.4793395762072726e-07, "far": 1.0064261744246722e-42}, "err": 6.116136425547911e-05, "cpu": 0.06, "refs": [], "rem_split": {"overflow": 2.28e-05, "F.R_E": 9.17e-07, "rho4": 8.54e-07, "rho4_C8": 8.54e-07, "rho4_C6": 1.05e-05, "R_F": 3.35e-05}, "rule": "colxh", "G": 4, "partition": [[["cp", 0, 0]], [["xh", "T", 0, 1]], [["xh", "B", 1, 7], ["xh", "B", 1, 7]], [["cp", 0, 2]]], "qcap": 7}
+STAGE-CPU key SM3,1,2 J=300 0.06 s
+PROFILE after SM3,1,2 J=300 {"AllMom2.E": [70, 0.2], "AllMom2.E2": [288, 208.3], "AllMom2.init": [186, 187.97], "NPoly.mul": [15861, 1.05], "pmul": [8175, 17.61]}
+PARTITION SM3,2,2 rule colxh: G 4: {["cp", 0, 0]} | {["xh", "T", 0, 1], ["xh", "T", 0, 1]} | {["xh", "B", 1, 7], ["xh", "B", 1, 7]} | {["cp", 0, 2]}
+C-PART-ID (SM3,2,2 rule colxh: the 4 groups hold exactly the entry's 6 factors as a multiset, none empty) -> PASS
+QCAP SM3,2,2: the largest pair degree of its F_i 8; qcap 8
+TABLE-BUILD D 10 F 17 moments 8302437: 50.49 s (cpu so far 466.6 s)
+TABLE-BUILD D 8 F 17 moments 1081575: 4.39 s (cpu so far 471.0 s)
+TABLE-BUILD D 8 F 17 moments 1081575: 4.34 s (cpu so far 475.4 s)
+C-AK-SAME (SM3,2,2 rule colxh: its a_k against the standard grouping's series-only a_k: largest |diff| / max(1, |a_k|) 1.35e-14, tol 1e-12) -> PASS
+KEYJSON {"family": "P2NTB", "N": 3, "J": 300.0, "key": "SM3,2,2", "index": 8, "ak": [0.82106908829714, 1.1696569824596579, 1.4298857830804241, 1.7066658696372112], "B": {"rem": 0.0005757900576696865, "tail": 9.314408207237512e-05, "ann": 2.8672953289472446e-06, "far": 6.038557046548033e-40}, "err": 0.0006718014350710088, "cpu": 59.25, "refs": [], "rem_split": {"overflow": 0.000312, "F.R_E": 5.02e-06, "rho4": 4.69e-06, "rho4_C8": 4.69e-06, "rho4_C6": 0.000277, "R_F": 0.000254}, "rule": "colxh", "G": 4, "partition": [[["cp", 0, 0]], [["xh", "T", 0, 1], ["xh", "T", 0, 1]], [["xh", "B", 1, 7], ["xh", "B", 1, 7]], [["cp", 0, 2]]], "qcap": 8}
+STAGE-CPU key SM3,2,2 J=300 59.25 s
+PROFILE after SM3,2,2 J=300 {"AllMom2.E": [70, 0.2], "AllMom2.E2": [310, 208.31], "AllMom2.init": [189, 247.2], "NPoly.mul": [15861, 1.05], "pmul": [9036, 17.62]}
+keys done 9 of range 0-8
+C-PREP9-REF (m3ref_v1_10_V3N.3.all_z9sym.out: sha256 pinned, VERDICT lines ['VERDICT VALID']) -> PASS
+C-PREP9 (P2NTB against V3N at N = 3: 37 prep values, largest relative difference 0.0e+00 at theta0) -> PASS
+PLANT-PREP9 (the base family's rE times 1 + 1e-9) -> FIRES
+V9-INFO P2NTB N=3: 9 keys; CPU per key: max 116.12 s at SM3,2,1, total 300.5 s
+P2-INFO P2NTB X3 N=3: err 5.285692e-07, max|a_k| 8.386e-01, value at J = 300 4.512529e-01
+P2-INFO P2NTB SM3,0,0 N=3: err 3.104393e-07, max|a_k| 1.351e+00, value at J = 300 1.003971e+00
+P2-INFO P2NTB SM3,1,0 N=3: err 3.845098e-07, max|a_k| 1.063e+00, value at J = 300 6.701382e-01
+P2-INFO P2NTB SM3,0,1 N=3: err 3.845098e-07, max|a_k| 1.063e+00, value at J = 300 6.701382e-01
+P2-INFO P2NTB SM3,2,0 N=3: err 6.940478e-06, max|a_k| 1.490e+00, value at J = 300 8.944150e-01
+P2-INFO P2NTB SM3,0,2 N=3: err 6.940478e-06, max|a_k| 1.490e+00, value at J = 300 8.944150e-01
+P2-INFO P2NTB SM3,2,1 N=3: err 6.116136e-05, max|a_k| 1.188e+00, value at J = 300 6.075396e-01
+P2-INFO P2NTB SM3,1,2 N=3: err 6.116136e-05, max|a_k| 1.188e+00, value at J = 300 6.075396e-01
+P2-INFO P2NTB SM3,2,2 N=3: err 6.718014e-04, max|a_k| 1.707e+00, value at J = 300 8.249839e-01
+STAGE-CPU total 475.37 s
+VERDICT VALID

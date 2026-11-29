@@ -82,7 +82,7 @@ def tag_for(kfile, ksha, vshas, validated=None):
 
 
 TAG = None   # set by C-VALIDATED after the imports
-V18_SHA = 'be0c1be3eadabf2f14f40d84f7a2482f2b75aada522b0e267146008cd700da3b'   # m3_run_v1_8.py, the producer of N's prep hand-offs (C-PREP-SAME)
+V18_SHA = '7d72fc7f7ae93b2ddad900ba02046ea7d66d69bcd669b3af865a6f1295140345'   # m3_run_v1_8.py, the producer of N's prep hand-offs (C-PREP-SAME)
 OWNMOD = {
     'm3_scal_v2.py': 'd22d3ad696074d4235f0fd31b026477e87f96f5d4b5331e29ab8d399e1e8f054',
     'm3_graph_v3.py': '46fd3c668e0121d58e6992636aec96f0d27c72176c70a69aa6a367f81c12da6a',
@@ -93,7 +93,7 @@ OWNMOD = {
     'm3_record_v4.py': '2c8a53efb5170d6c6e320bd814c824e69d2ccdd73c57cf87a9130b796109e30f',
     'm3_reader_v6_3.py': '539b613f6a9c07a9bef3d0cbb408c1d41de276a6a59aede8b03149204ce28661',
     'm3_handoff_v3.py': 'e4f5bf0b111197d87e9659c89265c68fcfe39e564860c6e6b6eb91c9c48feb21',
-    'm3_run_v1_8.py': V18_SHA,
+    'm3_run_v1_8.py': 'be0c1be3eadabf2f14f40d84f7a2482f2b75aada522b0e267146008cd700da3b',
 }
 INPUTS = {
     (OWN, 'P2_RUN_LIST_v1_10.json'): '31b96a5376c3f074858c91784ebe719bdf732a0461f427fe075503e8a555e522',   # m3_run_v1_10
@@ -114,20 +114,20 @@ INPUTS = {
     (OWN + '/tmp/r16', 'mock_arbeng_v1_4.py'): '324ae7e77e67c7f8fc84e7f3819f17de59d46bfcc88f7d14294bab5cf8e4b02e',   # PLANT-MOCK's file
 }
 TWINS = {   # m3ref_v1_18_1's outputs (TRIAL z9sym) per (family, N), in piece order: (file, sha256); every piece but the last may be a clean CAP-STOP
-    ('NTB', 4): [('m3ref_v1_18_1_P2NTB.4.all_z9sym.out', 'c60928036e28d0f699d0ed61b0963ea69c15eb2d0a95d501191a51d22c056df5')],
-    ('DT', 4): [('m3ref_v1_18_1_P2DT.4.all_z9sym.out', '479de1883eeeed2eb91c256fb773e3570048ca871f77165f783d195f60f10e26')],
-    ('NIT', 4): [('m3ref_v1_18_1_P2NIT.4.all_z9sym.out', '1e67e9d1f00cf4f3c90dfbbb143eb3763a0931cf397a6df143e22ae872063c12')],
-    ('NIB', 4): [('m3ref_v1_18_1_P2NIB.4.all_z9sym.out', '5c02d698bcaf22c3209bb3e54191a382d7f2d155db20d954b6abe6cc3884bc62')],
-    ('NIH', 4): [('m3ref_v1_18_1_P2NIH.4.all_z9sym.out', 'e883ad0cd3120f2f85843669d4e09ea1d5253c2a2bf232a15a9b2dc3dc66fbf4')],
-    ('NBT', 4): [('m3ref_v1_18_1_P2NBT.4.all_z9sym.out', 'ddab4a778a6dbbffb85a919e5f9348fc772fa4b922cc6610f37f5e1398a64de2')],
-    ('NTT', 4): [('m3ref_v1_18_1_P2NTT.4.all_z9sym.out', '07a9379e091f9cd9b839c592c496633e2560b8b2fccc26e74f8c7ccc363c89e9')],
-    ('NTB', 3): [('m3ref_v1_18_1_P2NTB.3.all_z9sym.out', 'fe0049babd86efcf58c7f2d5f1b51804aff23def154c97375ffc18012c64ee03')],
-    ('DT', 3): [('m3ref_v1_18_1_P2DT.3.all_z9sym.out', 'ba09767b5f23d1ad4e4c0ee728571c1f230f17f00fe649fa3dc681ed13dc1f7f')],
-    ('NIT', 3): [('m3ref_v1_18_1_P2NIT.3.all_z9sym.out', 'f9c1f78be943ea2dcf2372abff4944cf84bf1ae9edfa682b724e0bddab9e515a')],
-    ('NIB', 3): [('m3ref_v1_18_1_P2NIB.3.all_z9sym.out', '1c8a94d0f03135d5f53276822069a5d69a364fa1885135737a4c102f3ff841b4')],
-    ('NIH', 3): [('m3ref_v1_18_1_P2NIH.3.all_z9sym.out', '31ef463e20d0be5dfcb51cfda10158e3f026c1b14e36630161631d0e9c8f4a36')],
-    ('NBT', 3): [('m3ref_v1_18_1_P2NBT.3.all_z9sym.out', '09786b79bcd077327b549b61c6e73b442f950b766a2baec4703473279754bc24')],
-    ('NTT', 3): [('m3ref_v1_18_1_P2NTT.3.all_z9sym.out', '2aaa6a94326a0d5de0a90c9687ba0caf90f47940399501c7aa572cfc29703084')],
+    ('NTB', 4): [('m3ref_v1_18_1_P2NTB.4.all_z9sym.out', '42d79c23a28426fa4bb090f943122f75bcfd261de7a3ea89b93da17b620a8a92')],
+    ('DT', 4): [('m3ref_v1_18_1_P2DT.4.all_z9sym.out', 'a87f78afa2bfd17ee9061aaace1ff55a3e09ff1c95e0f9c83838fa6def9bbb8a')],
+    ('NIT', 4): [('m3ref_v1_18_1_P2NIT.4.all_z9sym.out', 'c71ad8b1352becae236fead331e53588f9b9fe3d506a826ad3f9a2ab34a5e4c8')],
+    ('NIB', 4): [('m3ref_v1_18_1_P2NIB.4.all_z9sym.out', 'aa09e1613ebc3882e945800189125ce16a180a3a3363136e10a083d065301d72')],
+    ('NIH', 4): [('m3ref_v1_18_1_P2NIH.4.all_z9sym.out', '1cbae788803c53ad064f7f2d37374c342ebf200a7d94bbfbaf9d5573ebd3ac11')],
+    ('NBT', 4): [('m3ref_v1_18_1_P2NBT.4.all_z9sym.out', 'b1a3a3d4b61f5aef1ac2b431109394b4ff5ef162a685b2412246169547431168')],
+    ('NTT', 4): [('m3ref_v1_18_1_P2NTT.4.all_z9sym.out', 'f421a34096555f6c0e8d9021a45f9f642af7b290de29aecdeb03522f8bbdc81b')],
+    ('NTB', 3): [('m3ref_v1_18_1_P2NTB.3.all_z9sym.out', '01e4370cab737054f30c09aa38e45f8eb166228fe86eaaefbeb7f72157fd7e62')],
+    ('DT', 3): [('m3ref_v1_18_1_P2DT.3.all_z9sym.out', '119aaade4d71bcdf54ca91a06f646d4695c976d669f3acb1b8c38bcec87fffd1')],
+    ('NIT', 3): [('m3ref_v1_18_1_P2NIT.3.all_z9sym.out', '3a6721030f77c3714ebde751a3f03c70cd4ebab17fefdaa79b37cadeccb0e4c8')],
+    ('NIB', 3): [('m3ref_v1_18_1_P2NIB.3.all_z9sym.out', '9fd59caa41ebf7d0c82a021e18eea192f1b4c69206f97b96784c042ea748e178')],
+    ('NIH', 3): [('m3ref_v1_18_1_P2NIH.3.all_z9sym.out', 'a1f4a8ed4de9aaa31e28b97ee4d622d36feda6f17ac85207c57ff7af5a5c8fab')],
+    ('NBT', 3): [('m3ref_v1_18_1_P2NBT.3.all_z9sym.out', 'fb81e449a7ac2325364df64dfb397ab83d8ebe99616c4fdb48220f60d66973ed')],
+    ('NTT', 3): [('m3ref_v1_18_1_P2NTT.3.all_z9sym.out', 'c0f06855022f3c9dfa3ae3adf9781588e2f467bd0236e4cdc950b786ebc1a075')],
 }
 for _k, _v in TWINS.items():
     for _f, _h in _v:

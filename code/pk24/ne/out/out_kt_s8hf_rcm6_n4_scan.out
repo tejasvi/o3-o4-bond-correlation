@@ -1,0 +1,406 @@
+kt_s8hf_v2 sha256 0cb549946edd662e68e7614c3922e10d5788f0d107d4468a1617eb194e0768c6 ITEM=n4 PHASE=scan LIM=570
+C-HASH PASS (11 files)
+IMPORT: the certified S8 module (v1_14_3 copy) in its cert chunk namespace c4_0000_0001 with tag r50 (the first free of r50..r99; a stray, not counted)
+INPUTS: beta_H = 0.527562 (J-uniform, row T, N4); 76 horizontal entries; pk15 Qvt rows 904 (CERTIFIED export b05b09ad)
+C-GRID: pk15's export and S8's pieces share every J_lo (904 pieces): differing none -> PASS
+C-UMAIN t=0 (INFO): TT00 rhob / (g00 lambda_0^2) = 1.000000000000000; c = N2T00/TT00 = 1.000926385698
+SPAN t=0: slot 0 residual 1.557e-03 of its norm 0.066504 -> slot 0 not exact (fixed before C-HARM-H); slot 1 is Option A (containment)
+C-HARM-H t=0: 0 equality classes (largest relative difference 0.00e+00, tolerance 1e-8): failing none -> PASS; 75 containment classes (the harmonic value in [cov_lo, cov_hi]): failing none -> PASS
+HARM (0, 0, 'flip', 3): chain 1.616461609e-05, harmonic 1.616544230e-05, [1.588015e-05, 1.644908e-05]
+HARM (0, 0, 'flip', 4): chain 2.483497482e-06, harmonic 2.483515503e-06, [2.401736e-06, 2.565259e-06]
+HARM (0, 0, 'flip', 5): chain 3.725069701e-07, harmonic 3.725073589e-07, [3.513570e-07, 3.936570e-07]
+HARM (0, 1, 'flip', 2): chain 1.345055722e-04, harmonic 1.345127410e-04, [9.902340e-05, 1.699878e-04]
+HARM (0, 1, 'flip', 3): chain 2.144532245e-05, harmonic 2.144548143e-05, [1.597900e-05, 2.691165e-05]
+HARM (0, 1, 'flip', 4): chain 3.278967046e-06, harmonic 3.278970507e-06, [2.377657e-06, 4.180277e-06]
+HARM (0, 2, 'flip', 1): chain 8.095356591e-04, harmonic 8.096112642e-04, [7.771343e-04, 8.419370e-04]
+HARM (0, 2, 'flip', 2): chain 1.400084180e-04, harmonic 1.400136265e-04, [1.328970e-04, 1.471198e-04]
+HARM (0, 2, 'flip', 3): chain 2.228722758e-05, harmonic 2.228785349e-05, [2.107369e-05, 2.350076e-05]
+HARM (0, 'inf', 'flip', 1): chain 8.156087077e-04, harmonic 8.156087077e-04, [8.156086e-04, 8.156088e-04]
+HARM (0, 'inf', 'flip', 2): chain 1.409705778e-04, harmonic 1.409705778e-04, [1.403456e-04, 1.415956e-04]
+HARM (0, 'inf', 'flip', 3): chain 2.243389264e-05, harmonic 2.243389264e-05, [2.215494e-05, 2.271284e-05]
+INFO PLANT-RES-H x 0.1: containment fails for 0 classes ([])
+INFO PLANT-RES-H x 0.01: containment fails for 0 classes ([])
+PLANT-RES-H: slot 1 residual x 0 at t = 0: containment fails for 3 classes ([(1, 1, 'flip', 1), (1, 1, 'same', 1), (1, 1, 'same', 2)]) -> FIRES
+PLANT-END-H: N/A (no span-exact class at t = 0, so C-HARM-H has no equality gate to plant)
+REPRO S5,xy,0,HT,3,HB (class S5,xy,0,HT,3,HB, flip): exact 1.008155695e-04, chain 1.007740612e-04, [9.923766e-05, 1.023105e-04] -> inside
+REPRO S5,xy,0,HT,2,HB (class S5,xy,0,HT,2,HB, flip): exact 7.768884794e-04, chain 7.765536593e-04, [5.651637e-04, 9.879512e-04] -> inside
+REPRO S5,xy,1,HT,3,HB (class S5,xy,0,HT,2,HB, flip): exact 7.768884794e-04, chain 7.765536593e-04, [5.651637e-04, 9.879512e-04] -> inside
+REPRO S5,xy,0,HT,3,HT (class S5,xy,0,HT,3,HT, same): exact 1.505237561e-04, chain 1.504732664e-04, [1.489361e-04, 1.520105e-04] -> inside
+REPRO S5,xy,0,HT,2,HT (class S5,xy,0,HT,2,HT, same): exact 1.521065753e-03, chain 1.520599051e-03, [1.309195e-03, 1.732011e-03] -> inside
+REPRO S5,xy,1,HT,3,HT (class S5,xy,0,HT,2,HT, same): exact 1.521065753e-03, chain 1.520599051e-03, [1.309195e-03, 1.732011e-03] -> inside
+C-REPRO-H piece 61 (J_lo 349.356): 6 n = 5 classes inside [cov_lo, cov_hi] of P2-13's exact value: failing none -> PASS
+INPUTS v2: T_M 3 (NEAR_H (0, 1, 2, 3), NEAR_V (-1, 0, 1, 2), DF_V 3, DF_H 4); c_N 2.3750; alpha = (N-1)/2 - c(t = 0) = 0.499073614; TRB_H 0.527562; t = 0: rho_1 0.145898034, beta_perp 2.848839e-02 = max(1.062340e-02, 2.848839e-02)
+C-HARM-H P2 t=0: 75 FLIP/SAME classes under reading P2, the harmonic value in [cov_lo, cov_hi]: failing none -> PASS
+C-HARM-H-M t=0 (A, beta_H): 204 mixed classes, the harmonic value in [cov_lo, cov_hi]: failing none -> PASS
+HARMM ('HV', 0, -1, 'same', 4): chain 2.011022795e-05, harmonic 2.011114937e-05, [1.879414e-05, 2.142632e-05]
+HARMM ('HV', 0, -1, 'same', 5): chain 2.798049292e-06, harmonic 2.798068420e-06, [2.518085e-06, 3.078013e-06]
+HARMM ('HV', 0, -1, 'same', 6): chain 3.975833839e-07, harmonic 3.975837856e-07, [3.386800e-07, 4.564867e-07]
+HARMM ('HV', 0, 0, 'same', 3): chain 8.897778278e-05, harmonic 8.898167279e-05, [8.744717e-05, 9.050839e-05]
+HARMM ('HV', 0, 0, 'same', 4): chain 1.184942619e-05, harmonic 1.184950500e-05, [1.139553e-05, 1.230332e-05]
+HARMM ('HV', 0, 0, 'same', 5): chain 1.641711531e-06, harmonic 1.641713163e-06, [1.521792e-06, 1.761631e-06]
+HARMM ('HV', 0, 1, 'same', 2): chain 6.589302368e-04, harmonic 6.589569942e-04, [6.479595e-04, 6.699010e-04]
+HARMM ('HV', 0, 1, 'same', 3): chain 8.174805693e-05, harmonic 8.174857634e-05, [7.948011e-05, 8.401601e-05]
+HARMM ('HV', 0, 1, 'same', 4): chain 1.085156377e-05, harmonic 1.085157427e-05, [1.030643e-05, 1.139670e-05]
+HARMM ('HV', 0, 2, 'same', 1): chain 5.835500351e-03, harmonic 5.835724671e-03, [5.822121e-03, 5.848879e-03]
+C-HARM-H-M t=0 (P2): 204 mixed classes: failing none -> PASS
+PLANT-RES-M: every slot residual of both chains set to 0 at t = 0: containment fails for 8 of 204 mixed classes ([('HV', 0, 1, 'same', 2), ('HV', 1, 0, 'same', 2), ('HV', 1, 1, 'same', 1), ('HV', 1, 1, 'same', 2)]) -> FIRES
+C-HARM-RC t=0: 279 MIXED and FLIP/SAME classes under RC, the harmonic value in [cov_lo, cov_hi]: failing none -> PASS; largest lo/harmonic 1.000000 at ('HV', 0, 'inf', 'flip', 1) (lo 1.163469e-03, harmonic 1.163469e-03, hi 1.163469e-03)
+PLANT-RC: tau' = 0 (no centring and no Y ball) at t = 0: containment fails for 133 of 279 classes ([('HV', 2, -1, 'same', 2), ('HV', 2, -1, 'same', 3), ('HV', 2, -1, 'same', 4), ('HV', 2, 0, 'same', 1)]) -> FIRES
+RCXW t=0: eigenvalues of the W'-block of R 1.2035e-03 5.0113e-03 2.0576e-02 against tau' 2.848839e-02
+RCIN t=0: |y_ex - centre| / rho: 2 1.161e-03/2.338e-03 (exact chain own error 3.290e-04); 3 1.297e-03/2.643e-03 (exact chain own error 1.325e-04); 4 1.315e-03/2.686e-03 (exact chain own error 2.157e-05); 5 1.318e-03/2.692e-03 (exact chain own error 3.225e-06); inf 1.318e-03/2.693e-03 (exact chain own error 0.000e+00)
+C-P2-REG piece 61: setup_p2 with s = s' = 0 against setup_p (rnX and Ap at every slot, wn), ball for ball -> PASS
+P2 piece 61: beta_perp 2.863338e-02; top-mode term pn R_w s' 3.338e-08 (s' 3.859e-06, s 3.859e-06, pn 4.5815e-02); wn' 1.716273e-03 against wn 1.716315e-03
+REPROM A S5,xy,0,HT,2,TM (class S5,xy,0,HT,2,TM, same): exact 5.912610455e-03, chain 5.911086439e-03, [5.856400e-03, 5.965775e-03] -> inside
+REPROM P2 S5,xy,0,HT,2,TM (class S5,xy,0,HT,2,TM, same): exact 5.912610455e-03, chain 5.911086439e-03, [5.856400e-03, 5.965775e-03] -> inside
+REPROM A S5,xy,1,HT,3,TM (class S5,xy,1,TM,2,HT, same): exact 7.942718500e-03, chain 7.940550364e-03, [6.966915e-03, 8.914221e-03] -> inside
+REPROM P2 S5,xy,1,HT,3,TM (class S5,xy,1,TM,2,HT, same): exact 7.942718500e-03, chain 7.940550364e-03, [7.882685e-03, 7.998418e-03] -> inside
+REPROM A S5,xy,2,HT,4,TM (class S5,xy,0,TM,1,HT, same): exact 1.341151718e-02, chain 1.340632151e-02, [1.149589e-02, 1.531681e-02] -> inside
+REPROM P2 S5,xy,2,HT,4,TM (class S5,xy,0,TM,1,HT, same): exact 1.341151718e-02, chain 1.340632151e-02, [1.271894e-02, 1.409372e-02] -> inside
+REPROM A S5,xy,0,HT,3,TM (class S5,xy,0,HT,3,TM, same): exact 7.163681148e-04, chain 7.161473459e-04, [7.083890e-04, 7.239059e-04] -> inside
+REPROM P2 S5,xy,0,HT,3,TM (class S5,xy,0,HT,3,TM, same): exact 7.163681148e-04, chain 7.161473459e-04, [7.083890e-04, 7.239059e-04] -> inside
+REPROM A S5,xy,1,HT,4,TM (class S5,xy,0,TM,2,HT, same): exact 1.521065753e-03, chain 1.520467319e-03, [9.337334e-04, 2.107218e-03] -> inside
+REPROM P2 S5,xy,1,HT,4,TM (class S5,xy,0,TM,2,HT, same): exact 1.521065753e-03, chain 1.520467319e-03, [1.451273e-03, 1.589664e-03] -> inside
+REPROM A S5,xy,0,HT,4,TM (class S5,xy,0,TM,3,HT, same): exact 1.505237561e-04, chain 1.504592797e-04, [1.434319e-04, 1.574868e-04] -> inside
+REPROM P2 S5,xy,0,HT,4,TM (class S5,xy,0,TM,3,HT, same): exact 1.505237561e-04, chain 1.504592797e-04, [1.434319e-04, 1.574868e-04] -> inside
+REPROM A S5,xy,0,HT,2,MB (class S5,xy,0,HT,2,MB, flip): exact 1.199463453e-03, chain 1.198742868e-03, [1.144147e-03, 1.253341e-03] -> inside
+REPROM P2 S5,xy,0,HT,2,MB (class S5,xy,0,HT,2,MB, flip): exact 1.199463453e-03, chain 1.198742868e-03, [1.144147e-03, 1.253341e-03] -> inside
+REPROM A S5,xy,1,HT,3,MB (class S5,xy,1,TM,2,HB, flip): exact 1.993308943e-03, chain 1.992189975e-03, [1.018668e-03, 2.965747e-03] -> inside
+REPROM P2 S5,xy,1,HT,3,MB (class S5,xy,1,TM,2,HB, flip): exact 1.993308943e-03, chain 1.992189975e-03, [1.934438e-03, 2.049944e-03] -> inside
+REPROM A S5,xy,2,HT,4,MB (class S5,xy,0,TM,1,HB, flip): exact 3.898442210e-03, chain 3.895511089e-03, [1.985235e-03, 5.805843e-03] -> inside
+REPROM P2 S5,xy,2,HT,4,MB (class S5,xy,0,TM,1,HB, flip): exact 3.898442210e-03, chain 3.895511089e-03, [3.208294e-03, 4.582749e-03] -> inside
+REPROM A S5,xy,0,HT,3,MB (class S5,xy,0,HT,3,MB, flip): exact 3.189703774e-04, chain 3.188210731e-04, [3.110691e-04, 3.265732e-04] -> inside
+REPROM P2 S5,xy,0,HT,3,MB (class S5,xy,0,HT,3,MB, flip): exact 3.189703774e-04, chain 3.188210731e-04, [3.110691e-04, 3.265732e-04] -> inside
+REPROM A S5,xy,1,HT,4,MB (class S5,xy,0,TM,2,HB, flip): exact 7.768884794e-04, chain 7.764538282e-04, [1.897322e-04, 1.363192e-03] -> inside
+REPROM P2 S5,xy,1,HT,4,MB (class S5,xy,0,TM,2,HB, flip): exact 7.768884794e-04, chain 7.764538282e-04, [7.072717e-04, 8.456379e-04] -> inside
+REPROM A S5,xy,0,HT,4,MB (class S5,xy,0,TM,3,HB, flip): exact 1.008155695e-04, chain 1.007622057e-04, [9.373557e-05, 1.077890e-04] -> inside
+REPROM P2 S5,xy,0,HT,4,MB (class S5,xy,0,TM,3,HB, flip): exact 1.008155695e-04, chain 1.007622057e-04, [9.373557e-05, 1.077890e-04] -> inside
+C-REPRO-M piece 61: 24 mixed n = 5 rows (A and P2) inside [cov_lo, cov_hi] of P2-13's exact value: failing none -> PASS
+  DIAG prmV (certified S8): sperp 2.7772e-02 eta 1.2319e-02 etap 1.2319e-02 etam 1.0359e-02 Rn 1.4606e-01 r 1.4606e-01 pc 1.5873e-03 pn 1.8908e-01 BN 9.0978e-01
+  DIAG prmV d -1: rn1 3.1214e-02 rnX 1.2131e-01 e 1.8880e-01 cerr 0.0000e+00/0.0000e+00/0.0000e+00 Ap 9.3350e-02
+  DIAG prmV d 0: rn1 4.8802e-03 rnX 9.8194e-03 e 1.8880e-01 cerr 0.0000e+00/0.0000e+00/0.0000e+00 Ap 1.1964e-02
+  DIAG prmV d 1: rn1 4.0659e-04 rnX 2.5784e-02 e 2.6507e-02 cerr 0.0000e+00/0.0000e+00/0.0000e+00 Ap 2.6122e-02
+  DIAG prmV d 2: rn1 5.1027e-05 rnX 5.1222e-03 e 3.8574e-03 cerr 5.0087e-06/3.7405e-04/6.4540e-07 Ap 5.1645e-03
+  DIAG prmV d 3: rn1 7.2781e-06 rnX 2.1094e-03 e 5.6715e-04 cerr 1.3602e-06/4.8121e-05/1.0251e-06 Ap 2.1154e-03
+  DIAG l(-1): u 1.0000e+00+-0.00e+00; W 1.7841e-01+-5.01e-06 0.0000e+00+-0.00e+00 -5.3307e-02+-5.69e-06
+  DIAG l(0): u 1.0000e+00+-3.72e-06; W 2.6057e-02+-5.81e-06 0.0000e+00+-0.00e+00 -2.3267e-03+-7.38e-06
+  DIAG l(1): u 1.0000e+00+-1.49e-05; W 3.8055e-03+-2.75e-05 0.0000e+00+-0.00e+00 -1.0155e-04+-4.74e-05
+  DIAG l(2): u 1.0000e+00+-1.49e-05; W 5.5576e-04+-4.04e-06 0.0000e+00+-2.37e-13 -4.4328e-06+-2.12e-06
+  DIAG bar 0 y(0): u 5.6045e-02+-8.59e-06; W 3.0646e-02+-1.06e-05 1.7645e-02+-4.23e-06 -5.4695e-03+-1.24e-05
+  DIAG bar 0 y(1): u 7.5205e-03+-2.41e-05; W 3.8327e-02+-3.22e-05 2.1086e-02+-4.16e-06 -5.8098e-03+-5.22e-05
+  DIAG bar 0 slot 0: res2y0 2.2951e-06+-1.35e-05, Ap2y0 2.3713e-06+-1.60e-05
+  DIAG bar 0 RC prm: rnX -1:1.2131e-01 0:3.9720e-03 1:4.2678e-03 2:1.0885e-03 3:6.3505e-04; Ap -1:9.3350e-02 0:4.2842e-03 1:4.2709e-03 2:1.0887e-03 3:6.3506e-04; cerr0 -1:0.0000e+00 0:0.0000e+00 1:0.0000e+00 2:5.0087e-06 3:1.3602e-06
+  DIAG bar 0 row (1, 1, flip, 2): lo 1.753406e-04 hi 1.850479e-04 v_RC 1.801940e-04; num_c 1.8019e-04 lin 0.000e+00 t1 4.412e-06 ddet 3.384e-11 zhi 1.00003 ALp 4.271e-03 ARp 4.271e-03 boxerr 4.305e-07
+  DIAG bar 0 row (0, inf, same, 1): lo 1.444708e-03 hi 1.662086e-03 v_RC 1.553396e-03; num_c 1.5534e-03 lin 1.038e-04 t1 2.406e-06 ddet 0.000e+00 zhi 1.00000 ALp 4.284e-03 ARp 5.616e-04 boxerr 1.594e-04
+  DIAG bar 0 row (0, 0, flip, 3): lo 1.553788e-05 hi 1.693858e-05 v_RC 1.623822e-05; num_c 1.6239e-05 lin 0.000e+00 t1 6.822e-07 ddet 4.289e-11 zhi 1.00002 ALp 4.284e-03 ARp 4.284e-03 boxerr 1.786e-08
+  DIAG bar 0 row (1, 1, same, 1): lo 1.923394e-03 hi 1.966787e-03 v_RC 1.945089e-03; num_c 1.9451e-03 lin 0.000e+00 t1 1.824e-05 ddet 1.110e-09 zhi 1.00004 ALp 4.271e-03 ARp 4.271e-03 boxerr 3.338e-06
+  DIAG bar 0 row (2, 2, flip, 1): lo 8.803663e-04 hi 1.379132e-03 v_RC 1.129735e-03; num_c 1.1297e-03 lin 2.429e-04 t1 1.187e-06 ddet 2.699e-11 zhi 1.00003 ALp 1.089e-03 ARp 1.089e-03 boxerr 3.770e-04
+  DIAG bar 0.0001 y(0): u 5.6045e-02+-1.08e-04; W 3.0646e-02+-1.11e-04 1.7645e-02+-1.04e-04 -5.4695e-03+-1.13e-04
+  DIAG bar 0.0001 y(1): u 7.5205e-03+-1.24e-04; W 3.8327e-02+-1.32e-04 2.1086e-02+-1.04e-04 -5.8098e-03+-1.52e-04
+  DIAG bar 0.0001 slot 0: res2y0 2.2951e-06+-1.85e-04, Ap2y0 2.3713e-06+-2.05e-04
+  DIAG bar 0.0001 RC prm: rnX -1:1.2131e-01 0:1.3695e-02 1:4.2678e-03 2:1.0885e-03 3:6.3505e-04; Ap -1:9.3350e-02 0:1.4386e-02 1:4.2710e-03 2:1.0887e-03 3:6.3506e-04; cerr0 -1:0.0000e+00 0:0.0000e+00 1:0.0000e+00 2:5.0087e-06 3:1.3602e-06
+  DIAG bar 0.0001 row (1, 1, flip, 2): lo 1.738141e-04 hi 1.865746e-04 v_RC 1.801941e-04; num_c 1.8019e-04 lin 0.000e+00 t1 4.426e-06 ddet 3.400e-11 zhi 1.00003 ALp 4.271e-03 ARp 4.271e-03 boxerr 1.944e-06
+  DIAG bar 0.0001 row (0, inf, same, 1): lo 1.426515e-03 hi 1.680279e-03 v_RC 1.553396e-03; num_c 1.5534e-03 lin 1.043e-04 t1 8.079e-06 ddet 0.000e+00 zhi 1.00000 ALp 1.439e-02 ARp 5.616e-04 boxerr 1.724e-04
+  DIAG bar 0.0001 row (0, 0, flip, 3): lo 1.406126e-05 hi 1.841525e-05 v_RC 1.623822e-05; num_c 1.6239e-05 lin 0.000e+00 t1 2.006e-06 ddet 8.102e-11 zhi 1.00002 ALp 1.439e-02 ARp 1.439e-02 boxerr 1.706e-07
+  DIAG bar 0.0001 row (1, 1, same, 1): lo 1.910291e-03 hi 1.979892e-03 v_RC 1.945090e-03; num_c 1.9451e-03 lin 0.000e+00 t1 1.824e-05 ddet 1.113e-09 zhi 1.00004 ALp 4.271e-03 ARp 4.271e-03 boxerr 1.644e-05
+  DIAG bar 0.0001 row (2, 2, flip, 1): lo 8.661851e-04 hi 1.393315e-03 v_RC 1.129735e-03; num_c 1.1297e-03 lin 2.437e-04 t1 1.187e-06 ddet 2.718e-11 zhi 1.00003 ALp 1.089e-03 ARp 1.089e-03 boxerr 3.919e-04
+M1PIECE 61 J_lo 349.356: tau' 3.182799e-02 (alpha_lo 0.495886937; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 125117581/125000000 in the certified box [1.000632426, 1.001248870]: inside; pc_H 5.6156e-04 (Qvt_hi 5.6156e-04), w 6.164e-04, pn_SH4 1.2607e-01; S8 set B5, tau_B 1.073e-04, R_w 0.18884, rho_1 0.14864
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 61: rho slot 2 2.6233e-03, slot 3 2.9496e-03, inf 3.0066e-03; rnX slot 0 1.3695e-02, slot 1 4.2678e-03, slot 2 1.0885e-03; 315 rows, failing 0, smallest headroom 2.852 at M1 ('VH', 2, 'far', 'flip', 1)
+  N5REPRO H2 (0, 0, 'flip', 2) (P2-13 S5,xy,0,HT,3,HB, class S5,xy,0,HT,3,HB): exact 1.008155695e-04, chain 1.007729025e-04, RC [8.335151e-05, 1.181950e-04] -> inside; headroom on the exact value 5.773
+  N5REPRO H2 (0, 0, 'same', 2) (P2-13 S5,xy,0,HT,3,HT, class S5,xy,0,HT,3,HT): exact 1.505237561e-04, chain 1.504720387e-04, RC [1.330494e-04, 1.678954e-04] -> inside; headroom on the exact value 8.614
+  N5REPRO H2 (0, 1, 'flip', 1) (P2-13 S5,xy,0,HT,2,HB, class S5,xy,0,HT,2,HB): exact 7.768884794e-04, chain 7.765499486e-04, RC [7.012635e-04, 8.518427e-04] -> inside; headroom on the exact value 10.27
+  N5REPRO H2 (0, 1, 'same', 1) (P2-13 S5,xy,0,HT,2,HT, class S5,xy,0,HT,2,HT): exact 1.521065753e-03, chain 1.520596579e-03, RC [1.445276e-03, 1.595923e-03] -> inside; headroom on the exact value 20.07
+  N5REPRO H2 (1, 0, 'flip', 1) (P2-13 S5,xy,1,HT,3,HB, class S5,xy,0,HT,2,HB): exact 7.768884794e-04, chain 7.765499486e-04, RC [7.012635e-04, 8.518427e-04] -> inside; headroom on the exact value 10.27
+  N5REPRO H2 (1, 0, 'same', 1) (P2-13 S5,xy,1,HT,3,HT, class S5,xy,0,HT,2,HT): exact 1.521065753e-03, chain 1.520596579e-03, RC [1.445276e-03, 1.595923e-03] -> inside; headroom on the exact value 20.07
+  N5REPRO M2 ('HV', 0, -1, 'flip', 3) (P2-13 S5,xy,0,HT,4,MB, class S5,xy,0,TM,3,HB): exact 1.008155695e-04, chain 1.007614177e-04, RC [8.534180e-05, 1.161815e-04] -> inside; headroom on the exact value 6.515
+  N5REPRO M2 ('HV', 0, -1, 'same', 3) (P2-13 S5,xy,0,HT,4,TM, class S5,xy,0,TM,3,HT): exact 1.505237561e-04, chain 1.504583282e-04, RC [1.350377e-04, 1.658794e-04] -> inside; headroom on the exact value 9.72
+  N5REPRO M2 ('HV', 0, 0, 'flip', 2) (P2-13 S5,xy,0,HT,3,MB, class S5,xy,0,HT,3,MB): exact 3.189703774e-04, chain 3.188184119e-04, RC [2.759331e-04, 3.617055e-04] -> inside; headroom on the exact value 7.411
+  N5REPRO M2 ('HV', 0, 0, 'same', 2) (P2-13 S5,xy,0,HT,3,TM, class S5,xy,0,HT,3,TM): exact 7.163681148e-04, chain 7.161436897e-04, RC [6.732485e-04, 7.590407e-04] -> inside; headroom on the exact value 16.61
+  N5REPRO M2 ('HV', 0, 1, 'flip', 1) (P2-13 S5,xy,0,HT,2,MB, class S5,xy,0,HT,2,MB): exact 1.199463453e-03, chain 1.198740575e-03, RC [7.844170e-04, 1.613099e-03] -> inside; headroom on the exact value 2.89
+  N5REPRO M2 ('HV', 0, 1, 'same', 1) (P2-13 S5,xy,0,HT,2,TM, class S5,xy,0,HT,2,TM): exact 5.912610455e-03, chain 5.911079719e-03, RC [5.496540e-03, 6.325654e-03] -> inside; headroom on the exact value 14.21
+  N5REPRO M2 ('HV', 1, -1, 'flip', 2) (P2-13 S5,xy,1,HT,4,MB, class S5,xy,0,TM,2,HB): exact 7.768884794e-04, chain 7.764529241e-04, RC [7.014645e-04, 8.514466e-04] -> inside; headroom on the exact value 10.3
+  N5REPRO M2 ('HV', 1, -1, 'same', 2) (P2-13 S5,xy,1,HT,4,TM, class S5,xy,0,TM,2,HT): exact 1.521065753e-03, chain 1.520466235e-03, RC [1.445448e-03, 1.595489e-03] -> inside; headroom on the exact value 20.12
+  N5REPRO M2 ('HV', 1, 0, 'flip', 1) (P2-13 S5,xy,1,HT,3,MB, class S5,xy,1,TM,2,HB): exact 1.993308943e-03, chain 1.992192507e-03, RC [1.897004e-03, 2.087388e-03] -> inside; headroom on the exact value 20.7
+  N5REPRO M2 ('HV', 1, 0, 'same', 1) (P2-13 S5,xy,1,HT,3,TM, class S5,xy,1,TM,2,HT): exact 7.942718500e-03, chain 7.940556134e-03, RC [7.845095e-03, 8.036024e-03] -> inside; headroom on the exact value 81.36
+  N5REPRO M2 ('HV', 2, -1, 'flip', 1) (P2-13 S5,xy,2,HT,4,MB, class S5,xy,0,TM,1,HB): exact 3.898442210e-03, chain 3.895537875e-03, RC [2.938729e-03, 4.983304e-03] -> inside; headroom on the exact value 4.062
+  N5REPRO M2 ('HV', 2, -1, 'same', 1) (P2-13 S5,xy,2,HT,4,TM, class S5,xy,0,TM,1,HT): exact 1.341151718e-02, chain 1.340640102e-02, RC [1.225931e-02, 1.430463e-02] -> inside; headroom on the exact value 11.64
+C-REPRO-RC5 piece 61 (J_lo 349.356): 18 of 18 n = 5 keys have a row; P2-13's exact value inside RC's [lo, hi]: failing none -> PASS
+  M1CONS piece 61: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9934
+  M1FAM piece 61: H1 flip (2, 'far', 'flip', 1) 3.803; H1 same (0, 'far', 'same', 6) 3.69; H2 flip (2, 2, 'flip', 1) 4.055; H2 same (0, 0, 'same', 2) 8.637; Hinf flip (2, 'inf', 'flip', 1) 3.807; Hinf same (0, 'inf', 'same', 3) 6.645; M1 HV ('HV', 3, 'far', 'flip', 1) 3.319; M1 VH ('VH', 2, 'far', 'flip', 1) 2.852; M2 HV ('HV', 0, 1, 'flip', 1) 2.893; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.333; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.158
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 61: rho slot 2 2.6233e-03, slot 3 2.9496e-03, inf 3.0066e-03; rnX slot 0 9.0712e-03, slot 1 4.2678e-03, slot 2 1.0885e-03; 315 rows, failing 0, smallest headroom 2.956 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 61: rho slot 2 2.6233e-03, slot 3 2.9496e-03, inf 3.0066e-03; rnX slot 0 1.9534e-02, slot 1 4.2678e-03, slot 2 1.0885e-03; 319 rows, failing 1, smallest headroom 1.858 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 61: rho slot 2 2.6233e-03, slot 3 2.9496e-03, inf 3.0066e-03; rnX slot 0 3.3735e-02, slot 1 4.2678e-03, slot 2 1.0885e-03; 356 rows, failing 5, smallest headroom 0.9434 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 61: rho slot 2 2.6233e-03, slot 3 2.9496e-03, inf 3.0066e-03; rnX slot 0 3.9720e-03, slot 1 4.2678e-03, slot 2 1.0885e-03; 313 rows, failing 0, smallest headroom 3.003 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 62 J_lo 350.23: tau' 3.182010e-02 (alpha_lo 0.495894423; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 500470207/500000000 in the certified box [1.000632301, 1.001248527]: inside; pc_H 5.5687e-04 (Qvt_hi 5.5687e-04), w 6.162e-04, pn_SH4 1.2606e-01; S8 set B5, tau_B 1.070e-04, R_w 0.18885, rho_1 0.14864
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 62: rho slot 2 2.6226e-03, slot 3 2.9488e-03, inf 3.0059e-03; rnX slot 0 1.3695e-02, slot 1 4.2619e-03, slot 2 1.0834e-03; 315 rows, failing 0, smallest headroom 2.853 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 62: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9934
+  M1FAM piece 62: H1 flip (2, 'far', 'flip', 1) 3.803; H1 same (0, 'far', 'same', 6) 3.696; H2 flip (2, 2, 'flip', 1) 4.055; H2 same (0, 0, 'same', 2) 8.645; Hinf flip (2, 'inf', 'flip', 1) 3.808; Hinf same (0, 'inf', 'same', 3) 6.65; M1 HV ('HV', 3, 'far', 'flip', 1) 3.319; M1 VH ('VH', 2, 'far', 'flip', 1) 2.853; M2 HV ('HV', 0, 1, 'flip', 1) 2.895; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.333; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.158
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 62: rho slot 2 2.6226e-03, slot 3 2.9488e-03, inf 3.0059e-03; rnX slot 0 9.0702e-03, slot 1 4.2619e-03, slot 2 1.0834e-03; 315 rows, failing 0, smallest headroom 2.957 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 62: rho slot 2 2.6226e-03, slot 3 2.9489e-03, inf 3.0059e-03; rnX slot 0 1.9533e-02, slot 1 4.2619e-03, slot 2 1.0834e-03; 319 rows, failing 1, smallest headroom 1.859 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 62: rho slot 2 2.6226e-03, slot 3 2.9489e-03, inf 3.0059e-03; rnX slot 0 3.3734e-02, slot 1 4.2619e-03, slot 2 1.0834e-03; 352 rows, failing 5, smallest headroom 0.9438 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 62: rho slot 2 2.6226e-03, slot 3 2.9488e-03, inf 3.0059e-03; rnX slot 0 3.9696e-03, slot 1 4.2619e-03, slot 2 1.0834e-03; 311 rows, failing 0, smallest headroom 3.004 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 63 J_lo 351.105: tau' 3.181223e-02 (alpha_lo 0.495901897; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 1000940177/1000000000 in the certified box [1.000632174, 1.001248179]: inside; pc_H 5.5223e-04 (Qvt_hi 5.5223e-04), w 6.160e-04, pn_SH4 1.2604e-01; S8 set B5, tau_B 1.068e-04, R_w 0.18885, rho_1 0.14864
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 63: rho slot 2 2.6219e-03, slot 3 2.9481e-03, inf 3.0051e-03; rnX slot 0 1.3694e-02, slot 1 4.2560e-03, slot 2 1.0784e-03; 315 rows, failing 0, smallest headroom 2.854 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 63: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9934
+  M1FAM piece 63: H1 flip (2, 'far', 'flip', 1) 3.804; H1 same (0, 'far', 'same', 6) 3.701; H2 flip (2, 2, 'flip', 1) 4.056; H2 same (0, 0, 'same', 2) 8.652; Hinf flip (2, 'inf', 'flip', 1) 3.808; Hinf same (0, 'inf', 'same', 3) 6.655; M1 HV ('HV', 3, 'far', 'flip', 1) 3.32; M1 VH ('VH', 2, 'far', 'flip', 1) 2.854; M2 HV ('HV', 0, 1, 'flip', 1) 2.897; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.334; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.159
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 63: rho slot 2 2.6219e-03, slot 3 2.9481e-03, inf 3.0051e-03; rnX slot 0 9.0692e-03, slot 1 4.2560e-03, slot 2 1.0784e-03; 313 rows, failing 0, smallest headroom 2.958 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 63: rho slot 2 2.6219e-03, slot 3 2.9481e-03, inf 3.0051e-03; rnX slot 0 1.9533e-02, slot 1 4.2560e-03, slot 2 1.0784e-03; 319 rows, failing 1, smallest headroom 1.86 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 63: rho slot 2 2.6219e-03, slot 3 2.9481e-03, inf 3.0051e-03; rnX slot 0 3.3734e-02, slot 1 4.2560e-03, slot 2 1.0784e-03; 350 rows, failing 5, smallest headroom 0.9442 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 63: rho slot 2 2.6219e-03, slot 3 2.9481e-03, inf 3.0051e-03; rnX slot 0 3.9673e-03, slot 1 4.2560e-03, slot 2 1.0784e-03; 310 rows, failing 0, smallest headroom 3.005 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 64 J_lo 351.983: tau' 3.180437e-02 (alpha_lo 0.495909347; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 500469973/500000000 in the certified box [1.000632055, 1.001247836]: inside; pc_H 5.4763e-04 (Qvt_hi 5.4763e-04), w 6.158e-04, pn_SH4 1.2602e-01; S8 set B5, tau_B 1.065e-04, R_w 0.18885, rho_1 0.14864
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 64: rho slot 2 2.6212e-03, slot 3 2.9474e-03, inf 3.0043e-03; rnX slot 0 1.3694e-02, slot 1 4.2502e-03, slot 2 1.0734e-03; 315 rows, failing 0, smallest headroom 2.854 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 64: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9934
+  M1FAM piece 64: H1 flip (2, 'far', 'flip', 1) 3.804; H1 same (0, 'far', 'same', 6) 3.707; H2 flip (2, 2, 'flip', 1) 4.057; H2 same (0, 0, 'same', 2) 8.66; Hinf flip (2, 'inf', 'flip', 1) 3.809; Hinf same (0, 'inf', 'same', 3) 6.66; M1 HV ('HV', 3, 'far', 'flip', 1) 3.321; M1 VH ('VH', 2, 'far', 'flip', 1) 2.854; M2 HV ('HV', 0, 1, 'flip', 1) 2.898; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.334; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.16
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 64: rho slot 2 2.6212e-03, slot 3 2.9474e-03, inf 3.0043e-03; rnX slot 0 9.0682e-03, slot 1 4.2502e-03, slot 2 1.0734e-03; 313 rows, failing 0, smallest headroom 2.958 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 64: rho slot 2 2.6212e-03, slot 3 2.9474e-03, inf 3.0043e-03; rnX slot 0 1.9533e-02, slot 1 4.2502e-03, slot 2 1.0734e-03; 319 rows, failing 1, smallest headroom 1.861 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 64: rho slot 2 2.6212e-03, slot 3 2.9474e-03, inf 3.0044e-03; rnX slot 0 3.3734e-02, slot 1 4.2502e-03, slot 2 1.0734e-03; 348 rows, failing 5, smallest headroom 0.9445 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 64: rho slot 2 2.6212e-03, slot 3 2.9474e-03, inf 3.0043e-03; rnX slot 0 3.9649e-03, slot 1 4.2502e-03, slot 2 1.0734e-03; 310 rows, failing 0, smallest headroom 3.005 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 65 J_lo 352.863: tau' 3.179654e-02 (alpha_lo 0.495916781; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 1000939713/1000000000 in the certified box [1.000631934, 1.001247492]: inside; pc_H 5.4309e-04 (Qvt_hi 5.4309e-04), w 6.156e-04, pn_SH4 1.2601e-01; S8 set B5, tau_B 1.063e-04, R_w 0.18885, rho_1 0.14864
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 65: rho slot 2 2.6205e-03, slot 3 2.9467e-03, inf 3.0036e-03; rnX slot 0 1.3693e-02, slot 1 4.2444e-03, slot 2 1.0684e-03; 315 rows, failing 0, smallest headroom 2.855 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 65: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9934
+  M1FAM piece 65: H1 flip (2, 'far', 'flip', 1) 3.805; H1 same (0, 'far', 'same', 6) 3.712; H2 flip (2, 2, 'flip', 1) 4.057; H2 same (0, 0, 'same', 2) 8.668; Hinf flip (2, 'inf', 'flip', 1) 3.809; Hinf same (0, 'inf', 'same', 3) 6.664; M1 HV ('HV', 3, 'far', 'flip', 1) 3.321; M1 VH ('VH', 2, 'far', 'flip', 1) 2.855; M2 HV ('HV', 0, 1, 'flip', 1) 2.9; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.335; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.161
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 65: rho slot 2 2.6205e-03, slot 3 2.9467e-03, inf 3.0036e-03; rnX slot 0 9.0672e-03, slot 1 4.2444e-03, slot 2 1.0684e-03; 310 rows, failing 0, smallest headroom 2.959 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 65: rho slot 2 2.6205e-03, slot 3 2.9467e-03, inf 3.0036e-03; rnX slot 0 1.9532e-02, slot 1 4.2444e-03, slot 2 1.0684e-03; 319 rows, failing 1, smallest headroom 1.862 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 65: rho slot 2 2.6205e-03, slot 3 2.9467e-03, inf 3.0036e-03; rnX slot 0 3.3734e-02, slot 1 4.2444e-03, slot 2 1.0684e-03; 348 rows, failing 5, smallest headroom 0.9449 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 65: rho slot 2 2.6205e-03, slot 3 2.9467e-03, inf 3.0036e-03; rnX slot 0 3.9626e-03, slot 1 4.2444e-03, slot 2 1.0684e-03; 310 rows, failing 0, smallest headroom 3.006 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 66 J_lo 353.745: tau' 3.178873e-02 (alpha_lo 0.495924192; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 250234871/250000000 in the certified box [1.000631815, 1.001247153]: inside; pc_H 5.3859e-04 (Qvt_hi 5.3859e-04), w 6.153e-04, pn_SH4 1.2599e-01; S8 set B5, tau_B 1.060e-04, R_w 0.18885, rho_1 0.14864
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 66: rho slot 2 2.6198e-03, slot 3 2.9460e-03, inf 3.0028e-03; rnX slot 0 1.3692e-02, slot 1 4.2387e-03, slot 2 1.0635e-03; 313 rows, failing 0, smallest headroom 2.856 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 66: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9935
+  M1FAM piece 66: H1 flip (2, 'far', 'flip', 1) 3.805; H1 same (0, 'far', 'same', 6) 3.717; H2 flip (2, 2, 'flip', 1) 4.058; H2 same (0, 0, 'same', 2) 8.676; Hinf flip (2, 'inf', 'flip', 1) 3.81; Hinf same (0, 'inf', 'same', 3) 6.669; M1 HV ('HV', 3, 'far', 'flip', 1) 3.322; M1 VH ('VH', 2, 'far', 'flip', 1) 2.856; M2 HV ('HV', 0, 1, 'flip', 1) 2.902; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.336; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.162
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 66: rho slot 2 2.6198e-03, slot 3 2.9460e-03, inf 3.0028e-03; rnX slot 0 9.0662e-03, slot 1 4.2387e-03, slot 2 1.0635e-03; 310 rows, failing 0, smallest headroom 2.96 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 66: rho slot 2 2.6198e-03, slot 3 2.9460e-03, inf 3.0028e-03; rnX slot 0 1.9532e-02, slot 1 4.2387e-03, slot 2 1.0635e-03; 319 rows, failing 1, smallest headroom 1.863 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 66: rho slot 2 2.6198e-03, slot 3 2.9460e-03, inf 3.0029e-03; rnX slot 0 3.3734e-02, slot 1 4.2387e-03, slot 2 1.0635e-03; 344 rows, failing 5, smallest headroom 0.9453 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 66: rho slot 2 2.6198e-03, slot 3 2.9460e-03, inf 3.0028e-03; rnX slot 0 3.9603e-03, slot 1 4.2387e-03, slot 2 1.0635e-03; 310 rows, failing 0, smallest headroom 3.007 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 67 J_lo 354.629: tau' 3.178093e-02 (alpha_lo 0.495931586; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 4003757/4000000 in the certified box [1.000631686, 1.001246814]: inside; pc_H 5.3414e-04 (Qvt_hi 5.3414e-04), w 6.151e-04, pn_SH4 1.2598e-01; S8 set B5, tau_B 1.057e-04, R_w 0.18885, rho_1 0.14864
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 67: rho slot 2 2.6191e-03, slot 3 2.9452e-03, inf 3.0021e-03; rnX slot 0 1.3692e-02, slot 1 4.2330e-03, slot 2 1.0587e-03; 313 rows, failing 0, smallest headroom 2.856 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 67: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9935
+  M1FAM piece 67: H1 flip (2, 'far', 'flip', 1) 3.806; H1 same (0, 'far', 'same', 6) 3.723; H2 flip (2, 2, 'flip', 1) 4.059; H2 same (0, 0, 'same', 2) 8.684; Hinf flip (2, 'inf', 'flip', 1) 3.81; Hinf same (0, 'inf', 'same', 3) 6.673; M1 HV ('HV', 3, 'far', 'flip', 1) 3.322; M1 VH ('VH', 2, 'far', 'flip', 1) 2.856; M2 HV ('HV', 0, 1, 'flip', 1) 2.903; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.336; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.163
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 67: rho slot 2 2.6191e-03, slot 3 2.9452e-03, inf 3.0021e-03; rnX slot 0 9.0652e-03, slot 1 4.2330e-03, slot 2 1.0587e-03; 310 rows, failing 0, smallest headroom 2.961 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 67: rho slot 2 2.6191e-03, slot 3 2.9452e-03, inf 3.0021e-03; rnX slot 0 1.9531e-02, slot 1 4.2330e-03, slot 2 1.0587e-03; 319 rows, failing 1, smallest headroom 1.864 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 67: rho slot 2 2.6191e-03, slot 3 2.9452e-03, inf 3.0021e-03; rnX slot 0 3.3733e-02, slot 1 4.2330e-03, slot 2 1.0587e-03; 344 rows, failing 5, smallest headroom 0.9456 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 67: rho slot 2 2.6191e-03, slot 3 2.9452e-03, inf 3.0021e-03; rnX slot 0 3.9581e-03, slot 1 4.2330e-03, slot 2 1.0587e-03; 310 rows, failing 0, smallest headroom 3.008 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 68 J_lo 355.516: tau' 3.177316e-02 (alpha_lo 0.495938962; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 200187803/200000000 in the certified box [1.000631556, 1.001246475]: inside; pc_H 5.2974e-04 (Qvt_hi 5.2973e-04), w 6.149e-04, pn_SH4 1.2596e-01; S8 set B5, tau_B 1.055e-04, R_w 0.18885, rho_1 0.14864
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 68: rho slot 2 2.6184e-03, slot 3 2.9445e-03, inf 3.0014e-03; rnX slot 0 1.3691e-02, slot 1 4.2274e-03, slot 2 1.0539e-03; 313 rows, failing 0, smallest headroom 2.857 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 68: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9935
+  M1FAM piece 68: H1 flip (2, 'far', 'flip', 1) 3.806; H1 same (0, 'far', 'same', 6) 3.728; H2 flip (2, 2, 'flip', 1) 4.059; H2 same (0, 0, 'same', 2) 8.691; Hinf flip (2, 'inf', 'flip', 1) 3.811; Hinf same (0, 'inf', 'same', 3) 6.678; M1 HV ('HV', 3, 'far', 'flip', 1) 3.323; M1 VH ('VH', 2, 'far', 'flip', 1) 2.857; M2 HV ('HV', 0, 1, 'flip', 1) 2.905; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.337; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.163
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 68: rho slot 2 2.6184e-03, slot 3 2.9445e-03, inf 3.0014e-03; rnX slot 0 9.0643e-03, slot 1 4.2274e-03, slot 2 1.0539e-03; 310 rows, failing 0, smallest headroom 2.961 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 68: rho slot 2 2.6184e-03, slot 3 2.9445e-03, inf 3.0014e-03; rnX slot 0 1.9531e-02, slot 1 4.2274e-03, slot 2 1.0539e-03; 319 rows, failing 1, smallest headroom 1.864 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 68: rho slot 2 2.6184e-03, slot 3 2.9445e-03, inf 3.0014e-03; rnX slot 0 3.3733e-02, slot 1 4.2274e-03, slot 2 1.0539e-03; 344 rows, failing 5, smallest headroom 0.946 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 68: rho slot 2 2.6184e-03, slot 3 2.9445e-03, inf 3.0014e-03; rnX slot 0 3.9559e-03, slot 1 4.2274e-03, slot 2 1.0539e-03; 310 rows, failing 0, smallest headroom 3.008 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 69 J_lo 356.405: tau' 3.176540e-02 (alpha_lo 0.495946320; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 1000938789/1000000000 in the certified box [1.000631442, 1.001246136]: inside; pc_H 5.2538e-04 (Qvt_hi 5.2537e-04), w 6.147e-04, pn_SH4 1.2595e-01; S8 set B5, tau_B 1.052e-04, R_w 0.18885, rho_1 0.14864
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 69: rho slot 2 2.6177e-03, slot 3 2.9438e-03, inf 3.0006e-03; rnX slot 0 1.3690e-02, slot 1 4.2218e-03, slot 2 1.0491e-03; 312 rows, failing 0, smallest headroom 2.858 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 69: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9935
+  M1FAM piece 69: H1 flip (2, 'far', 'flip', 1) 3.807; H1 same (0, 'far', 'same', 6) 3.733; H2 flip (2, 2, 'flip', 1) 4.06; H2 same (0, 0, 'same', 2) 8.699; Hinf flip (2, 'inf', 'flip', 1) 3.811; Hinf same (0, 'inf', 'same', 3) 6.682; M1 HV ('HV', 3, 'far', 'flip', 1) 3.324; M1 VH ('VH', 2, 'far', 'flip', 1) 2.858; M2 HV ('HV', 0, 1, 'flip', 1) 2.906; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.337; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.164
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 69: rho slot 2 2.6177e-03, slot 3 2.9438e-03, inf 3.0006e-03; rnX slot 0 9.0633e-03, slot 1 4.2218e-03, slot 2 1.0491e-03; 310 rows, failing 0, smallest headroom 2.962 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 69: rho slot 2 2.6177e-03, slot 3 2.9438e-03, inf 3.0006e-03; rnX slot 0 1.9531e-02, slot 1 4.2218e-03, slot 2 1.0491e-03; 319 rows, failing 1, smallest headroom 1.865 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 69: rho slot 2 2.6177e-03, slot 3 2.9438e-03, inf 3.0006e-03; rnX slot 0 3.3733e-02, slot 1 4.2218e-03, slot 2 1.0491e-03; 344 rows, failing 5, smallest headroom 0.9463 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 69: rho slot 2 2.6177e-03, slot 3 2.9438e-03, inf 3.0006e-03; rnX slot 0 3.9537e-03, slot 1 4.2218e-03, slot 2 1.0491e-03; 310 rows, failing 0, smallest headroom 3.009 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 70 J_lo 357.296: tau' 3.175767e-02 (alpha_lo 0.495953657; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 1000938559/1000000000 in the certified box [1.000631317, 1.001245800]: inside; pc_H 5.2106e-04 (Qvt_hi 5.2106e-04), w 6.145e-04, pn_SH4 1.2593e-01; S8 set B5, tau_B 1.050e-04, R_w 0.18885, rho_1 0.14864
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 70: rho slot 2 2.6171e-03, slot 3 2.9431e-03, inf 2.9999e-03; rnX slot 0 1.3690e-02, slot 1 4.2163e-03, slot 2 1.0444e-03; 312 rows, failing 0, smallest headroom 2.858 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 70: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9935
+  M1FAM piece 70: H1 flip (2, 'far', 'flip', 1) 3.807; H1 same (0, 'far', 'same', 6) 3.739; H2 flip (2, 2, 'flip', 1) 4.06; H2 same (0, 0, 'same', 2) 8.706; Hinf flip (2, 'inf', 'flip', 1) 3.812; Hinf same (0, 'inf', 'same', 3) 6.687; M1 HV ('HV', 3, 'far', 'flip', 1) 3.324; M1 VH ('VH', 2, 'far', 'flip', 1) 2.858; M2 HV ('HV', 0, 1, 'flip', 1) 2.908; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.338; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.165
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 70: rho slot 2 2.6171e-03, slot 3 2.9431e-03, inf 2.9999e-03; rnX slot 0 9.0624e-03, slot 1 4.2163e-03, slot 2 1.0444e-03; 310 rows, failing 0, smallest headroom 2.963 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 70: rho slot 2 2.6171e-03, slot 3 2.9431e-03, inf 2.9999e-03; rnX slot 0 1.9530e-02, slot 1 4.2163e-03, slot 2 1.0444e-03; 319 rows, failing 1, smallest headroom 1.866 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 70: rho slot 2 2.6171e-03, slot 3 2.9431e-03, inf 2.9999e-03; rnX slot 0 3.3733e-02, slot 1 4.2163e-03, slot 2 1.0444e-03; 344 rows, failing 4, smallest headroom 0.9466 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 70: rho slot 2 2.6171e-03, slot 3 2.9431e-03, inf 2.9999e-03; rnX slot 0 3.9514e-03, slot 1 4.2163e-03, slot 2 1.0444e-03; 308 rows, failing 0, smallest headroom 3.01 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 81 J_lo 367.245: tau' 3.167392e-02 (alpha_lo 0.496033148; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 1000936093/1000000000 in the certified box [1.000629999, 1.001242187]: inside; pc_H 4.7646e-04 (Qvt_hi 4.7646e-04), w 6.122e-04, pn_SH4 1.2577e-01; S8 set B5, tau_B 1.025e-04, R_w 0.18885, rho_1 0.14864
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 81: rho slot 2 2.6097e-03, slot 3 2.9354e-03, inf 2.9919e-03; rnX slot 0 1.3684e-02, slot 1 4.1589e-03, slot 2 9.9575e-04; 310 rows, failing 0, smallest headroom 2.865 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 81: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9936
+  M1FAM piece 81: H1 flip (2, 'far', 'flip', 1) 3.812; H1 same (0, 'far', 'same', 6) 3.792; H2 flip (2, 2, 'flip', 1) 4.067; H2 same (0, 0, 'same', 2) 8.784; Hinf flip (2, 'inf', 'flip', 1) 3.817; Hinf same (0, 'inf', 'same', 3) 6.732; M1 HV ('HV', 3, 'far', 'flip', 1) 3.33; M1 VH ('VH', 2, 'far', 'flip', 1) 2.865; M2 HV ('HV', 0, 1, 'flip', 1) 2.924; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.344; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.173
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 81: rho slot 2 2.6097e-03, slot 3 2.9354e-03, inf 2.9919e-03; rnX slot 0 9.0529e-03, slot 1 4.1589e-03, slot 2 9.9575e-04; 308 rows, failing 0, smallest headroom 2.97 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 81: rho slot 2 2.6097e-03, slot 3 2.9354e-03, inf 2.9919e-03; rnX slot 0 1.9526e-02, slot 1 4.1589e-03, slot 2 9.9575e-04; 316 rows, failing 1, smallest headroom 1.875 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 81: rho slot 2 2.6097e-03, slot 3 2.9354e-03, inf 2.9919e-03; rnX slot 0 3.3731e-02, slot 1 4.1589e-03, slot 2 9.9575e-04; 338 rows, failing 4, smallest headroom 0.9502 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 81: rho slot 2 2.6097e-03, slot 3 2.9354e-03, inf 2.9919e-03; rnX slot 0 3.9290e-03, slot 1 4.1589e-03, slot 2 9.9575e-04; 308 rows, failing 0, smallest headroom 3.017 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 101 J_lo 386.05: tau' 3.152760e-02 (alpha_lo 0.496172069; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 500465919/500000000 in the certified box [1.000627682, 1.001235995]: inside; pc_H 4.0723e-04 (Qvt_hi 4.0723e-04), w 6.083e-04, pn_SH4 1.2548e-01; S8 set B5, tau_B 9.877e-05, R_w 0.18886, rho_1 0.14863
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 101: rho slot 2 2.5970e-03, slot 3 2.9219e-03, inf 2.9779e-03; rnX slot 0 1.3675e-02, slot 1 4.0680e-03, slot 2 9.1993e-04; 306 rows, failing 0, smallest headroom 2.876 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 101: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9938
+  M1FAM piece 101: H1 flip (2, 'far', 'flip', 1) 3.821; H1 same (0, 'far', 'same', 6) 3.878; H2 flip (2, 2, 'flip', 1) 4.077; H2 same (0, 0, 'same', 2) 8.906; Hinf flip (2, 'inf', 'flip', 1) 3.825; Hinf same (0, 'inf', 'same', 3) 6.804; M1 HV ('HV', 3, 'far', 'flip', 1) 3.341; M1 VH ('VH', 2, 'far', 'flip', 1) 2.876; M2 HV ('HV', 0, 1, 'flip', 1) 2.951; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.353; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.186
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 101: rho slot 2 2.5970e-03, slot 3 2.9219e-03, inf 2.9779e-03; rnX slot 0 9.0384e-03, slot 1 4.0680e-03, slot 2 9.1993e-04; 303 rows, failing 0, smallest headroom 2.981 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 101: rho slot 2 2.5970e-03, slot 3 2.9219e-03, inf 2.9779e-03; rnX slot 0 1.9520e-02, slot 1 4.0680e-03, slot 2 9.1993e-04; 310 rows, failing 1, smallest headroom 1.889 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 101: rho slot 2 2.5970e-03, slot 3 2.9219e-03, inf 2.9779e-03; rnX slot 0 3.3729e-02, slot 1 4.0680e-03, slot 2 9.1993e-04; 336 rows, failing 4, smallest headroom 0.9559 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 101: rho slot 2 2.5970e-03, slot 3 2.9219e-03, inf 2.9779e-03; rnX slot 0 3.8946e-03, slot 1 4.0680e-03, slot 2 9.1993e-04; 301 rows, failing 0, smallest headroom 3.029 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 150 J_lo 562.129: tau' 3.068933e-02 (alpha_lo 0.496966361; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 1000896653/1000000000 in the certified box [1.000539731, 1.001253575]: inside; pc_H 1.5773e-04 (Qvt_hi 1.5773e-04), w 7.138e-04, pn_SH4 1.2381e-01; S8 set B5, tau_B 9.148e-05, R_w 0.18897, rho_1 0.14859
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 150: rho slot 2 2.5262e-03, slot 3 2.8451e-03, inf 2.8989e-03; rnX slot 0 1.3650e-02, slot 1 3.7111e-03, slot 2 6.4324e-04; 293 rows, failing 0, smallest headroom 2.918 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 150: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9944
+  M1FAM piece 150: H1 flip (2, 'far', 'flip', 1) 3.855; H1 same (0, 'far', 'same', 5) 4.972; H2 flip (2, 2, 'flip', 1) 4.119; H2 same (0, 0, 'same', 2) 9.141; Hinf flip (2, 'inf', 'flip', 1) 3.86; Hinf same (0, 'inf', 'same', 3) 6.972; M1 HV ('HV', 3, 'far', 'flip', 1) 3.385; M1 VH ('VH', 2, 'far', 'flip', 1) 2.918; M2 HV ('HV', 0, 1, 'flip', 1) 3.048; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.396; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.239
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 150: rho slot 2 2.5262e-03, slot 3 2.8451e-03, inf 2.8989e-03; rnX slot 0 8.9968e-03, slot 1 3.7111e-03, slot 2 6.4324e-04; 291 rows, failing 0, smallest headroom 3.028 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 150: rho slot 2 2.5262e-03, slot 3 2.8451e-03, inf 2.8989e-03; rnX slot 0 1.9506e-02, slot 1 3.7111e-03, slot 2 6.4324e-04; 299 rows, failing 1, smallest headroom 1.943 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 150: rho slot 2 2.5262e-03, slot 3 2.8451e-03, inf 2.8989e-03; rnX slot 0 3.3728e-02, slot 1 3.7111e-03, slot 2 6.4324e-04; 317 rows, failing 3, smallest headroom 0.9785 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 150: rho slot 2 2.5262e-03, slot 3 2.8451e-03, inf 2.8989e-03; rnX slot 0 3.7911e-03, slot 1 3.7111e-03, slot 2 6.4324e-04; 287 rows, failing 0, smallest headroom 3.077 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 250 J_lo 1520.46: tau' 2.942842e-02 (alpha_lo 0.498168061; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 1000871241/1000000000 in the certified box [1.000568627, 1.001173855]: inside; pc_H 3.9176e-05 (Qvt_hi 3.9176e-05), w 6.052e-04, pn_SH4 1.2123e-01; S8 set B5, tau_B 8.319e-05, R_w 0.18903, rho_1 0.14852
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 250: rho slot 2 2.4230e-03, slot 3 2.7297e-03, inf 2.7811e-03; rnX slot 0 1.3643e-02, slot 1 3.4451e-03, slot 2 5.0062e-04; 277 rows, failing 0, smallest headroom 2.963 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 250: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9947
+  M1FAM piece 250: H1 flip (2, 'far', 'flip', 1) 3.893; H1 same (0, 'far', 'same', 5) 5.198; H2 flip (2, 2, 'flip', 1) 4.161; H2 same (0, 0, 'same', 2) 9.495; Hinf flip (2, 'inf', 'flip', 1) 3.897; Hinf same (0, 'inf', 'same', 2) 8.071; M1 HV ('HV', 3, 'far', 'flip', 1) 3.436; M1 VH ('VH', 2, 'far', 'flip', 1) 2.963; M2 HV ('HV', 0, 1, 'flip', 1) 3.109; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.446; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.294
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 250: rho slot 2 2.4230e-03, slot 3 2.7297e-03, inf 2.7811e-03; rnX slot 0 8.9820e-03, slot 1 3.4451e-03, slot 2 5.0062e-04; 269 rows, failing 0, smallest headroom 3.076 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 250: rho slot 2 2.4230e-03, slot 3 2.7297e-03, inf 2.7811e-03; rnX slot 0 1.9506e-02, slot 1 3.4451e-03, slot 2 5.0062e-04; 289 rows, failing 1, smallest headroom 1.975 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 250: rho slot 2 2.4230e-03, slot 3 2.7297e-03, inf 2.7811e-03; rnX slot 0 3.3738e-02, slot 1 3.4451e-03, slot 2 5.0062e-04; 305 rows, failing 2, smallest headroom 0.9917 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 250: rho slot 2 2.4230e-03, slot 3 2.7297e-03, inf 2.7811e-03; rnX slot 0 3.7475e-03, slot 1 3.4451e-03, slot 2 5.0062e-04; 269 rows, failing 0, smallest headroom 3.127 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 400 J_lo 6763.63: tau' 2.885560e-02 (alpha_lo 0.498714145; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 500428887/500000000 in the certified box [1.000577627, 1.001137921]: inside; pc_H 8.2200e-06 (Qvt_hi 8.2200e-06), w 5.603e-04, pn_SH4 1.2005e-01; S8 set B5, tau_B 8.083e-05, R_w 0.18906, rho_1 0.14849
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 400: rho slot 2 2.3764e-03, slot 3 2.6772e-03, inf 2.7277e-03; rnX slot 0 1.3644e-02, slot 1 3.3495e-03, slot 2 4.6054e-04; 266 rows, failing 0, smallest headroom 2.981 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 400: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9947
+  M1FAM piece 400: H1 flip (2, 'far', 'flip', 1) 3.908; H1 same (0, 'far', 'same', 5) 5.268; H2 flip (2, 2, 'flip', 1) 4.178; H2 same (0, 0, 'same', 2) 9.602; Hinf flip (2, 'inf', 'flip', 1) 3.913; Hinf same (0, 'inf', 'same', 2) 8.122; M1 HV ('HV', 3, 'far', 'flip', 1) 3.458; M1 VH ('VH', 2, 'far', 'flip', 1) 2.981; M2 HV ('HV', 0, 1, 'flip', 1) 3.119; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.468; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.317
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 400: rho slot 2 2.3764e-03, slot 3 2.6772e-03, inf 2.7277e-03; rnX slot 0 8.9805e-03, slot 1 3.3495e-03, slot 2 4.6054e-04; 264 rows, failing 0, smallest headroom 3.096 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 400: rho slot 2 2.3764e-03, slot 3 2.6772e-03, inf 2.7277e-03; rnX slot 0 1.9508e-02, slot 1 3.3495e-03, slot 2 4.6054e-04; 283 rows, failing 1, smallest headroom 1.98 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 400: rho slot 2 2.3764e-03, slot 3 2.6772e-03, inf 2.7277e-03; rnX slot 0 3.3744e-02, slot 1 3.3495e-03, slot 2 4.6054e-04; 302 rows, failing 2, smallest headroom 0.9933 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 400: rho slot 2 2.3764e-03, slot 3 2.6772e-03, inf 2.7277e-03; rnX slot 0 3.7402e-03, slot 1 3.3495e-03, slot 2 4.6054e-04; 262 rows, failing 0, smallest headroom 3.147 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 600 J_lo 49482.8: tau' 2.871222e-02 (alpha_lo 0.498850840; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 40034167/40000000 in the certified box [1.000579409, 1.001128940]: inside; pc_H 1.1074e-06 (Qvt_hi 1.1074e-06), w 5.495e-04, pn_SH4 1.1975e-01; S8 set B5, tau_B 8.026e-05, R_w 0.18907, rho_1 0.14848
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 600: rho slot 2 2.3648e-03, slot 3 2.6641e-03, inf 2.7143e-03; rnX slot 0 1.3644e-02, slot 1 3.3263e-03, slot 2 4.5121e-04; 262 rows, failing 0, smallest headroom 2.986 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 600: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9947
+  M1FAM piece 600: H1 flip (2, 'far', 'flip', 1) 3.912; H1 same (0, 'far', 'same', 5) 5.285; H2 flip (2, 2, 'flip', 1) 4.182; H2 same (0, 0, 'same', 2) 9.628; Hinf flip (2, 'inf', 'flip', 1) 3.917; Hinf same (0, 'inf', 'same', 2) 8.134; M1 HV ('HV', 3, 'far', 'flip', 1) 3.464; M1 VH ('VH', 2, 'far', 'flip', 1) 2.986; M2 HV ('HV', 0, 1, 'flip', 1) 3.12; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.474; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.322
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 600: rho slot 2 2.3648e-03, slot 3 2.6641e-03, inf 2.7143e-03; rnX slot 0 8.9803e-03, slot 1 3.3263e-03, slot 2 4.5121e-04; 262 rows, failing 0, smallest headroom 3.1 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 600: rho slot 2 2.3648e-03, slot 3 2.6641e-03, inf 2.7143e-03; rnX slot 0 1.9509e-02, slot 1 3.3263e-03, slot 2 4.5121e-04; 281 rows, failing 1, smallest headroom 1.981 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 600: rho slot 2 2.3648e-03, slot 3 2.6641e-03, inf 2.7143e-03; rnX slot 0 3.3745e-02, slot 1 3.3263e-03, slot 2 4.5121e-04; 298 rows, failing 2, smallest headroom 0.9935 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 600: rho slot 2 2.3648e-03, slot 3 2.6641e-03, inf 2.7143e-03; rnX slot 0 3.7388e-03, slot 1 3.3263e-03, slot 2 4.5121e-04; 262 rows, failing 0, smallest headroom 3.152 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 800 J_lo 362017: tau' 2.869262e-02 (alpha_lo 0.498869524; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 250213419/250000000 in the certified box [1.000579640, 1.001127712]: inside; pc_H 1.5109e-07 (Qvt_hi 1.5109e-07), w 5.481e-04, pn_SH4 1.1971e-01; S8 set B5, tau_B 8.018e-05, R_w 0.18907, rho_1 0.14848
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 800: rho slot 2 2.3632e-03, slot 3 2.6623e-03, inf 2.7124e-03; rnX slot 0 1.3644e-02, slot 1 3.3231e-03, slot 2 4.4995e-04; 262 rows, failing 0, smallest headroom 2.987 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 800: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9947
+  M1FAM piece 800: H1 flip (2, 'far', 'flip', 1) 3.913; H1 same (0, 'far', 'same', 5) 5.288; H2 flip (2, 2, 'flip', 1) 4.183; H2 same (0, 0, 'same', 2) 9.631; Hinf flip (2, 'inf', 'flip', 1) 3.917; Hinf same (0, 'inf', 'same', 2) 8.136; M1 HV ('HV', 3, 'far', 'flip', 1) 3.465; M1 VH ('VH', 2, 'far', 'flip', 1) 2.987; M2 HV ('HV', 0, 1, 'flip', 1) 3.12; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.474; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.323
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 800: rho slot 2 2.3632e-03, slot 3 2.6623e-03, inf 2.7124e-03; rnX slot 0 8.9803e-03, slot 1 3.3231e-03, slot 2 4.4995e-04; 262 rows, failing 0, smallest headroom 3.101 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 800: rho slot 2 2.3632e-03, slot 3 2.6623e-03, inf 2.7124e-03; rnX slot 0 1.9509e-02, slot 1 3.3231e-03, slot 2 4.4995e-04; 281 rows, failing 1, smallest headroom 1.981 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 800: rho slot 2 2.3632e-03, slot 3 2.6623e-03, inf 2.7124e-03; rnX slot 0 3.3745e-02, slot 1 3.3231e-03, slot 2 4.4995e-04; 298 rows, failing 2, smallest headroom 0.9935 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 800: rho slot 2 2.3632e-03, slot 3 2.6623e-03, inf 2.7124e-03; rnX slot 0 3.7386e-03, slot 1 3.3231e-03, slot 2 4.4995e-04; 261 rows, failing 0, smallest headroom 3.153 at M1 ('VH', 2, 'far', 'flip', 1)
+M1PIECE 903 J_lo 1.00886e+06: tau' 2.869458e-02 (alpha_lo 0.498867472; gates J1=ok J2=ok B3=ok TR=ok T0=ok), c_fix 125106677/125000000 in the certified box [1.000575297, 1.001131536]: inside; pc_H 5.4220e-08 (Qvt_hi 5.4220e-08), w 5.562e-04, pn_SH4 1.1971e-01; S8 set B5, tau_B 8.060e-05, R_w 0.18908, rho_1 0.14848
+  M1 bar (fT/hT 0.0001, S4 HT 5e-05) piece 903: rho slot 2 2.3634e-03, slot 3 2.6625e-03, inf 2.7126e-03; rnX slot 0 1.3645e-02, slot 1 3.3236e-03, slot 2 4.4994e-04; 264 rows, failing 0, smallest headroom 2.986 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1CONS piece 903: rows with the exact float value outside RC's [lo, hi] 0 []; largest lo/Cov 0.9947
+  M1FAM piece 903: H1 flip (2, 'far', 'flip', 1) 3.913; H1 same (0, 'far', 'same', 5) 5.277; H2 flip (2, 2, 'flip', 1) 4.183; H2 same (0, 0, 'same', 2) 9.611; Hinf flip (2, 'inf', 'flip', 1) 3.917; Hinf same (0, 'inf', 'same', 2) 8.13; M1 HV ('HV', 3, 'far', 'flip', 1) 3.465; M1 VH ('VH', 2, 'far', 'flip', 1) 2.986; M2 HV ('HV', 0, 1, 'flip', 1) 3.119; Minf HV ('HV', 3, 'inf', 'flip', 1) 3.474; Minf VH ('VH', 2, 'inf', 'flip', 1) 3.323
+  M1 bar (fT/hT 3e-05, S4 HT 2e-05) piece 903: rho slot 2 2.3634e-03, slot 3 2.6625e-03, inf 2.7126e-03; rnX slot 0 8.9807e-03, slot 1 3.3236e-03, slot 2 4.4994e-04; 262 rows, failing 0, smallest headroom 3.101 at M1 ('VH', 2, 'far', 'flip', 1)
+  M1 bar (fT/hT 0.0003, S4 HT 0.0001) piece 903: rho slot 2 2.3634e-03, slot 3 2.6625e-03, inf 2.7126e-03; rnX slot 0 1.9509e-02, slot 1 3.3236e-03, slot 2 4.4994e-04; 283 rows, failing 1, smallest headroom 1.98 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0.001, S4 HT 0.0003) piece 903: rho slot 2 2.3634e-03, slot 3 2.6625e-03, inf 2.7126e-03; rnX slot 0 3.3746e-02, slot 1 3.3236e-03, slot 2 4.4994e-04; 300 rows, failing 2, smallest headroom 0.9934 at M2 ('HV', 0, 1, 'flip', 1)
+  M1 bar (fT/hT 0, S4 HT 0) piece 903: rho slot 2 2.3634e-03, slot 3 2.6625e-03, inf 2.7126e-03; rnX slot 0 3.7396e-03, slot 1 3.3236e-03, slot 2 4.4994e-04; 262 rows, failing 0, smallest headroom 3.153 at M1 ('VH', 2, 'far', 'flip', 1)
+READING M1 bar (fT/hT 0.0001, S4 HT 5e-05) (primary): 0 of 5378 rows fail the rule; smallest headroom 2.852 at piece 61 M1 ('VH', 2, 'far', 'flip', 1); failing classes none
+M1FAMILY FLIP/SAME H1 flip: smallest headroom 3.803 at piece 61, H1 (2, 'far', 'flip', 1) (lo 8.535925e-04, Cov 1.158166e-03)
+M1FAMILY FLIP/SAME H1 same: smallest headroom 3.69 at piece 61, H1 (0, 'far', 'same', 6) (lo 5.741803e-08, Cov 7.876228e-08)
+M1FAMILY FLIP/SAME H2 flip: smallest headroom 4.055 at piece 61, H2 (2, 2, 'flip', 1) (lo 8.661851e-04, Cov 1.149743e-03)
+M1FAMILY FLIP/SAME H2 same: smallest headroom 8.637 at piece 61, H2 (0, 0, 'same', 2) (lo 1.330494e-04, Cov 1.504720e-04)
+M1FAMILY FLIP/SAME Hinf flip: smallest headroom 3.807 at piece 61, Hinf (2, 'inf', 'flip', 1) (lo 8.539476e-04, Cov 1.158166e-03)
+M1FAMILY FLIP/SAME Hinf same: smallest headroom 6.645 at piece 61, Hinf (0, 'inf', 'same', 3) (lo 2.325495e-05, Cov 2.737419e-05)
+M1FAMILY MIXED M1 HV: smallest headroom 3.319 at piece 61, M1 ('HV', 3, 'far', 'flip', 1) (lo 1.269601e-03, Cov 1.817146e-03)
+M1FAMILY MIXED M1 VH: smallest headroom 2.852 at piece 61, M1 ('VH', 2, 'far', 'flip', 1) (lo 1.185915e-03, Cov 1.826146e-03)
+M1FAMILY MIXED M2 HV: smallest headroom 2.893 at piece 61, M2 ('HV', 0, 1, 'flip', 1) (lo 7.844170e-04, Cov 1.198741e-03)
+M1FAMILY MIXED Minf HV: smallest headroom 3.333 at piece 61, Minf ('HV', 3, 'inf', 'flip', 1) (lo 1.271899e-03, Cov 1.817146e-03)
+M1FAMILY MIXED Minf VH: smallest headroom 3.158 at piece 61, Minf ('VH', 2, 'inf', 'flip', 1) (lo 1.247825e-03, Cov 1.826146e-03)
+M1CLASS ('H1', 0, 'far', 'same'): smallest headroom 3.69 at piece 61, m 6 (lo 5.741803e-08, Cov 7.876228e-08)
+M1CLASS ('H1', 2, 'far', 'flip'): smallest headroom 3.803 at piece 61, m 1 (lo 8.535925e-04, Cov 1.158166e-03)
+M1CLASS ('Hinf', 2, 'inf', 'flip'): smallest headroom 3.807 at piece 61, m 1 (lo 8.539476e-04, Cov 1.158166e-03)
+M1CLASS ('M1', 'HV', 2, 'far', 'flip'): smallest headroom 3.695 at piece 61, m 1 (lo 1.314711e-03, Cov 1.802575e-03)
+M1CLASS ('M1', 'HV', 3, 'far', 'flip'): smallest headroom 3.319 at piece 61, m 1 (lo 1.269601e-03, Cov 1.817146e-03)
+M1CLASS ('M1', 'VH', -1, 'far', 'flip'): smallest headroom 3.44 at piece 61, m 1 (lo 2.788638e-03, Cov 3.931438e-03)
+M1CLASS ('M1', 'VH', 0, 'far', 'flip'): smallest headroom 3.144 at piece 61, m 1 (lo 1.446266e-03, Cov 2.120900e-03)
+M1CLASS ('M1', 'VH', 1, 'far', 'flip'): smallest headroom 2.902 at piece 61, m 1 (lo 1.221635e-03, Cov 1.863964e-03)
+M1CLASS ('M1', 'VH', 2, 'far', 'flip'): smallest headroom 2.852 at piece 61, m 1 (lo 1.185915e-03, Cov 1.826146e-03)
+M1CLASS ('M2', 'HV', 0, 1, 'flip'): smallest headroom 2.893 at piece 61, m 1 (lo 7.844170e-04, Cov 1.198741e-03)
+M1CLASS ('M2', 'HV', 2, 0, 'flip'): smallest headroom 3.909 at piece 61, m 1 (lo 1.563756e-03, Cov 2.101337e-03)
+M1CLASS ('M2', 'HV', 2, 1, 'flip'): smallest headroom 3.544 at piece 61, m 1 (lo 1.325442e-03, Cov 1.846530e-03)
+M1CLASS ('M2', 'HV', 2, 2, 'flip'): smallest headroom 3.552 at piece 61, m 1 (lo 1.299676e-03, Cov 1.809020e-03)
+M1CLASS ('M2', 'HV', 3, -1, 'flip'): smallest headroom 3.846 at piece 61, m 1 (lo 2.905284e-03, Cov 3.926181e-03)
+M1CLASS ('M2', 'HV', 3, 0, 'flip'): smallest headroom 3.544 at piece 61, m 1 (lo 1.520320e-03, Cov 2.118034e-03)
+M1CLASS ('M2', 'HV', 3, 1, 'flip'): smallest headroom 3.263 at piece 61, m 1 (lo 1.290865e-03, Cov 1.861409e-03)
+M1CLASS ('M2', 'HV', 3, 2, 'flip'): smallest headroom 3.211 at piece 61, m 1 (lo 1.255704e-03, Cov 1.823636e-03)
+M1CLASS ('Minf', 'HV', 2, 'inf', 'flip'): smallest headroom 3.714 at piece 61, m 1 (lo 1.317210e-03, Cov 1.802575e-03)
+M1CLASS ('Minf', 'HV', 3, 'inf', 'flip'): smallest headroom 3.333 at piece 61, m 1 (lo 1.271899e-03, Cov 1.817146e-03)
+M1CLASS ('Minf', 'VH', -1, 'inf', 'flip'): smallest headroom 3.807 at piece 61, m 1 (lo 2.898715e-03, Cov 3.931438e-03)
+M1CLASS ('Minf', 'VH', 0, 'inf', 'flip'): smallest headroom 3.486 at piece 61, m 1 (lo 1.512504e-03, Cov 2.120900e-03)
+M1CLASS ('Minf', 'VH', 1, 'inf', 'flip'): smallest headroom 3.217 at piece 61, m 1 (lo 1.284508e-03, Cov 1.863964e-03)
+M1CLASS ('Minf', 'VH', 2, 'inf', 'flip'): smallest headroom 3.158 at piece 61, m 1 (lo 1.247825e-03, Cov 1.826146e-03)
+READING M1 bar (fT/hT 3e-05, S4 HT 2e-05) (INFO): 0 of 5337 rows fail the rule; smallest headroom 2.956 at piece 61 M1 ('VH', 2, 'far', 'flip', 1); failing classes none
+READING M1 bar (fT/hT 0.0003, S4 HT 0.0001) (INFO): 18 of 5532 rows fail the rule; smallest headroom 1.858 at piece 61 M2 ('HV', 0, 1, 'flip', 1); failing classes [('M2', 'HV', 0, 1, 'flip')]
+READING M1 bar (fT/hT 0.001, S4 HT 0.0003) (INFO): 70 of 5968 rows fail the rule; smallest headroom 0.9434 at piece 61 M2 ('HV', 0, 1, 'flip', 1); failing classes [('H1', 0, 'far', 'same'), ('H2', 0, 0, 'flip'), ('M1', 'VH', 1, 'far', 'flip'), ('M1', 'VH', 2, 'far', 'flip'), ('M2', 'HV', 0, 1, 'flip')]
+READING M1 bar (fT/hT 0, S4 HT 0) (INFO): 0 of 5314 rows fail the rule; smallest headroom 3.003 at piece 61 M1 ('VH', 2, 'far', 'flip', 1); failing classes none
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) M2 ('HV', 0, 1, 'same', 1) (P2-13 S5,xy,0,HT,2,TM): 18 pieces, failing 0, smallest headroom 14.26 at piece 61 (lo 5.496540e-03, Cov 5.911080e-03)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) M2 ('HV', 1, 0, 'same', 1) (P2-13 S5,xy,1,HT,3,TM): 18 pieces, failing 0, smallest headroom 83.18 at piece 61 (lo 7.845095e-03, Cov 7.940556e-03)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) M2 ('HV', 2, -1, 'same', 1) (P2-13 S5,xy,2,HT,4,TM): 18 pieces, failing 0, smallest headroom 11.69 at piece 61 (lo 1.225931e-02, Cov 1.340640e-02)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) M2 ('HV', 0, 0, 'same', 2) (P2-13 S5,xy,0,HT,3,TM): 18 pieces, failing 0, smallest headroom 16.7 at piece 61 (lo 6.732485e-04, Cov 7.161437e-04)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) M2 ('HV', 1, -1, 'same', 2) (P2-13 S5,xy,1,HT,4,TM): 18 pieces, failing 0, smallest headroom 20.27 at piece 61 (lo 1.445448e-03, Cov 1.520466e-03)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) M2 ('HV', 0, -1, 'same', 3) (P2-13 S5,xy,0,HT,4,TM): 18 pieces, failing 0, smallest headroom 9.757 at piece 61 (lo 1.350377e-04, Cov 1.504583e-04)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) M2 ('HV', 0, 1, 'flip', 1) (P2-13 S5,xy,0,HT,2,MB): 18 pieces, failing 0, smallest headroom 2.893 at piece 61 (lo 7.844170e-04, Cov 1.198741e-03)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) M2 ('HV', 1, 0, 'flip', 1) (P2-13 S5,xy,1,HT,3,MB): 18 pieces, failing 0, smallest headroom 20.93 at piece 61 (lo 1.897004e-03, Cov 1.992193e-03)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) M2 ('HV', 2, -1, 'flip', 1) (P2-13 S5,xy,2,HT,4,MB): 18 pieces, failing 0, smallest headroom 4.071 at piece 61 (lo 2.938729e-03, Cov 3.895538e-03)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) M2 ('HV', 0, 0, 'flip', 2) (P2-13 S5,xy,0,HT,3,MB): 18 pieces, failing 0, smallest headroom 7.434 at piece 61 (lo 2.759331e-04, Cov 3.188184e-04)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) M2 ('HV', 1, -1, 'flip', 2) (P2-13 S5,xy,1,HT,4,MB): 18 pieces, failing 0, smallest headroom 10.35 at piece 61 (lo 7.014645e-04, Cov 7.764529e-04)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) M2 ('HV', 0, -1, 'flip', 3) (P2-13 S5,xy,0,HT,4,MB): 18 pieces, failing 0, smallest headroom 6.535 at piece 61 (lo 8.534180e-05, Cov 1.007614e-04)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) H2 (0, 0, 'flip', 2) (P2-13 S5,xy,0,HT,3,HB): 18 pieces, failing 0, smallest headroom 5.784 at piece 61 (lo 8.335151e-05, Cov 1.007729e-04)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) H2 (0, 1, 'flip', 1) (P2-13 S5,xy,0,HT,2,HB): 18 pieces, failing 0, smallest headroom 10.31 at piece 61 (lo 7.012635e-04, Cov 7.765499e-04)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) H2 (1, 0, 'flip', 1) (P2-13 S5,xy,1,HT,3,HB): 18 pieces, failing 0, smallest headroom 10.31 at piece 61 (lo 7.012635e-04, Cov 7.765499e-04)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) H2 (0, 0, 'same', 2) (P2-13 S5,xy,0,HT,3,HT): 18 pieces, failing 0, smallest headroom 8.637 at piece 61 (lo 1.330494e-04, Cov 1.504720e-04)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) H2 (0, 1, 'same', 1) (P2-13 S5,xy,0,HT,2,HT): 18 pieces, failing 0, smallest headroom 20.19 at piece 61 (lo 1.445276e-03, Cov 1.520597e-03)
+N5ROW bar (fT/hT 0.0001, S4 HT 5e-05) H2 (1, 0, 'same', 1) (P2-13 S5,xy,1,HT,3,HT): 18 pieces, failing 0, smallest headroom 20.19 at piece 61 (lo 1.445276e-03, Cov 1.520597e-03)
+N5ABSENT bar (fT/hT 0.0001, S4 HT 5e-05): 0 (piece, key, m0) with no row []
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) M2 ('HV', 0, 1, 'same', 1) (P2-13 S5,xy,0,HT,2,TM): 18 pieces, failing 0, smallest headroom 22.36 at piece 61 (lo 5.646766e-03, Cov 5.911080e-03)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) M2 ('HV', 1, 0, 'same', 1) (P2-13 S5,xy,1,HT,3,TM): 18 pieces, failing 0, smallest headroom 111.2 at piece 61 (lo 7.869126e-03, Cov 7.940556e-03)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) M2 ('HV', 2, -1, 'same', 1) (P2-13 S5,xy,2,HT,4,TM): 18 pieces, failing 0, smallest headroom 12.09 at piece 61 (lo 1.229730e-02, Cov 1.340640e-02)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) M2 ('HV', 0, 0, 'same', 2) (P2-13 S5,xy,0,HT,3,TM): 18 pieces, failing 0, smallest headroom 24.88 at piece 61 (lo 6.873578e-04, Cov 7.161437e-04)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) M2 ('HV', 1, -1, 'same', 2) (P2-13 S5,xy,1,HT,4,TM): 18 pieces, failing 0, smallest headroom 21.34 at piece 61 (lo 1.449206e-03, Cov 1.520466e-03)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) M2 ('HV', 0, -1, 'same', 3) (P2-13 S5,xy,0,HT,4,TM): 18 pieces, failing 0, smallest headroom 12.18 at piece 61 (lo 1.381057e-04, Cov 1.504583e-04)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) M2 ('HV', 0, 1, 'flip', 1) (P2-13 S5,xy,0,HT,2,MB): 18 pieces, failing 0, smallest headroom 4.539 at piece 61 (lo 9.346432e-04, Cov 1.198741e-03)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) M2 ('HV', 1, 0, 'flip', 1) (P2-13 S5,xy,1,HT,3,MB): 18 pieces, failing 0, smallest headroom 28 at piece 61 (lo 1.921035e-03, Cov 1.992193e-03)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) M2 ('HV', 2, -1, 'flip', 1) (P2-13 S5,xy,2,HT,4,MB): 18 pieces, failing 0, smallest headroom 4.24 at piece 61 (lo 2.976724e-03, Cov 3.895538e-03)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) M2 ('HV', 0, 0, 'flip', 2) (P2-13 S5,xy,0,HT,3,MB): 18 pieces, failing 0, smallest headroom 11.08 at piece 61 (lo 2.900425e-04, Cov 3.188184e-04)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) M2 ('HV', 1, -1, 'flip', 2) (P2-13 S5,xy,1,HT,4,MB): 18 pieces, failing 0, smallest headroom 10.9 at piece 61 (lo 7.052220e-04, Cov 7.764529e-04)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) M2 ('HV', 0, -1, 'flip', 3) (P2-13 S5,xy,0,HT,4,MB): 18 pieces, failing 0, smallest headroom 8.158 at piece 61 (lo 8.840975e-05, Cov 1.007614e-04)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) H2 (0, 0, 'flip', 2) (P2-13 S5,xy,0,HT,3,HB): 18 pieces, failing 0, smallest headroom 10.27 at piece 61 (lo 9.095636e-05, Cov 1.007729e-04)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) H2 (0, 1, 'flip', 1) (P2-13 S5,xy,0,HT,2,HB): 18 pieces, failing 0, smallest headroom 16.83 at piece 61 (lo 7.304099e-04, Cov 7.765499e-04)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) H2 (1, 0, 'flip', 1) (P2-13 S5,xy,1,HT,3,HB): 18 pieces, failing 0, smallest headroom 16.83 at piece 61 (lo 7.304099e-04, Cov 7.765499e-04)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) H2 (0, 0, 'same', 2) (P2-13 S5,xy,0,HT,3,HT): 18 pieces, failing 0, smallest headroom 15.33 at piece 61 (lo 1.406543e-04, Cov 1.504720e-04)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) H2 (0, 1, 'same', 1) (P2-13 S5,xy,0,HT,2,HT): 18 pieces, failing 0, smallest headroom 32.93 at piece 61 (lo 1.474422e-03, Cov 1.520597e-03)
+N5ROW bar (fT/hT 3e-05, S4 HT 2e-05) H2 (1, 0, 'same', 1) (P2-13 S5,xy,1,HT,3,HT): 18 pieces, failing 0, smallest headroom 32.93 at piece 61 (lo 1.474422e-03, Cov 1.520597e-03)
+N5ABSENT bar (fT/hT 3e-05, S4 HT 2e-05): 0 (piece, key, m0) with no row []
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) M2 ('HV', 0, 1, 'same', 1) (P2-13 S5,xy,0,HT,2,TM): 18 pieces, failing 0, smallest headroom 9.16 at piece 61 (lo 5.265788e-03, Cov 5.911080e-03)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) M2 ('HV', 1, 0, 'same', 1) (P2-13 S5,xy,1,HT,3,TM): 18 pieces, failing 0, smallest headroom 48.38 at piece 61 (lo 7.776435e-03, Cov 7.940556e-03)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) M2 ('HV', 2, -1, 'same', 1) (P2-13 S5,xy,2,HT,4,TM): 18 pieces, failing 0, smallest headroom 10.68 at piece 61 (lo 1.215075e-02, Cov 1.340640e-02)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) M2 ('HV', 0, 0, 'same', 2) (P2-13 S5,xy,0,HT,3,TM): 18 pieces, failing 0, smallest headroom 11.05 at piece 61 (lo 6.513612e-04, Cov 7.161437e-04)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) M2 ('HV', 1, -1, 'same', 2) (P2-13 S5,xy,1,HT,4,TM): 18 pieces, failing 0, smallest headroom 17.73 at piece 61 (lo 1.434712e-03, Cov 1.520466e-03)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) M2 ('HV', 0, -1, 'same', 3) (P2-13 S5,xy,0,HT,4,TM): 18 pieces, failing 0, smallest headroom 7.474 at piece 61 (lo 1.303281e-04, Cov 1.504583e-04)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) M2 ('HV', 0, 1, 'flip', 1) (P2-13 S5,xy,0,HT,2,MB): 18 pieces, failing 18, smallest headroom 1.858 at piece 61 (lo 5.536650e-04, Cov 1.198741e-03)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) M2 ('HV', 1, 0, 'flip', 1) (P2-13 S5,xy,1,HT,3,MB): 18 pieces, failing 0, smallest headroom 12.16 at piece 61 (lo 1.828344e-03, Cov 1.992193e-03)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) M2 ('HV', 2, -1, 'flip', 1) (P2-13 S5,xy,2,HT,4,MB): 18 pieces, failing 0, smallest headroom 3.657 at piece 61 (lo 2.830173e-03, Cov 3.895538e-03)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) M2 ('HV', 0, 0, 'flip', 2) (P2-13 S5,xy,0,HT,3,MB): 18 pieces, failing 0, smallest headroom 4.922 at piece 61 (lo 2.540458e-04, Cov 3.188184e-04)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) M2 ('HV', 1, -1, 'flip', 2) (P2-13 S5,xy,1,HT,4,MB): 18 pieces, failing 0, smallest headroom 9.058 at piece 61 (lo 6.907284e-04, Cov 7.764529e-04)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) M2 ('HV', 0, -1, 'flip', 3) (P2-13 S5,xy,0,HT,4,MB): 18 pieces, failing 0, smallest headroom 5.006 at piece 61 (lo 8.063213e-05, Cov 1.007614e-04)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) H2 (0, 0, 'flip', 2) (P2-13 S5,xy,0,HT,3,HB): 18 pieces, failing 0, smallest headroom 3.282 at piece 61 (lo 7.007033e-05, Cov 1.007729e-04)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) H2 (0, 1, 'flip', 1) (P2-13 S5,xy,0,HT,2,HB): 18 pieces, failing 0, smallest headroom 6.15 at piece 61 (lo 6.502745e-04, Cov 7.765499e-04)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) H2 (1, 0, 'flip', 1) (P2-13 S5,xy,1,HT,3,HB): 18 pieces, failing 0, smallest headroom 6.15 at piece 61 (lo 6.502745e-04, Cov 7.765499e-04)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) H2 (0, 0, 'same', 2) (P2-13 S5,xy,0,HT,3,HT): 18 pieces, failing 0, smallest headroom 4.901 at piece 61 (lo 1.197682e-04, Cov 1.504720e-04)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) H2 (0, 1, 'same', 1) (P2-13 S5,xy,0,HT,2,HT): 18 pieces, failing 0, smallest headroom 12.04 at piece 61 (lo 1.394287e-03, Cov 1.520597e-03)
+N5ROW bar (fT/hT 0.0003, S4 HT 0.0001) H2 (1, 0, 'same', 1) (P2-13 S5,xy,1,HT,3,HT): 18 pieces, failing 0, smallest headroom 12.04 at piece 61 (lo 1.394287e-03, Cov 1.520597e-03)
+N5ABSENT bar (fT/hT 0.0003, S4 HT 0.0001): 0 (piece, key, m0) with no row []
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) M2 ('HV', 0, 1, 'same', 1) (P2-13 S5,xy,0,HT,2,TM): 18 pieces, failing 0, smallest headroom 4.651 at piece 61 (lo 4.640261e-03, Cov 5.911080e-03)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) M2 ('HV', 1, 0, 'same', 1) (P2-13 S5,xy,1,HT,3,TM): 18 pieces, failing 0, smallest headroom 19.63 at piece 61 (lo 7.536125e-03, Cov 7.940556e-03)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) M2 ('HV', 2, -1, 'same', 1) (P2-13 S5,xy,2,HT,4,TM): 18 pieces, failing 0, smallest headroom 8.197 at piece 61 (lo 1.177081e-02, Cov 1.340640e-02)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) M2 ('HV', 0, 0, 'same', 2) (P2-13 S5,xy,0,HT,3,TM): 18 pieces, failing 0, smallest headroom 5.753 at piece 61 (lo 5.916612e-04, Cov 7.161437e-04)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) M2 ('HV', 1, -1, 'same', 2) (P2-13 S5,xy,1,HT,4,TM): 18 pieces, failing 0, smallest headroom 12.33 at piece 61 (lo 1.397131e-03, Cov 1.520466e-03)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) M2 ('HV', 0, -1, 'same', 3) (P2-13 S5,xy,0,HT,4,TM): 18 pieces, failing 0, smallest headroom 4.568 at piece 61 (lo 1.175200e-04, Cov 1.504583e-04)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) M2 ('HV', 0, 1, 'flip', 1) (P2-13 S5,xy,0,HT,2,MB): 18 pieces, failing 18, smallest headroom 0.9434 at piece 61 (lo -7.186809e-05, Cov 1.198741e-03)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) M2 ('HV', 1, 0, 'flip', 1) (P2-13 S5,xy,1,HT,3,MB): 18 pieces, failing 0, smallest headroom 4.929 at piece 61 (lo 1.588034e-03, Cov 1.992193e-03)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) M2 ('HV', 2, -1, 'flip', 1) (P2-13 S5,xy,2,HT,4,MB): 18 pieces, failing 0, smallest headroom 2.695 at piece 61 (lo 2.450225e-03, Cov 3.895538e-03)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) M2 ('HV', 0, 0, 'flip', 2) (P2-13 S5,xy,0,HT,3,MB): 18 pieces, failing 0, smallest headroom 2.561 at piece 61 (lo 1.943458e-04, Cov 3.188184e-04)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) M2 ('HV', 1, -1, 'flip', 2) (P2-13 S5,xy,1,HT,4,MB): 18 pieces, failing 0, smallest headroom 6.297 at piece 61 (lo 6.531466e-04, Cov 7.764529e-04)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) M2 ('HV', 0, -1, 'flip', 3) (P2-13 S5,xy,0,HT,4,MB): 18 pieces, failing 0, smallest headroom 3.059 at piece 61 (lo 6.782401e-05, Cov 1.007614e-04)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) H2 (0, 0, 'flip', 2) (P2-13 S5,xy,0,HT,3,HB): 18 pieces, failing 18, smallest headroom 1.342 at piece 61 (lo 2.570811e-05, Cov 1.007729e-04)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) H2 (0, 1, 'flip', 1) (P2-13 S5,xy,0,HT,2,HB): 18 pieces, failing 0, smallest headroom 2.805 at piece 61 (lo 4.996720e-04, Cov 7.765499e-04)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) H2 (1, 0, 'flip', 1) (P2-13 S5,xy,1,HT,3,HB): 18 pieces, failing 0, smallest headroom 2.805 at piece 61 (lo 4.996720e-04, Cov 7.765499e-04)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) H2 (0, 0, 'same', 2) (P2-13 S5,xy,0,HT,3,HT): 18 pieces, failing 0, smallest headroom 2.005 at piece 61 (lo 7.540600e-05, Cov 1.504720e-04)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) H2 (0, 1, 'same', 1) (P2-13 S5,xy,0,HT,2,HT): 18 pieces, failing 0, smallest headroom 5.491 at piece 61 (lo 1.243685e-03, Cov 1.520597e-03)
+N5ROW bar (fT/hT 0.001, S4 HT 0.0003) H2 (1, 0, 'same', 1) (P2-13 S5,xy,1,HT,3,HT): 18 pieces, failing 0, smallest headroom 5.491 at piece 61 (lo 1.243685e-03, Cov 1.520597e-03)
+N5ABSENT bar (fT/hT 0.001, S4 HT 0.0003): 0 (piece, key, m0) with no row []
+N5ROW bar (fT/hT 0, S4 HT 0) M2 ('HV', 0, 1, 'same', 1) (P2-13 S5,xy,0,HT,2,TM): 18 pieces, failing 0, smallest headroom 50.1 at piece 61 (lo 5.793104e-03, Cov 5.911080e-03)
+N5ROW bar (fT/hT 0, S4 HT 0) M2 ('HV', 1, 0, 'same', 1) (P2-13 S5,xy,1,HT,3,TM): 18 pieces, failing 0, smallest headroom 129.9 at piece 61 (lo 7.879425e-03, Cov 7.940556e-03)
+N5ROW bar (fT/hT 0, S4 HT 0) M2 ('HV', 2, -1, 'same', 1) (P2-13 S5,xy,2,HT,4,TM): 18 pieces, failing 0, smallest headroom 12.27 at piece 61 (lo 1.231359e-02, Cov 1.340640e-02)
+N5ROW bar (fT/hT 0, S4 HT 0) M2 ('HV', 0, 0, 'same', 2) (P2-13 S5,xy,0,HT,3,TM): 18 pieces, failing 0, smallest headroom 47.33 at piece 61 (lo 7.010132e-04, Cov 7.161437e-04)
+N5ROW bar (fT/hT 0, S4 HT 0) M2 ('HV', 1, -1, 'same', 2) (P2-13 S5,xy,1,HT,4,TM): 18 pieces, failing 0, smallest headroom 21.83 at piece 61 (lo 1.450816e-03, Cov 1.520466e-03)
+N5ROW bar (fT/hT 0, S4 HT 0) M2 ('HV', 0, -1, 'same', 3) (P2-13 S5,xy,0,HT,4,TM): 18 pieces, failing 0, smallest headroom 16.04 at piece 61 (lo 1.410769e-04, Cov 1.504583e-04)
+N5ROW bar (fT/hT 0, S4 HT 0) M2 ('HV', 0, 1, 'flip', 1) (P2-13 S5,xy,0,HT,2,MB): 18 pieces, failing 0, smallest headroom 10.18 at piece 61 (lo 1.080980e-03, Cov 1.198741e-03)
+N5ROW bar (fT/hT 0, S4 HT 0) M2 ('HV', 1, 0, 'flip', 1) (P2-13 S5,xy,1,HT,3,MB): 18 pieces, failing 0, smallest headroom 32.73 at piece 61 (lo 1.931334e-03, Cov 1.992193e-03)
+N5ROW bar (fT/hT 0, S4 HT 0) M2 ('HV', 2, -1, 'flip', 1) (P2-13 S5,xy,2,HT,4,MB): 18 pieces, failing 0, smallest headroom 4.316 at piece 61 (lo 2.993007e-03, Cov 3.895538e-03)
+N5ROW bar (fT/hT 0, S4 HT 0) M2 ('HV', 0, 0, 'flip', 2) (P2-13 S5,xy,0,HT,3,MB): 18 pieces, failing 0, smallest headroom 21.09 at piece 61 (lo 3.036978e-04, Cov 3.188184e-04)
+N5ROW bar (fT/hT 0, S4 HT 0) M2 ('HV', 1, -1, 'flip', 2) (P2-13 S5,xy,1,HT,4,MB): 18 pieces, failing 0, smallest headroom 11.15 at piece 61 (lo 7.068323e-04, Cov 7.764529e-04)
+N5ROW bar (fT/hT 0, S4 HT 0) M2 ('HV', 0, -1, 'flip', 3) (P2-13 S5,xy,0,HT,4,MB): 18 pieces, failing 0, smallest headroom 10.74 at piece 61 (lo 9.138094e-05, Cov 1.007614e-04)
+N5ROW bar (fT/hT 0, S4 HT 0) H2 (0, 0, 'flip', 2) (P2-13 S5,xy,0,HT,3,HB): 18 pieces, failing 0, smallest headroom 27.21 at piece 61 (lo 9.706898e-05, Cov 1.007729e-04)
+N5ROW bar (fT/hT 0, S4 HT 0) H2 (0, 1, 'flip', 1) (P2-13 S5,xy,0,HT,2,HB): 18 pieces, failing 0, smallest headroom 38.33 at piece 61 (lo 7.562924e-04, Cov 7.765499e-04)
+N5ROW bar (fT/hT 0, S4 HT 0) H2 (1, 0, 'flip', 1) (P2-13 S5,xy,1,HT,3,HB): 18 pieces, failing 0, smallest headroom 38.33 at piece 61 (lo 7.562924e-04, Cov 7.765499e-04)
+N5ROW bar (fT/hT 0, S4 HT 0) H2 (0, 0, 'same', 2) (P2-13 S5,xy,0,HT,3,HT): 18 pieces, failing 0, smallest headroom 40.61 at piece 61 (lo 1.467669e-04, Cov 1.504720e-04)
+N5ROW bar (fT/hT 0, S4 HT 0) H2 (0, 1, 'same', 1) (P2-13 S5,xy,0,HT,2,HT): 18 pieces, failing 0, smallest headroom 74.94 at piece 61 (lo 1.500305e-03, Cov 1.520597e-03)
+N5ROW bar (fT/hT 0, S4 HT 0) H2 (1, 0, 'same', 1) (P2-13 S5,xy,1,HT,3,HT): 18 pieces, failing 0, smallest headroom 74.94 at piece 61 (lo 1.500305e-03, Cov 1.520597e-03)
+N5ABSENT bar (fT/hT 0, S4 HT 0): 0 (piece, key, m0) with no row []
+M1 GATES: pieces with a failing gate, c_fix outside its box, or no certified chain: none
+M1 CONSISTENCY (primary reading): rows with the exact float chain value outside RC's [lo, hi]: 0
+ITEM n4 scan cpu 24.2 s
+VERDICT VALID

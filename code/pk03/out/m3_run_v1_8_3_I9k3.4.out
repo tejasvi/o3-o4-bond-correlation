@@ -1,0 +1,127 @@
+m3_run_v1_8_3 item I9k3.4 LIM 540; script sha256 d2d7f1709b5b16180869389660eeaa2fb2bb11aa9eef9337cca3ff6703e5283c; python 3.14.4
+STAGE-CPU C-HASH start 0.04 s
+C-HASH (10 modules, the kernel files, 37 inputs) -> PASS
+PLANT-HASH (m3_scal_v2 against a sha with its last digit changed) -> FIRES
+C-IMPORT (generic names from their pinned files in /mnt/g2/release/root/code/pk03; kernel arbeng_ma_v1_3 and arb kernel arbeng_ma_stub_v1_1 from /mnt/g2/release/root/code/pk02) -> PASS
+STAGE-CPU C-VALIDATED start 0.15 s
+C-VALIDATED (layer arbeng_ma_v1_3:9530f2c3; 5 validation records with exactly ["VERDICT VALID"] and the close by sha256; TAG '') -> PASS
+PLANT-DENY (arbeng_ma_v1_1 placed in a copy of VALIDATED must still be refused the certified tag) -> FIRES
+C-SERIES (no *_series( call in 10 modules, the kernel files and this script) -> PASS
+PLANT-SERIES (a planted *_series( call must be flagged) -> FIRES
+C-PREC (flint ctx.prec 512 = the layer's PREC 512) -> PASS
+PRECISION start: iv.dps 40 (iv.prec 136); flint ctx.prec 512, ctx.cap 10; env M-e probes PASS (round-to-nearest both signs; subnormals kept in python and numpy); numpy 2.5.3; arbeng_ma_v1_3; ctx.prec 512, ctx.cap 10; static check PASS (no series function, no ctx.cap assignment, no sequential numpy accumulation)
+C-CX (M3's own mp.iv <-> arb crossings: round trips contain their sources) -> PASS
+PLANT-CX (the unsigned to_man_exp form must lose -1/3) -> FIRES
+C-CX2 (asymmetric straddling and zero-end intervals [-0.25, 0.75], [-0.75, 0.25], [-0.5, 0]: iv -> arb holds both ends, arb -> iv holds the source) -> PASS
+PLANT-CX2 (the unsigned to_man_exp form of [-0.25, 0.75] must lose -0.25) -> FIRES
+PLANT-GUARD (an mp.iv value handed to either kernel converter must raise) -> FIRES
+C-FALLBACK-PATH (a forced MAFallback: the arb kernel's E2 [-330.000000000 +/- 2.94e-12] overlaps the layer's [-330.000000000 +/- 2.64e-11]) -> PASS
+PLANT-FALLBACK-ONLY (a ValueError in the layer's E2 must reach the caller) -> FIRES
+STAGE-CPU I9 keys piece 3 start 0.16 s
+C-GRAPH-LIST (I9: couplings equal the list's columns ['vac', 'int', 'vac'] as a set; pairs [(0, 1), (0, 2), (1, 2), (3, 6), (6, 7), (6, 8), (7, 8)] equal the list's) -> PASS
+PLANT-GRAPH-LIST (I9: the pair list without its first pair) -> FIRES
+C-HANDOFF (m3_run_v1_8_3_I9u.4.json: producer record VERDICT lines exactly ['VERDICT VALID'], file sha256, END checksum, header) -> PASS
+C-HANDOFF (m3_run_v1_8_3_I9c.4.json: producer record VERDICT lines exactly ['VERDICT VALID'], file sha256, END checksum, header) -> PASS
+C-HANDOFF (m3_run_v1_8_3_I9k2.4.json: producer record VERDICT lines exactly ['VERDICT VALID'], file sha256, END checksum, header) -> PASS
+PIECE-START I9 piece 3 resumes at entry 2 with 1 units of Iht,3 restored after 0 capped piece(s); stop factor 1.5
+C-RULE (I9: the reference radii^2 = min(80 G_vv/300, 0.6) and rho'^2 = 0.7^2, G_vv the certified mids: max relative difference 4.7e-16 (tol 1e-12)) -> PASS
+PLANT-RULE (I9: 80 and 0.6 times 1.01) -> FIRES
+PREP tilts: c certainly positive definite, p certainly positive definite
+C-TILT (a) 9 tilt rates rounded up from their mp.iv enclosures; (b) both tilts certainly positive definite (lowest pivots 2.241056025892169, 2.239486019390087) -> PASS
+C-PREP-REF (I9: m3ref_v1_15_V9I.4.all_z9sym.out PREPJSON of family V9I, N 4, J 300.0) -> PASS
+GDATA-CPU Iht,3: 2.20 s (group series, majorants and F_i)
+TABLE u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] D 4 caps {1: 12}: 134 exact zeros
+TABLE-CPU u forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] D 4 caps {1: 12}: 0.18 s
+UNIT Iht,3 m0u: 0.18 s
+TABLE c forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] D 4 caps {1: 12}: 134 exact zeros
+TABLE-CPU c forms [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] D 4 caps {1: 12}: 0.17 s
+UNIT Iht,3 m0c: 0.17 s
+TABLE u forms [9, 10, 11] D 4 caps None: 1 exact zeros
+TABLE-CPU u forms [9, 10, 11] D 4 caps None: 0.00 s
+UNIT Iht,3 g|0|ser|0|4|u: 0.00 s
+TABLE u forms [3, 6, 12, 13, 14, 15] D 12 caps None: 15 exact zeros
+TABLE-CPU u forms [3, 6, 12, 13, 14, 15] D 12 caps None: 0.06 s
+UNIT Iht,3 g|1|ser|1|4|u: 0.07 s
+TABLE u forms [0, 1, 2] D 8 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 1, 2] D 8 caps None: 0.00 s
+UNIT Iht,3 g|0|ser|1|4|u: 0.00 s
+TABLE u forms [12] D 4 caps None: 0 exact zeros
+TABLE-CPU u forms [12] D 4 caps None: 0.00 s
+UNIT Iht,3 g|1|ser|0|4|u: 0.00 s
+TABLE u forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 128 exact zeros
+TABLE-CPU u forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 5.26 s
+UNIT Iht,3 g|1|ser|2|4|u: 5.38 s
+TABLE u forms [0, 1, 2] D 12 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 1, 2] D 12 caps None: 0.00 s
+UNIT Iht,3 g|0|ser|2|4|u: 0.01 s
+TABLE u forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 128 exact zeros
+TABLE-CPU u forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 24.67 s
+UNIT Iht,3 g|1|ser|3|4|u: 30.48 s
+TABLE u forms [0, 1, 2] D 16 caps None: 0 exact zeros
+TABLE-CPU u forms [0, 1, 2] D 16 caps None: 0.01 s
+UNIT Iht,3 g|0|ser|3|4|u: 0.01 s
+TABLE c forms [9, 10, 11] D 4 caps None: 1 exact zeros
+TABLE-CPU c forms [9, 10, 11] D 4 caps None: 0.00 s
+UNIT Iht,3 g|0|ser|0|4|c: 0.00 s
+TABLE c forms [3, 6, 12, 13, 14, 15] D 12 caps None: 15 exact zeros
+TABLE-CPU c forms [3, 6, 12, 13, 14, 15] D 12 caps None: 0.06 s
+UNIT Iht,3 g|1|ser|1|4|c: 0.06 s
+TABLE c forms [0, 1, 2] D 8 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 1, 2] D 8 caps None: 0.00 s
+UNIT Iht,3 g|0|ser|1|4|c: 0.00 s
+TABLE c forms [12] D 4 caps None: 0 exact zeros
+TABLE-CPU c forms [12] D 4 caps None: 0.00 s
+UNIT Iht,3 g|1|ser|0|4|c: 0.00 s
+TABLE c forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 128 exact zeros
+TABLE-CPU c forms [3, 6, 7, 8, 12, 13, 14, 15] D 16 caps None: 4.18 s
+UNIT Iht,3 g|1|ser|2|4|c: 4.29 s
+TABLE c forms [0, 1, 2] D 12 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 1, 2] D 12 caps None: 0.00 s
+UNIT Iht,3 g|0|ser|2|4|c: 0.01 s
+TABLE c forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 128 exact zeros
+TABLE-CPU c forms [3, 6, 7, 8, 12, 13, 14, 15] D 20 caps None: 24.43 s
+UNIT Iht,3 g|1|ser|3|4|c: 30.58 s
+TABLE c forms [0, 1, 2] D 16 caps None: 0 exact zeros
+TABLE-CPU c forms [0, 1, 2] D 16 caps None: 0.01 s
+UNIT Iht,3 g|0|ser|3|4|c: 0.01 s
+TABLE c forms [9, 10, 11] D 8 caps None: 1 exact zeros
+TABLE-CPU c forms [9, 10, 11] D 8 caps None: 0.00 s
+UNIT Iht,3 g|0|ser|0|8|c: 0.01 s
+TABLE c forms [12] D 8 caps None: 0 exact zeros
+TABLE-CPU c forms [12] D 8 caps None: 0.00 s
+UNIT Iht,3 g|1|ser|0|8|c: 0.00 s
+TABLE c forms [0, 1, 2, 9, 10, 11] D 4 caps None: 19 exact zeros
+TABLE-CPU c forms [0, 1, 2, 9, 10, 11] D 4 caps None: 0.00 s
+UNIT Iht,3 g|0|bar|0|2|c: 0.01 s
+UNIT Iht,3 g|1|bar|4|2|c: 0.47 s
+UNIT Iht,3 g|0|bar|1|2|c: 0.00 s
+UNIT Iht,3 g|1|bar|3|2|c: 0.17 s
+UNIT Iht,3 g|0|bar|2|2|c: 0.00 s
+UNIT Iht,3 g|1|bar|2|2|c: 0.05 s
+UNIT Iht,3 g|0|bar|3|2|c: 0.00 s
+UNIT Iht,3 g|1|bar|1|2|c: 0.01 s
+UNIT Iht,3 g|0|bar|4|2|c: 0.00 s
+UNIT Iht,3 g|1|bar|0|2|c: 0.01 s
+TABLE p forms [0, 1, 2, 9, 10, 11] D 8 caps None: 26 exact zeros
+TABLE-CPU p forms [0, 1, 2, 9, 10, 11] D 8 caps None: 0.01 s
+UNIT Iht,3 g|0|barp|0|4|p: 0.02 s
+TABLE p forms [3, 6, 7, 8, 12, 13, 14, 15] D 24 caps None: 128 exact zeros
+TABLE-CPU p forms [3, 6, 7, 8, 12, 13, 14, 15] D 24 caps None: 97.36 s
+UNIT Iht,3 g|1|barp|0|4|p: 99.04 s
+C-MONO-FAR Iht,3: far rate alpha_min - (m_F + n(V-1)/2)/J_REF = 4.6184e-01 > 0 (m_F 3) -> PASS
+C-BUDGET Iht,3: largest relative radius of a norm 4.0e-05 (<= 1e-3), rnd 8.44e-13 <= 0.1 x bar 1.020e-05 -> PASS
+AKRAD-INFO Iht,3: largest relative radius of an a_k 1.17e-06
+ENTRY Iht,3 ak ['0.00582105174961', '1.10718521808', '1.63692903478', '1.9198243032'] err 1.019941149e-05 parts rem 9.085256635e-06 tail 2.825687341e-07 ann 8.315852791e-07 far 1.455037304e-40 rnd 8.436e-13 groups 2 Dn 8 forms 16
+STAGE-CPU entry Iht,3 173.40 s (this piece; 1 units of the entry restored)
+C-PIECE (I9 piece 3: entries 2..2 of 3 done, next 3; 32 units computed) -> PASS
+FALLBACKS 0 (MAFallback recomputes in arb, INFO)
+HANDOFF m3_run_v1_8_3_I9k3.4.json 4c54e758ee1ab746ec5b9a113c5ddfb3a85a189055ee39489ab1a6fe8b68079f
+C-HANDOFF-RT (the hand-off decodes to exactly the values written) -> PASS
+PLANT-HANDOFF (body byte tampered in memory) -> FIRES
+PLANT-HANDOFF (header script sha tampered in memory) -> FIRES
+PLANT-HANDOFF (END checksum tampered in memory) -> FIRES
+PLANT-VERDICT (a producer record whose VERDICT line extends 'VERDICT VALID' must be refused) -> FIRES
+PRECISION end: iv.dps 40 (iv.prec 136); flint ctx.prec 512, ctx.cap 10
+C-PREC-END (flint ctx.prec 512 at the end of the item; C-PREC checked the start) -> PASS
+STAGE-CPU total 173.72 s
+VERDICT VALID

@@ -1,0 +1,31 @@
+kt_cert_v1_8 sha256 bbabfb08b8b60c9d8b9615db45e53dede10058fc40b773c2b45fdc3ca2c5eda5 ITEM=g.an3 LIM=170 (RLIMIT_CPU soft 170, hard 175)
+C-HASH PASS (5 engine files, 2 own files, 11 predecessor outputs, 6 inputs, 4 trial-set files, 12 float references, 1 replay record)
+ENV: python-flint 0.9.0, numpy 2.5.3, python 3.14.4, ctx.prec 512
+FORMAT KT_CERT_RECORD_v1_8 CERTIFIED
+KERNEL arbeng_c2b_v2.py 12c839a6dcde8028d61e88dad31ad3dc3bf0faae850e8f9065407e3ace092cb0 ctx.prec 512
+C-TILT (a) N=3: c_m 0.59545911617622549 >= -log(1 - a)/(2a) = 0.595459116176 (a 0.30250000000000005), c_e 0.61984319809502719 >= -log(1 - a)/(2a) = 0.619843198095 (a 0.35999999999999999), c_pp 1.3625639128541667 >= -log(1 - a)/(2a) = 1.36256391285 (a 0.91806662960623808); a_pp 0.91806662960623808 >= sin^2(asin rho_m + delta) = 0.918066629606; Chernoff lambdas 0.45 0.5 > 0 -> PASS
+PLANT-TILT N=3: c_m (1 - 1e-9) passes the rate test: False; a lambda = 1e3 tilt certified positive definite: False -> FIRES
+C-IMPORT N=3: majfix_v1_1 from /mnt/g2/release/root/code/pk02/majfix_v1_1.py -> PASS
+C-RADV N=3: main chart (a_m, 4 a_m; a_e, 4 a_e) and annulus (a_m, 4 a_m; a_pp, 4 a_pp) vectors -> PASS; PLANT-RADV (today's AVt on the annulus) -> FIRES
+PLANT-TRADE-POS N=3: the expanded D2 (cross coefficient -2) given to the cap -> FIRES
+C-P0SUB N=3 a g: xibar (inner and outer, l = 0..5) evaluated vs the direct expansion (l = 0: Q/2 + t cfac D2/8; l >= 1: today's entries): 0 mismatches -> PASS
+C-MAJ-SAMPLE N=3 a g: 10 cells x 503 points x 3 tau0 (seed 20261110; main chart), 0 failing -> PASS; PLANT-MAJ-SAMPLE (today's xibar l0): 3 failing cells, 15 at the fixed points -> FIRES
+HANDOFF-READ N=3 a x: hand_kt_cert_v1_6_x.an3.txt sha256 a3182220380ed2a9d996173d220f91f725535b0ead0de6dfd1d473ff369252b4 equals its record (out_kt_cert_v1_6_x.an3.out); body checksum and header PASS
+PLANT-HANDOFF N=3 a x: (a) rejected: body checksum; (b) rejected: sha256 differs from the record; (c) rejected: header -> FIRES
+PLANT-PRODUCER N=3 a: the x hand-off relabelled kt_cert_v1_8 -> header -> FIRES
+STAGE-CPU N=3 a: Da (5130 terms) done at cpu 0.6 s
+STAGE-CPU N=3 a: nP, nR done at cpu 22.4 s
+STAGE-CPU N=3 a: far (FLOAT parts with the cross terms) done at cpu 79.9 s
+AENGINE N=3 J=300 a: bound 1.941757565e-04 +- 8.6e-82 (rel 4.4e-78) | nP 1.891309564e-04 +- 8.6e-82 (rel 4.5e-78) | nR 5.044800114e-06 +- 7.0e-152 (rel 1.4e-146) | far 1.412663751e-18 +- 1.7e-171 (rel 1.2e-153) (FLOAT parts) | Da 5130 terms, deg 14 | cpu D4 0.2 wish 21.8 far 57.5 (79.7 s)
+FLOAT-IN N=3 a (repr; F4, for M2/M3; eps_r and Z from the old trial set, indicative): oSS np.float64(6.585264461541221e-20) | oS_psi np.float64(1.0464196333145045e-19) | oS_e1 np.float64(6.091026686516665e-19) | oS_e3 np.float64(1.8815474952779694e-18) | oD_psi_psi np.float64(1.7377065199473658e-19) | oD_psi_e1 np.float64(9.742877701755097e-19) | oD_psi_e3 np.float64(3.0095077775133773e-18) | oD_e1_e1 np.float64(5.728549428124546e-18) | oD_e1_e3 np.float64(1.7531162680515542e-17) | oD_e3_e3 np.float64(5.394955518744176e-17) | eps_r 1.9728672580359356e-06 (not used by this kind) | Z: a_k [1.0, 0.8230070134373547, 0.7765835242312656, 0.7801522802941093] remainder 7.320436945523051e-07 -> Z 1.002751282e+00 +- 4.5e-154 (rel 4.5e-154)
+VALUE N=3 J=300 a: A_a <= 1.939091907e-04 (ball 1.939091903e-04 +- 8.6e-82 (rel 4.4e-78); rounded up; eps_r and Z FLOAT, old trial set, indicative: W2 v2 uses the certified eps_r of M2(b) and Z of M3)
+RESULT N=3 J=300 a: A_a [1.9390919027068606e-04, 1.9390919027068609e-04] bound [1.9417575650529430e-04, 1.9417575650529432e-04] FLOAT-IN far eps_r Z
+C-NPK N=3 a: M_0 + M_1 + M_2 + M_3 = 1.924856295e-04 +- 8.6e-82 (rel 4.4e-78), not certainly below the joint nP 1.891309564e-04 +- 8.6e-82 (rel 4.5e-78) (the triangle inequality) -> PASS
+PLANT-NPK N=3 a: M_1 cut to 1/1000 makes the sum certainly below nP: True -> FIRES
+LAWBASE N=3 a: M0 5.1848695376288508e-17 M1 1.9015397277646258e-04 M2 2.3098818091708521e-06 M3 2.1774908196479961e-08 nR 5.0448001143991623e-06
+C-REP-FIX N=3 a g against out_kt_c_t_trade_v1_3_ran3.out: nP 1.891309563873e-04 vs 1.891309563873e-04; nR 5.044800114399e-06 vs 5.044800114395e-06 -> PASS
+C-RAD N=3: worst relative radius over the bound and the main parts 4.55e-78 -> PASS
+C-TILT (b) N=3: 1 positive-definiteness tests (tilted_cov), all certified: True; smallest leading minor lower end 8.488e+00 -> PASS
+C-TMONO N=3 a g: L0 pis0 (untraded): 47 polynomials, 0 coefficients not certainly >= 0; a-engine pis (untraded): 10 polynomials, 0 coefficients not certainly >= 0 -> PASS
+ITEM g.an3 cpu 80.0 s, peak resident memory 783 MiB
+VERDICT VALID

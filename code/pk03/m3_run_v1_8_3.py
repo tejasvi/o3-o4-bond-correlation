@@ -130,8 +130,8 @@ OWNMOD = {
     'm3_reader_v4_4.py': 'b5b2c953b67c3e848b7561b7b059efb05f7788debd3cde18fefc39c100d929a0',
     'm3_handoff_v3.py': 'e4f5bf0b111197d87e9659c89265c68fcfe39e564860c6e6b6eb91c9c48feb21',
 }
-V18_SHA = 'be0c1be3eadabf2f14f40d84f7a2482f2b75aada522b0e267146008cd700da3b'   # m3_run_v1_8.py, the producer of N's prep hand-offs
-OWNMOD['m3_run_v1_8.py'] = V18_SHA
+V18_SHA = '7d72fc7f7ae93b2ddad900ba02046ea7d66d69bcd669b3af865a6f1295140345'   # m3_run_v1_8.py, the producer of N's prep hand-offs
+OWNMOD['m3_run_v1_8.py'] = 'be0c1be3eadabf2f14f40d84f7a2482f2b75aada522b0e267146008cd700da3b'
 INPUTS = {
     (W4, 'S8_ENTRY_LIST_v3.json'): 'aa7cc0c938c23fcf4ba3510fdc0333055d3059b71a4147cc8f0de49c2b04cf00',
     (W4, 'ts_N4_J170_D_S_z9sym_v1.json'): 'ea9d6c1bc72cdac5b6d55091766a908937c7ce2bf60257636824388ffe5b7b5d',
@@ -168,8 +168,8 @@ INPUTS = {
     (OUTD, 'm3_run_v1_8_Nu.3.out'): '74b3cbcec3e2c58e7b7c9301bdf8fec0882a91df4cbdaf51010c87d6ebb65506',
     (OUTD, 'm3_run_v1_8_Nc.4.out'): 'c65e2307dacdd4969739ab224dddfc77c57f2c51e2c2954de33356582499c1ab',
     (OUTD, 'm3_run_v1_8_Nc.3.out'): 'c607f7c2b5b0a87068950590dc05dbba8b7edf2c8858cabd9bd261c3707e6214',
-    (OUTD, 'm3ref_v1_15_V9I.4.all_z9sym.out'): '038d6415e6954ac56a8a980f6e770f0745a934be648c8171d3df9fc3fc0d939f',
-    (OUTD, 'm3ref_v1_15_V9I.3.all_z9sym.out'): 'a9ce55c70fe03e925ff3ad566862f6a935ad8463ec6f525bd76d94afa7a0631b',
+    (OUTD, 'm3ref_v1_15_V9I.4.all_z9sym.out'): '94ebc909174fe72fce6b3b2f58940c664c73f476bc4db79c4a56a4f510ccfcc9',
+    (OUTD, 'm3ref_v1_15_V9I.3.all_z9sym.out'): '0cf46fe196a9a8d7aa522e5645cf38e922c6058165dedd3c3f1ea3eda7063a82',
 }
 
 FAILS, NOFIRE = [], []
